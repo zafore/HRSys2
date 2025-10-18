@@ -1,0 +1,203 @@
+﻿@model HRSys.Models.Employe
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Employe</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.FIRSTNAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FIRSTNAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MIDDLENAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MIDDLENAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LASTNAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LASTNAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ADDRESS)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ADDRESS)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TELEPHONE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TELEPHONE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EMAILADDRESS)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EMAILADDRESS)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BIRTHDATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BIRTHDATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CRDATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CRDATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UserId)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UserId)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BLOODTYPEID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BLOODTYPEID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PHOTO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PHOTO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MINISTRYCARDNO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MINISTRYCARDNO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EMPLOYEE_NO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EMPLOYEE_NO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CompId)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CompId)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MINISTRYCARDNO_Expire)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MINISTRYCARDNO_Expire)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MINISTRYCARDNO_From)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MINISTRYCARDNO_From)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Relative_Person_One_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Relative_Person_One_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Relative_Person_Two_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Relative_Person_Two_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Relative_Person_One_Tel)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Relative_Person_One_Tel)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Relative_Person_Two_Tel)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Relative_Person_Two_Tel)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GENDER.GENDER_Name_ar)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GENDER.GENDER_Name_ar)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MINISTRYCARDTYPE.MINISTRYCARDTYPE_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MINISTRYCARDTYPE.MINISTRYCARDTYPE_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Nationality.Nationality_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nationality.Nationality_Name)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Employe_Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

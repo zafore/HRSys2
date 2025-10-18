@@ -1,0 +1,74 @@
+﻿@model Present.Models.Machine
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Details</title>
+</head>
+<body>
+    <div>
+        <h4>Machine</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.MachineNumber)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.MachineNumber)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.MachineName)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.MachineName)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.MachineIP)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.MachineIP)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.Port)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Port)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.Location)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Location)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.MachineActive)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.MachineActive)
+            </dd>
+    
+        </dl>
+    </div>
+    <p>
+        @Html.ActionLink("Edit", "Edit", new { id = Model.MachineID }) |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+</body>
+</html>

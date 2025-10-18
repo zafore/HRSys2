@@ -1,0 +1,15 @@
+﻿
+  .loadernew {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+ 
+    /*background: rgba(255,255,255,0.8) url(https://gelinavillage.gr/images/layout/preloader.gif) center center no-repeat;*/
+    background:rgba(255,255,255,0.8) url('../Imgs/waiting.gif') center center no-repeat;
+    /*background: rgba(255,255,255,0.8) url('~/assets/img/loader1.svg') center center no-repeat;*/
+    z-index: 1000;
+    overflow-x: hidden;
+    overflow-y: auto;
+}

@@ -1,0 +1,210 @@
+﻿
+<div class="card">
+    <div class="card-body" style="width:100%">
+
+        <div id="DivEmpList">
+
+
+        </div>
+    </div>
+</div>
+
+
+<div id="DivDetails"></div>
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<script>
+
+    $(document).ready(function () {
+        Search();
+
+
+
+    });
+
+        function Search() {
+            try {
+                $("#DivEmpList").empty();
+                var Url = '@Url.Action("SearchRequestArchive")';
+
+
+                //var EMPSTATUSID = document.getElementById("EMPLOYMENT_STATUS_ID").value;
+
+            
+                $.getJSON(Url, function (Result) {
+                    DataList(Result);
+                    BindTable();
+                }
+                );
+            }
+            catch (ex) {
+                alert(ex);
+                console.log(ex);
+            }
+
+
+        }
+
+        function DataList(data) {
+            try {
+
+                var html = "";
+                html += "<table  id='example1' class='table table ' > <thead> <tr>";
+
+                html += '<th> Date  </th>';
+                html += '<th> Request No  </th>';
+                html += '<th>Employee No.</th>';
+                html += '<th>Employee Name </th>';
+                html += '<th>Request Status</th>';
+                html += '<th>Request Name</th>';
+
+                html += '<th>Level Name</th>';
+
+                html += '<th>Level assigned to</th>';
+
+                html += '<th>Level Status </th>';
+                html += '<th> </th>';
+        
+                html += " </tr> </thead>";
+                html += "<tbody>";
+                $.each(data, function (key, v) {
+
+
+                    var Request = '@Url.Action("My_Request_DetailsView", "Requests")';
+
+                    html += "<tr>";
+
+                    html += "<td>" + moment(v.Request_Date).format("YYYY-MM-DD") + "</td>";
+                    html += "<td>" + v.Request_ID + " </td>";
+                    html += "<td>" + v.EMPLOYEE_NO + "</td>";
+
+                    html += "<td>" + v.FullName + "</td>";
+                    html += "<td>" + v.Request_Status_Eng + "</td>";
+                    html += "<td>" + v.Application_Name_Eng + "</td>";
+
+
+                    html += "<td>" + v.Application_Level_Name + "</td>";
+                    html += "<td>" + v.AssignedToEmpName + "</td>";
+
+
+                    html += "<td>" + v.Request_Details_Status_Eng + "</td>";
+                    html += "<td><a href=" + Request + "?AppId=" + v.Request_ID + "  style=' target='_blank' class='btn btn-success'>Detail</a> </td>";
+                    
+              
+                    html += "</tr>";
+                }
+                );
+
+
+                html += "</tbody></table>";
+                $("#DivEmpList").empty();
+                $("#DivEmpList").append(html);
+
+
+
+
+
+
+            }
+            catch (ex) {
+                alert(ex);
+                console.log(ex);
+            }
+        }
+        function BindTable()
+        {
+            $('#example1').DataTable({
+                scrollY: "600px",
+                scrollX: true,
+                scrollCollapse: true,
+                paging: false,
+                //fixedColumns: {
+
+                //    rightColumns: 1
+                //},
+
+
+
+
+                dom: 'Bfrtip',
+                buttons: [
+           'copy', 'print'
+                ]
+            });
+        }
+        function DeleteRequest(Request_ID) {
+            try {
+                let confirmAction = confirm("Are you sure to execute this action?");
+                if (confirmAction) {
+                    StartLoader();
+                    var url = "@Url.Action("DeleteRequest")";
+
+                    $.getJSON(url, { RequestID: Request_ID }, function (data) {
+
+                        DataList(data);
+                          EndLoader();
+                          DoneMsg('Delete Request Done');
+                    })
+
+                }
+                else {
+                    return;
+                }
+
+            }
+            catch (e) {
+                  EndLoader();
+                console.log(e);
+            }
+        }
+        function RedirectRequest(Request_ID) {
+            try {
+                StartLoader();
+                var url = "@Url.Action("RedirectRequest")";
+                $.get(url, { Request_ID: Request_ID }, function (data) {
+
+                    $("#DivDetails").empty();
+                    $("#DivDetails").append(data);
+                      EndLoader();
+                    ShowHide("DivAll", "DivDetails")
+
+                })
+
+
+
+            }
+            catch (e) {
+                  EndLoader();
+                console.log(e);
+            }
+        }
+
+        function AffterRedirect(data) {
+            try {
+                console.log(data);
+                StartLoader();
+
+                    DataList(data);
+                    EndLoader();
+                    ShowHide("DivDetails", "DivAll");
+
+
+                      DoneMsg('Redirect Request Done');
+
+
+            }
+            catch(e) {
+                  EndLoader();
+                console.log(e);
+            }
+        }
+</script>
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/assets/js/pages/crud/forms/widgets/select2.js"></script>
+@*<script src="~/assets/plugins/custom/datatables/datatables.bundle.js"></script>*@
+<!--end::Page Vendors-->
+<!--begin::Page Scripts(used by this page)-->
+<script src="~/assets/js/pages/crud/datatables/basic/scrollable.js"></script>
+
+<!--end::Page Scripts-->

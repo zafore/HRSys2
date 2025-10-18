@@ -1,0 +1,93 @@
+﻿<div id="DivCovenantMasters">
+    <div class="card">
+        <div class="card-body">
+
+
+            @model HRSys.Models.CovenantMaster
+            @{
+                List<HRSys.Models.CovenantMaster> covenantMasterList = ViewBag.covenantMasterList as List<HRSys.Models.CovenantMaster>;
+                Layout = null;
+            }
+
+        
+            <table class="table ">
+                <thead>
+                    <tr>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.CovenantTypeId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CovenantName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ItemSerialNo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CovenantMasterCode)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ReceivedDate)
+                        </th>
+
+
+
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.ReturnDate)
+                        </th>
+
+
+
+
+
+
+                        @*<th></th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in covenantMasterList)
+            {
+                        <tr>
+
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CovenantType.CovenantTypeName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CovenantName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ItemSerialNo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CovenantMasterCode)
+                            </td>
+                            <td>
+                                @if (item.ReceivedDate != null)
+                                {
+                                    @item.ReceivedDate.ToString("yyyy-MM-dd")
+                                }
+                            </td>
+
+                            <td>
+                                @if (item.ReturnDate != null)
+                                {
+                                    @item.ReturnDate.Value.ToString("yyyy-MM-dd")
+                                }
+                            </td>
+
+
+
+
+
+
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,214 @@
+﻿
+@model Present.Models.Complement
+
+@{
+    ViewBag.Title = "الاعتماد";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    IEnumerable<Present.Models.Complement_Details> Complement_List = ViewData["Complement_List"] as IEnumerable<Present.Models.Complement_Details>;
+}
+@if (Model != null)
+{
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mg-b-20 ">
+                <div class="row mr-0 ml-0">
+                    <div class="col-xl-2 col-lg-7  col-sm-7 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">اليوم</p>
+                            <h4 class="mb-0">  @ViewBag.Date</h4>
+
+                        </div>
+                    </div>
+
+                    <div class="col-xl-2 col-lg-7 col-sm-7 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">الادارة</p>
+                            <h4 class="mb-0">@ViewBag.EmpLocation</h4>
+
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-7 col-sm-7 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">القوة</p>
+                            <h4 class="mb-0"> @ViewBag.Report.AllEmp</h4>
+
+
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-7 col-sm-7 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">الحضور</p>
+                            <h4 class="mb-0">@ViewBag.Report.AttendEmp</h4>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="col-xl-2 col-lg-7 col-sm-7 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">نسبة الحضور</p>
+                            <h4 class="mb-0">@ViewBag.Report.Total%</h4>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-success " role="progressbar"
+                                     aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="width:@ViewBag.Report.Total%">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-7 col-sm-7 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">معد التكميل</p>
+                            <h4 class="mb-0">@ViewBag.EmpInfo.Employee_Name  </h4>
+
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <hr />
+    if (Complement_List != null)
+    {
+        <div id="loading" style="display: none;">
+            <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+        </div>
+        <div class="col-12">
+            <div class="card mg-b-20">
+                <div class="card-body">
+                    <div class="main-content-label mg-b-5">
+                        جدول الموظفين
+                    </div>
+
+
+                    <div class="stripe row-border order-column" style="width:100%">
+                        <table id="example1" class="stripe row-border order-column" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        رقم
+                                    </th>
+                                    <th>
+                                        اسم
+                                    </th>
+
+                                    <th>
+                                        الاذن
+                                    </th>
+                                    <th>
+                                        الشرح
+                                    </th>
+                                    <th>
+
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Complement_List)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Employee.Employee_Number)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Employee.Employee_Name)
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Request_Type.Request_Type_Name)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Note)
+                                        </td>
+                                        <td></td>
+
+                                    </tr>
+                                }
+                            </tbody>
+
+
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="d-flex justify-content-center">
+        <div class="card mg-b-20 ">
+            <div class="card-body">
+                <table class="table-bordered">
+                    <tr>
+
+                        <td>
+                            @if (Model.Is_Confirm == false)
+                            {
+
+                                @Html.ActionLink("ارجاع", "BackComplement", "Complements", new { Complement_Id = Model.Complement_Id }, new { @class = "btn btn-danger ", onclick = "return confirm('هل انت متاكد من العملية ؟؟')" })
+
+
+                            }
+                        </td>
+                        <td>
+                            @if (Model.Is_Confirm == false)
+                            {
+
+
+
+
+
+
+                                @Html.ActionLink("اعتماد", "Confirm", "Complements", new { Complement_Id = Model.Complement_Id }, new { @class = "btn  btn-success", onclick = "return confirm('هل انت متاكد من العملية ؟؟')" })
+
+
+                            }
+                        </td>
+                    </tr>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="myModal" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                </div>
+                <div class="modal-body">
+                    <div id="DivRoles"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}
+else
+{      <div class="col-12">
+        <div class="card mg-b-20">
+            <div class="card-body">
+                <div class="main-content-label mg-b-5">
+                    <span class="text-danger text-center">لم يتم الارسال</span>
+                    </div>
+                </div>
+            </div>
+    </div>
+                    }

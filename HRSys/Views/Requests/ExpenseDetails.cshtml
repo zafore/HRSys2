@@ -1,0 +1,65 @@
+﻿@model IEnumerable<HRSys.Models.TbExpenseDetail>
+
+@{  Decimal  Amount = 0;
+    Decimal VAT = 0;
+    Decimal AmountIncludingVAT = 0;
+
+
+    }
+<table class="table table-bordered ">
+    <thead>
+        <tr style="text-align:center">
+            <th>Expense Type</th>
+            <th>Date</th>
+            <th>Amount excluding VAT</th>
+   
+            <th>VAT</th>
+            <th>Amount Including VAT</th>
+            <th>Invoice No</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr style="text-align:center">
+                <td>
+                    @Html.DisplayFor(modelItem => item.ExpenseType)
+                </td>
+                <td>
+                    @item.ExpenseDate.ToString("dd-MM-yyyy")
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Amount)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.VAT)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.AmountIncludingVAT)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.InvoiceNo)
+                </td>
+               
+                
+                @{Amount = Amount+ item.Amount;
+                    if (item.AmountIncludingVAT == null) { item.AmountIncludingVAT = 0; }
+                    if (item.VAT == null) { item.VAT = 0; }
+                    AmountIncludingVAT = AmountIncludingVAT + item.AmountIncludingVAT.Value;
+                    VAT = VAT + item.VAT.Value;
+                    }
+            </tr>
+                    }
+    </tbody>
+    <tfoot>
+        <tr style="background-color:#808080;color:#ffffff;text-align:center">
+            <td class="h1">Total:</td>
+            <td></td>
+<td class="h3"> @Amount.ToString("0.00")</td>
+            <td class="h3"> @VAT.ToString("0.00")</td>
+            <td class="h3">  @AmountIncludingVAT.ToString("0.00")</td>
+            <td ></td>
+
+        </tr>
+    </tfoot>
+</table>

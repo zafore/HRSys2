@@ -1,0 +1,99 @@
+﻿@model Present.Models.Shift_Details
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Shift_Details</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Shift_hours)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Shift_hours)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Shift_Parts)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Shift_Parts)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Start_Allow_Time)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Start_Allow_Time)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.End_Allow_Time)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.End_Allow_Time)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Start_Shift_Time)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Start_Shift_Time)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.End_Shift_Time)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.End_Shift_Time)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Shift_D_In_Use)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Shift_D_In_Use)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Day_Off)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Day_Off)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Shift.Shift_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Shift.Shift_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.WeekDay.DayNameEng)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.WeekDay.DayNameEng)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Shift_D_Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

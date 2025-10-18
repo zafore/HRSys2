@@ -1,0 +1,102 @@
+﻿@model HRSys.Models.LEAVE_PROCESS
+
+@{
+    ViewBag.Title = "Create";
+    Layout = null;
+}
+
+
+<div class="card-body">
+
+
+    <div class="form-horizontal">
+
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.LEAVE_TYPE.LEAVE_TYPE_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("LEAVE_TYPE_ID", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.LEAVE_TYPE_ID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.START_DATE, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.START_DATE, new { htmlAttributes = new { @type = "date", @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.START_DATE, "", new { @class = "text-danger" })
+            </div>
+        </div>
+      
+        <div class="form-group">
+            @Html.LabelFor(model => model.LEAVE_Dayes, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.LEAVE_Dayes, new { htmlAttributes = new { @type = "int",@class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.LEAVE_Dayes, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.LEAVE_Note, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.LEAVE_Note, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.LEAVE_Note, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+
+
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" onclick="AddLEAVE();" class="btn btn-success" />
+            </div>
+        </div>
+    </div>
+    </div>
+
+<script>
+
+    function AddLEAVE()
+    {
+        try {
+            var EMPID = document.getElementById("EMPID").value;
+            var LEAVE_TYPE_ID = document.getElementById('LEAVE_TYPE_ID').value;
+            var START_DATE = document.getElementById('START_DATE').value;
+            var LEAVE_Dayes = document.getElementById('LEAVE_Dayes').value; 
+            var LEAVE_Note = document.getElementById('LEAVE_Note').value;
+            var PData = { EMPID, LEAVE_TYPE_ID, START_DATE, LEAVE_Dayes, LEAVE_Note };
+            var url='@Url.Action("Add_Leave")';
+            var Result = $.get(url, PData);
+            Result.done(function (data) {
+                $("#CrateVacations").empty();
+                $("#CrateVacations").append(data);
+                Get_LEAVE_worthy();
+                Get_Create_worthy();
+                GetVacationsList();
+            });
+
+          
+        }
+    
+        catch(ex)
+        {
+            alert(e);
+        }
+
+
+    }
+   
+
+  
+</script>
+
+

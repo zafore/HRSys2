@@ -1,0 +1,145 @@
+﻿@using Microsoft.AspNet.Identity
+<div class="main-header hor-header">
+    <div class="container">
+        <div class="header-section">
+            <!--logo-->
+            <div class="hor-logo">
+
+
+           
+                <a class="main-logo desktop-logo" href="@Url.Action("Index", "Home")"><img src="~/Imgs/Logo.png" style="width:100px;" alt="logo"></a>
+                @*<a class="main-logo dark-theme-logo" href="index.html"><img src="~/assets/img/brand/logo-5-dark.png" alt="logo"></a>*@
+            </div>
+            <a class="animated-arrow hor-toggle horizontal-navtoggle"><span></span></a>
+            <!--/logo-->
+        </div>
+     
+        <div class="main-header-right mr-auto">
+            <div class="dropdown main-header-search mobile-search">
+                <a class="new header-link" href="">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="eva eva-search-outline header-icons"><g data-name="Layer 2"><g data-name="search"><rect width="24" height="24" opacity="0"></rect><path d="M20.71 19.29l-3.4-3.39A7.92 7.92 0 0 0 19 11a8 8 0 1 0-8 8 7.92 7.92 0 0 0 4.9-1.69l3.39 3.4a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.42zM5 11a6 6 0 1 1 6 6 6 6 0 0 1-6-6z"></path></g></g></svg>
+                </a>
+                <div class="dropdown-menu">
+                    <div class="p-2 main-form-search">
+                        <input class="form-control" placeholder="Search here..." type="search">
+                        <button class="btn"><i class="fe fe-search"></i></button>
+                    </div>
+                </div>
+            </div>
+          
+            <div class="main-header-fullscreen fullscreen-button d-none d-md-flex">
+                <a href="#" class="header-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="eva eva-expand-outline header-icons"><g data-name="Layer 2"><g data-name="expand"><rect width="24" height="24" transform="rotate(180 12 12)" opacity="0"></rect><path d="M20 5a1 1 0 0 0-1-1h-5a1 1 0 0 0 0 2h2.57l-3.28 3.29a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0L18 7.42V10a1 1 0 0 0 1 1 1 1 0 0 0 1-1z"></path><path d="M10.71 13.29a1 1 0 0 0-1.42 0L6 16.57V14a1 1 0 0 0-1-1 1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h5a1 1 0 0 0 0-2H7.42l3.29-3.29a1 1 0 0 0 0-1.42z"></path></g></g></svg>
+                </a>
+            </div>
+            @*<div class="dropdown main-header-app d-none d-md-flex">
+                <a href="" class="new header-link d-flex">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="eva eva-grid-outline header-icons"><g data-name="Layer 2"><g data-name="grid"><rect width="24" height="24" opacity="0"></rect><path d="M9 3H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM5 9V5h4v4z"></path><path d="M19 3h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-4 6V5h4v4z"></path><path d="M9 13H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2zm-4 6v-4h4v4z"></path><path d="M19 13h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2zm-4 6v-4h4v4z"></path></g></g></svg>
+                </a>
+                <div class="dropdown-menu">
+                    <div class="drop-icon-wrap">
+                        <a href="#" class="drop-icon-item">
+                            <div class="notifyimg bg-purple-transparent">
+                                <i class="fe fe-mail text-purple"></i>
+                            </div>
+                            <span class="d-block"> E-mail</span>
+                        </a>
+                        <a href="#" class="drop-icon-item">
+                            <div class="notifyimg bg-pink-transparent">
+                                <i class="fe fe-calendar text-pink"></i>
+                            </div>
+                            <span class="d-block">Calendar</span>
+                        </a>
+                        <a href="#" class="drop-icon-item">
+                            <div class="notifyimg bg-success-transparent">
+                                <i class="fe fe-map-pin text-success"></i>
+                            </div>
+                            <span class="d-block">Maps</span>
+                        </a>
+                        <a href="#" class="drop-icon-item">
+                            <div class="notifyimg bg-danger-transparent">
+                                <i class="fe fe-shopping-cart text-danger"></i>
+                            </div>
+                            <span class="d-block">Shop</span>
+                        </a>
+                        <a href="#" class="drop-icon-item">
+                            <div class="notifyimg bg-info-transparent">
+                                <i class="fe fe-credit-card text-info"></i>
+                            </div>
+                            <span class="d-block">Payments</span>
+                        </a>
+                        <a href="#" class="drop-icon-item">
+                            <div class="notifyimg bg-warning-transparent">
+                                <i class="fe fe-edit text-warning"></i>
+                            </div>
+                            <span class="d-block">Reports</span>
+                        </a>
+                    </div>
+                    <div class="dropdown-footer">
+                        <a href=""><i class="fe fe-plus-circle mr-1"></i> Add New</a>
+                    </div>
+                </div>
+            </div>*@
+            
+            @*<div class="d-flex order-lg-2 ml-auto header-right-icons d-md-none">
+                <a href="" class="navbar-toggler navresponsive-toggler d-md-none header-link" data-toggle="collapse" data-target="#navbarSupportedContent-4" aria-controls="navbarSupportedContent-4" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="eva eva-more-horizontal-outline header-icons"><g data-name="Layer 2"><g data-name="more-horizotnal"><rect width="24" height="24" opacity="0"></rect><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="5" cy="12" r="2"></circle></g></g></svg></span>
+                </a>
+            </div>*@
+            <div class="dropdown main-header-notification d-none d-md-flex">
+                <a class="new header-link" href="">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="eva eva-bell-outline header-icons"><g data-name="Layer 2"><g data-name="bell"><rect width="24" height="24" opacity="0"></rect><path d="M20.52 15.21l-1.8-1.81V8.94a6.86 6.86 0 0 0-5.82-6.88 6.74 6.74 0 0 0-7.62 6.67v4.67l-1.8 1.81A1.64 1.64 0 0 0 4.64 18H8v.34A3.84 3.84 0 0 0 12 22a3.84 3.84 0 0 0 4-3.66V18h3.36a1.64 1.64 0 0 0 1.16-2.79zM14 18.34A1.88 1.88 0 0 1 12 20a1.88 1.88 0 0 1-2-1.66V18h4zM5.51 16l1.18-1.18a2 2 0 0 0 .59-1.42V8.73A4.73 4.73 0 0 1 8.9 5.17 4.67 4.67 0 0 1 12.64 4a4.86 4.86 0 0 1 4.08 4.9v4.5a2 2 0 0 0 .58 1.42L18.49 16z"></path></g></g></svg>
+                    <span class="pulse bg-danger"></span>
+                </a>
+                <div class="dropdown-menu">
+                    <div class="p-3 border-bottom text-center">
+                        <h6 class="main-notification-title">تنبيهات</h6>
+                    </div>
+                    <div class="main-notification-list mCustomScrollbar _mCS_2 mCS-autoHide mCS-dir-rtl mCS_no_scrollbar" style="position: relative; overflow: visible;">
+                        <div id="mCSB_2" class="mCustomScrollBox mCS-minimal mCSB_vertical mCSB_outside" tabindex="0" style="max-height: 230px;">
+                            <div id="mCSB_2_container" class="mCSB_container mCS_y_hidden mCS_no_scrollbar_y" style="position:relative; top:0; left:0;" dir="rtl">
+                       
+                                    <a href="@Url.Action("Inbox", "Requests")" class="dropdown-item d-flex border-top">
+                                        <div class="text-pink tx-18 ml-3 ">
+                                            <i class="fe fe-user"></i>
+                                        </div>
+                                        <div>
+                                            <h8 class="mb-1">طلبات استاذان </h8><label class="badge bg-success nav-link-badge" id="CountRequest1">0</label>
+
+                                        </div>
+                                    </a>
+
+
+</div>
+                        </div><div id="mCSB_2_scrollbar_vertical" class="mCSB_scrollTools mCSB_2_scrollbar mCS-minimal mCSB_scrollTools_vertical" style="display: none;"><div class="mCSB_draggerContainer"><div id="mCSB_2_dragger_vertical" class="mCSB_dragger" style="position: absolute; min-height: 50px; top: 0px;"><div class="mCSB_dragger_bar" style="line-height: 50px;"></div></div><div class="mCSB_draggerRail"></div></div></div>
+                    </div>
+                    <div class="dropdown-footer">
+               
+                    </div>
+                </div>
+            </div>
+            <span id="messages" class="warning"></span>
+            <div class="dropdown main-profile-menu">
+                <a class="main-img-user" href="">
+
+
+                    <img alt="" src="~/Imgs/User.jpg">
+                </a>
+                <div class="dropdown-menu">
+                    <div class="main-header-profile">
+                        <h6>@User.Identity.GetUserName()</h6>
+                        @*<span>Administrator</span>*@
+                    </div>
+                    @*tml.ActionLink("Log in", "Login", "Account", routeValues: null, htmlAttributes: new { id = "loginLink" ,class="dropdown-item" })*@
+                    @*<a class="dropdown-item" href="@Url.Action("ChangePassword", "Manage")"><i class="si si-user"></i> تغير كلمة المرور</a>*@
+                    <a class="dropdown-item" href="@Url.Action("Login", "Account")"><i class="si si-power"></i> تسجيل خروج</a>
+                </div>
+            </div>
+            @*<div class="main-header-sidebar-notification">
+                <a href="#" class="header-link" data-toggle="sidebar-left" data-target=".sidebar-left">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="eva eva-options-2-outline header-icons"><g data-name="Layer 2"><g data-name="options-2"><rect width="24" height="24" transform="rotate(90 12 12)" opacity="0"></rect><path d="M19 9a3 3 0 0 0-2.82 2H3a1 1 0 0 0 0 2h13.18A3 3 0 1 0 19 9zm0 4a1 1 0 1 1 1-1 1 1 0 0 1-1 1z"></path><path d="M3 7h1.18a3 3 0 0 0 5.64 0H21a1 1 0 0 0 0-2H9.82a3 3 0 0 0-5.64 0H3a1 1 0 0 0 0 2zm4-2a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"></path><path d="M21 17h-7.18a3 3 0 0 0-5.64 0H3a1 1 0 0 0 0 2h5.18a3 3 0 0 0 5.64 0H21a1 1 0 0 0 0-2zm-10 2a1 1 0 1 1 1-1 1 1 0 0 1-1 1z"></path></g></g></svg>
+                </a>
+            </div>*@
+        </div>
+    </div>
+</div>

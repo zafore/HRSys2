@@ -1,0 +1,85 @@
+﻿@model IEnumerable<HRSys.Models.Pr_User_Inbox_Result>
+@using MVCEncrypt;
+@{
+    ViewBag.Title = "My_Request";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="card">
+<div class="card-header"><h2>My Inbox</h2></div>
+    <div class="card-body">
+        <table class="table table-bordered ">
+            <tr class="label-success">
+                <th>#</th>
+                <th> Request #</th>
+
+
+                <th>
+                    <span> Request Type </span>
+                </th>
+
+                <th>
+                    <span> Applicant Name </span>
+                </th>
+                <th>
+                    <span> Applicant Number </span>
+                </th>
+                <th>
+                    <span>Applicant Department </span>
+                </th>
+                <th>
+
+                    Request Level
+                </th>
+                @*<th>
+                        Assigned Date
+                    </th>*@
+                <th></th>
+            </tr>
+            @{ int i = 0 ; }
+            @foreach (var item in Model.OrderByDescending(x => x.Request_ID))
+{
+
+                <tr>
+
+                    <td>
+                        @{ i ++;
+                        }
+                        @i
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Request_ID)
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Application_Name_Eng)
+                    </td>
+
+                    <td>
+                        <label>@item.FIRSTNAME  @item.LASTNAME</label>
+                    </td>
+                    <td>
+                        <label>@item.EMPLOYEE_NO</label>
+                    </td>
+                    <td>
+                        <label>@item.empDepartment</label>
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Application_Level_Name)
+                    </td>
+                    @*<td>
+                                    @Html.DisplayFor(modelItem => item.
+                        )        </td>*@
+                    <td>
+
+                        <a href='@Url.ActionEnc("mySecret", "Request_Process", new {ReqLevel=item.Request_Level_Id , Request_ID = item.Request_ID })'>View</a>
+                    </td>
+
+                </tr>
+}
+
+        </table>
+    </div>
+</div>

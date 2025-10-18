@@ -1,0 +1,64 @@
+﻿@model List<Present.Models.AspNetUser>
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+@*<body>
+    <div id="loading" style="display: none;">
+        <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+    </div>
+    <div class="col-12">
+        <div class="card mg-b-20">
+            <div class="card-body">
+                <div class="main-content-label mg-b-5">
+                    جدول المستخدمين
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table text-md-nowrap" id="example1">
+                        <thead>
+                            <tr>
+                                <th>
+                                   اسم المستخدم
+                                </th>
+                                <th>
+                            اسم الموظف
+                                </th>
+                                <th>
+                         رقم وظيفي
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model)
+            {
+                                <tr>
+                                    <td>
+                                   @item.UserName
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Employee.Employee_Name)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Employee.Employee_Number)
+                                    </td>
+                                  <td>
+                                      @Ajax.ActionLink("الصلاحيات", "UserRole", "Account", new { Id = item.Id }, new AjaxOptions { UpdateTargetId = "DivRoles",OnBegin= "Start_Loader();", OnSuccess = "End_Loader();",  OnComplete = "ShowPopup();End_Loader();" }, new {@class="btn btn-info ", data_toggle = "modal", data_target = "#myModal" })
+                                    
+                                    @*<button type="button" class="btn btn-info " data-toggle="modal" data-target="#myModal">الصلاحيات</button>*@
+                                  
+                                  @*</td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>*@
+

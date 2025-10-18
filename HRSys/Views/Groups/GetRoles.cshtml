@@ -1,0 +1,125 @@
+﻿@model List<Present.Models.AspNetUserRole>
+
+
+@{
+    ViewBag.Title = "اضافة الصلاحيات";
+    Layout = null;
+}
+
+@{
+
+    IEnumerable<Present.BLL.RoleType> Roles = ViewData["Roles"] as IEnumerable<Present.BLL.RoleType>;
+}
+
+
+
+    @using (Ajax.BeginForm("AddRoles", "Groups", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "DivRoles", OnSuccess = "OnSuccess(FN='MachinesForm')", OnFailure = "not8()" }, new { id = "MachinesForm" }))
+    {
+    @Html.AntiForgeryToken()
+    <div class="col-12">
+        <div class="card mg-b-20">
+            <div class="card-body">
+                <div class="form-horizontal">
+                    <div class="form-group">
+
+                        <div class="parsley-input col-md-12" id="fnWrapper">
+                            <div class="form-group mb-lg-0">
+                                <input type="hidden" name="Group_ID" value="@ViewBag.Group_ID" />
+                                <label class="form-label mg-b-5">الصلاحيات</label>
+                                <select multiple="multiple" name="Roles" id="Roles" class="multiselect" required>
+
+                                    @foreach (var RoleType in Roles)
+                            {
+
+                        <optgroup label="@RoleType.Role_Type_Name" class="text-primary">
+                            @foreach (var role in RoleType.RoleList)
+                                    {
+                                    <option value="@role.Id">@role.NameAr</option>
+
+
+                                    }
+
+
+                        </optgroup>
+
+                            }
+                                    }
+
+                                </select>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="mg-t-30 pull-left ">
+                        <button class="btn btn-success pd-x-20" type="submit">حفظ</button>
+
+                        <input type="reset" value="اخلاء" class="btn btn-main-primary pd-x-20" id="btnClear" />
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+                }
+
+                <div class="col-12">
+                    <div class="card mg-b-20">
+                        <div class="card-body">
+                            <div class="main-content-label mg-b-5">
+                                جدول الصلاحيات
+                            </div>
+
+
+                            <div class="stripe row-border order-column" style="width:100%">
+                                <table id="example" class="table table-bordered" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                الصلاحية
+                                            </th>
+
+                                            <th>
+
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model)
+                        {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.AspNetRole.NameAr)
+                            </td>
+
+
+                            <td>
+
+                              
+                                @Ajax.ActionLink("مسح", "DeleteRole", "Groups", new { UserRolesId = item.UserRolesId, Group_ID = item.Group_ID }, new AjaxOptions { UpdateTargetId = "DivRoles", OnBegin = "Start_Loader();", OnSuccess = "End_Loader();", OnComplete = "ShowPopup();End_Loader();" }, new { @class = "btn btn-danger ",onclick = "return confirm('هل انت متاكد من العملية ؟؟')"  })
+                            </td>
+
+                        </tr>
+                        }
+                                    </tbody>
+
+
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+@*<script src="~/Scripts/jquery-1.10.2.js"></script>*@
+                @*<script src="~/BLL/Loader.js"></script>*@
+         
+                <script src="~/assets/plugins/multipleselect/multiple-select.js"></script>
+                <script src="~/assets/plugins/multipleselect/multi-select.js"></script>
+
+          
+

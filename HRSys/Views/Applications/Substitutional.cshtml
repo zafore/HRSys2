@@ -1,0 +1,166 @@
+﻿@model HRSys.Models.SubstitutionalEmp
+
+@{
+    ViewBag.Title = "Substitutional";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    List<HRSys.Models.SubstitutionalEmp> ListSub = ViewBag.ListSub as List<HRSys.Models.SubstitutionalEmp>;
+}
+
+<div class="card">
+    <div class="card-header"><h2>Substitutional Employee</h2></div>
+    <div class="card-body">
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-group">
+                    @Html.LabelFor(model => model.EmpID, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+
+                        <select name="EmpID" id="EmpID" class="form-control Ssearch" required></select>
+                        @Html.ValidationMessageFor(model => model.EmpID, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ToEmpId, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+
+                        <select name="ToEmpId" id="ToEmpId" class="form-control Ssearch" required></select>
+                        @Html.ValidationMessageFor(model => model.ToEmpId, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.FromDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.FromDate, new { htmlAttributes = new { @class = "form-control", @Type = "Date", @Required = "required" } })
+                        @Html.ValidationMessageFor(model => model.FromDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ToDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.ToDate, new { htmlAttributes = new { @class = "form-control", @Type = "Date", @Required = "required" } })
+                        @Html.ValidationMessageFor(model => model.ToDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Save" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<br />
+<br />
+<div class="card">
+  
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <td>@Html.LabelFor(model => model.EmpID)</td>
+                    <td>@Html.LabelFor(model => model.ToEmpId  )</td>
+                    <td>@Html.LabelFor(model => model.FromDate  )</td>
+                    <td>@Html.LabelFor(model => model.ToEmpId   )</td>
+                    <td></td>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in ListSub)
+                {
+                <tr>
+                    <td>@item.Employe.FIRSTNAME @item.Employe.LASTNAME</td>
+                    <td>@item.Employe1.FIRSTNAME @item.Employe1.LASTNAME</td>
+                    <td>@item.FromDate.ToString("dd-MM-yyyy")</td>
+                    <td>@item.ToDate.ToString("dd-MM-yyyy")</td>
+                    <td>@Html.ActionLink("Delete", "DeleteSubstitutional", new { SubstitutionalEmpId = item.SubstitutionalEmpId })</td>
+                    
+                </tr>
+                }
+            </tbody>
+        </table>
+        
+    </div>
+</div>
+
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+
+    <script>
+        var EmpTo = [];
+        $(document).ready(function () {
+            LoadEmployees();
+            $('.Ssearch').select2({
+                placeholder: "Select",
+
+            });
+        });
+        function LoadEmployees() {
+            var url = '@Url.Action("SearchJson", "Emp")';
+            var DropData = $.getJSON(url, { EMPSTATUSID: 1 }, function (data) {
+
+                var $select = document.getElementById('EmpID');
+
+                EmpTo = data;
+                $.each(data, function (i, DropD) {
+
+
+                    var $option = $("<option>", { value: DropD.EMPID, text: DropD.FIRSTNAME + ' ' + DropD.LASTNAME + '-' + DropD.EMPLOYEE_NO });
+                    $option.appendTo($select);
+
+                })
+
+
+                $('#EmpID').select2({
+                    placeholder: "Select",
+                    allowClear: true
+                });
+                ToEmp();
+
+            });
+
+
+
+
+
+
+        }
+
+
+
+        function ToEmp() {
+
+            var $select = document.getElementById('ToEmpId');
+
+
+            $.each(EmpTo, function (i, DropD) {
+
+
+                var $option = $("<option>", { value: DropD.EMPID, text: DropD.FIRSTNAME + ' ' + DropD.LASTNAME + '-' + DropD.EMPLOYEE_NO });
+                $option.appendTo($select);
+            }).done(function (data) {
+
+                $('#ToEmpId').select2({
+                    placeholder: "Select",
+                    allowClear: true
+                });
+
+
+            });
+        }
+
+
+
+    </script>

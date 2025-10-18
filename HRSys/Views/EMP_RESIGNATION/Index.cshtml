@@ -1,0 +1,163 @@
+﻿<div id="DivEMPRESIGNATION">
+    @model HRSys.Models.EMP_RESIGNATION
+    @{
+        Layout = null;
+        List<HRSys.Models.EMP_RESIGNATION> RESIGNATIONList = ViewBag.RESIGNATIONList as List<HRSys.Models.EMP_RESIGNATION>;
+        HRSys.Models.EMPLOYEMENT EMPLOYEMENT = ViewBag.EMPLOYEMENT as HRSys.Models.EMPLOYEMENT;
+    }
+
+
+    <div class="card">
+
+        <div class="card-body">
+
+            @using (Ajax.BeginForm("Create", "EMP_RESIGNATION", new AjaxOptions()
+            {
+
+
+                InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+                UpdateTargetId = "DivEMPRESIGNATION",
+
+                OnComplete = " GetUserInfo();location.reload();"
+                ,
+                OnSuccess = "Done();"
+            }, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    <input type="hidden" name="EMPLOYEMENT_ID" value="@EMPLOYEMENT.EMPLOYEMENT_ID" />
+                
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.EMPLOYEMENT_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+
+                            <label class="form-control">@EMPLOYEMENT.Employe.FIRSTNAME -@EMPLOYEMENT.Employe.LASTNAME </label>
+
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.EMPLOYEMENT.Employe.EMPLOYEE_NO, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+
+                            <label class="form-control">@EMPLOYEMENT.Employe.EMPLOYEE_NO</label>
+
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Resignation_Date, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Resignation_Date, new { htmlAttributes = new { type = "date", @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Resignation_Date, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Reason, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+
+                            <textarea name="Reason" class="form-control" rows="4"></textarea>
+                            @Html.ValidationMessageFor(model => model.Reason, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+
+
+
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Request_Id, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Request_Id, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Request_Id, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10">
+                            <input type="submit" value="Create" class="btn btn-success" />
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+
+            <br />
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.EMPLOYEMENT.Employe.FIRSTNAME)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.EMPLOYEMENT.Employe.LASTNAME)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.EMPLOYEMENT.Employe.EMPLOYEE_NO)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.EMPLOYEMENT.Department.Department_Name_Eng)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Resignation_Date)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Reason)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Cr_date)
+                        </th>
+
+                    
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Request_Id)
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in RESIGNATIONList)
+            {
+                        <tr>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.EMPLOYEMENT.Employe.FIRSTNAME)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.EMPLOYEMENT.Employe.LASTNAME)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.EMPLOYEMENT.Employe.EMPLOYEE_NO)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.EMPLOYEMENT.Department.Department_Name_Eng)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Resignation_Date)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Reason)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Cr_date)
+                            </td>
+
+                       
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Request_Id)
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

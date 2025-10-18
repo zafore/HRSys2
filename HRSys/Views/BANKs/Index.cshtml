@@ -1,0 +1,41 @@
+﻿@model IEnumerable<HRSys.Models.BANK>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card">
+   
+    <div class="card-body">
+
+        <p>
+            @Html.ActionLink("Create New", "Create")
+        </p>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.BANK_NAME)
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.BANK_NAME)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { id = item.BANK_ID }) |
+                      
+                        @Html.ActionLink("Delete", "Delete", new { id = item.BANK_ID })
+                    </td>
+                </tr>
+            }
+
+        </table>
+
+        </div>
+    </div>

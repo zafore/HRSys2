@@ -1,0 +1,473 @@
+﻿﻿@model IEnumerable<HRSys.Models.Application>
+@{
+    ViewBag.Title = "RequestForm";
+    Layout = null;
+    List<HRSys.Controllers.RequestsController.ApplicationData> ApplicationData = ViewBag.ApplicationData as List<HRSys.Controllers.RequestsController.ApplicationData>;
+    HRSys.Models.EmpManager directManager = ViewBag.directManager as HRSys.Models.EmpManager;
+}
+
+<br />
+
+@*@if (ViewBag.Massage != null)
+    {
+        var message = ViewBag.Massage;
+
+        <script>
+
+            alert("@message");
+
+
+
+    </script>
+
+    }*@
+
+@foreach (var item in ApplicationData)
+{
+    <div class="card" id="DivRequestForm" >
+        <div class="form-horizontal">
+
+
+
+
+            <table class="table table">
+                <thead class="label-danger">
+                    <tr>
+                        @*<th>Employee Name</th>*@
+                        <th>Request Type</th>
+                        <th>Request will be sent to</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        @*<td>@item.FullName</td>*@
+                        <td>@item.Application_Name_Eng</td>
+                        <td>@item.Department_Name_Eng</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="card">
+                @foreach (var Level in item.ApplicationLevels)
+                {
+
+
+
+                    <div class="card-body">
+                        <div class="form-horizontal">
+
+                            @*@using (Ajax.BeginForm("RequestForm", "Requests", new AjaxOptions()
+                                {
+                                    HttpMethod = "Post",
+
+                                    InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+                                    UpdateTargetId = "DivNewRequest",
+                                    OnBegin = "StartLoader();",
+                                    OnComplete = "EndLoader();"
+                                }, new { enctype = "multipart/form-data" }))
+                                {*@
+                            @*onclick="*@
+                            @using (Html.BeginForm("RequestForm", "Requests", FormMethod.Post, new { enctype = "multipart/form-data", onsubmit = "StartLoader()" }))
+                            {
+
+                                <input type="hidden" name="Application_Id" value="@ViewBag.Application_Id" />
+                                
+                                <br />
+                                <hr />
+                                            {
+                                                int i = 0;
+
+                                                foreach (var Req in Level.Requerments)
+                                                {
+
+
+                                                    @Html.Hidden("[" + i + "].Application_Requirement_Id", (int)Req.Application_Requirement_Id)
+            
+                                        var DivId = "Div" + Req.Application_Requirement_Id;
+                                        <div class="form-group" id="@DivId">
+                                            <label class="col-md-4 control-label">  @Req.Column_Name_Value</label>
+                                            <div class="col-md-12 selectContainer">
+                                                <div class="input-group">
+    <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
+
+    @if (Req.Tools_Id == 1)
+    {
+        <input type="text" class="form-control" name="[@i].S_Value" required=@Req.Is_Required />
+
+    }
+
+    @if (Req.Tools_Id == 2)
+                                {
+        <input type="number" class="form-control" id="@Req.FixId" name="[@i].S_Value" required=@Req.Is_Required />
+
+    }
+    @if (Req.Tools_Id == 3)
+    {
+        if (Req.UseMin != null)
+        {
+            <input type="date" min=@DateTime.Now.ToString("yyyy-MM-dd") class="form-control" id="@Req.FixId" onchange="@Req.FnRun" name="[@i].S_Date" required=@Req.Is_Required />
+        }
+        else
+        {
+            <input type="date" class="form-control" id="@Req.FixId" onchange="@Req.FnRun" name="[@i].S_Date" required=@Req.Is_Required />
+        }
+
+    }
+    @if (Req.Tools_Id == 9)
+    {
+
+
+
+        <div>
+
+            <div class="controls input-append date form_datetime" data- data-date-format="mm/dd/yyyy HH:ii p">
+                <input class="form-control" size="16" name=[@i].S_Date type="text" value="" readonly>
+                <span class="add-on"><i class="icon-remove"></i></span>
+                <span class="add-on"><i class="icon-th"></i></span>
+            </div>
+            <input type="hidden" id=[@i] value="" /><br />
+        </div>
+
+
+
+
+
+
+
+
+    }
+    @if (Req.Tools_Id == 4)
+    {
+        if (Req.Requerment_Details != null)
+        {
+            <select name="[@i].NewDrop" id="@Req.FixId" class="form-control SSearch " onchange="@Req.FnRun" required="@Req.Is_Required">
+
+                @foreach (var Drop in Req.Requerment_Details)
+                {
+
+                    <option value="@Drop.Application_Req_Details_Id"> @Drop.App_Req_D_Value </option>
+                }
+            </select>
+
+
+        }
+
+
+
+
+    }
+    @if (Req.Tools_Id == 5)
+    {
+        //FromDataBase
+
+        if (Req.Shared_Table_Id != null)
+        {
+
+
+
+            <script type="text/javascript">
+                                                         LoadSharedTable(@Req.Application_Requirement_Id);
+            </script>
+                                                            <select id="@Req.Application_Requirement_Id" class="form-control Ssearch" name="[@i].S_Shared_Table_Id_Value" required=@Req.Is_Required onchange="@Req.FnRun"></select>
+                                                            @*<div id="@Req.Application_Requirement_Id">
+
+
+                                                                </div>*@<div id="@Req.Application_Requirement_Id">
+
+
+                                                            </div><div id="@Req.Application_Requirement_Id">
+
+
+                                                            </div><div id="@Req.Application_Requirement_Id">
+
+
+                                                            </div><div id="@Req.Application_Requirement_Id">
+
+
+                                                            </div><div id="@Req.Application_Requirement_Id">
+
+
+                                                            </div><div id="@Req.Application_Requirement_Id">
+
+
+                                                            </div><div id="@Req.Application_Requirement_Id">
+
+
+                                                            </div>
+
+
+
+        }
+    }
+    @if (Req.Tools_Id == 6)
+                                {///CheckBox New
+                                    foreach (var S_Details in Req.Requerment_Details)
+                                    {
+
+
+            <label class="checkbox-inline"><input class="form-control" type="checkbox" name="[@i].Application_Req_Details_Id" id="@Req.Application_Requirement_Id" value="@S_Details.Application_Req_Details_Id">@S_Details.App_Req_D_Value</label>
+
+
+        }
+    }
+
+
+    @if (Req.Tools_Id == 7)
+                                {///CheckBox From Data Base
+        <input type="checkbox" class="form-control" name="[@i].S_Shared_Table_Id_Value" />
+
+    }
+
+    @if (Req.Tools_Id == 8)
+    {///Upload
+        <div class="row" style="width:100%">
+            <div class="col-11"><input type="file"   name="[@i].files" id="file1" class="form-control" accept="image/jpeg,application/pdf" multiple="multiple" required="@Req.Is_Required" /></div>
+            <div class=""> &nbsp;&nbsp;&nbsp;<label style="font-size:15px;color:red;margin-top:0;" for="file1">Only PDF and JPG files are accepted</label></div>
+        </div>
+
+
+
+
+    }
+                                                    @if (Req.Tools_Id == 11)
+                                                    {///Upload
+                                                        <div class="row" style="width:100%">
+                                                            <div class="col-11"><input type="file" name="[@i].files" id="file1" class="form-control"  multiple="multiple" required="@Req.Is_Required" /></div>
+
+                                                        </div>
+
+
+
+
+                                                    }
+
+
+
+                                                    @if (Req.Tools_Id == 10)
+                                                    {
+
+                                                        <div id="@Req.Application_Requirement_Id" style="width:100%"></div>
+                                                        <script>
+
+        var Functionname = '@Req.Displaylinks.DisplayFunction';
+        var Emp = '@item.EmpId';
+        var DivId = '@Req.Application_Requirement_Id';
+
+        // Call function:
+        window[Functionname](Emp, DivId);
+                                                        </script>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        i++;
+                                    }
+
+
+
+
+
+
+                                }
+                                if (Level.LevelAssigns.Count == 0)
+                                {
+                                    <label for="file1">Select Next Level Assigned To</label>
+                                    <div id="divAssigned">
+                                        <select class='form-control Ssearch' id='Assigned_To_Emp_Id' name='Assigned_To_Emp_Id' required></select>
+                                    </div>
+                                    <script type="text/javascript">
+                                   LoadEmp();
+                                    </script>
+                                }
+                                else
+                                {
+                                    if (Level.LevelAssigns != null)
+                                    {
+                                        var Tomanager = Level.LevelAssigns.First().Assigned_To_Manager_Type_Id;
+                                        var ToEmp = Level.LevelAssigns.First().Assigned_To_Emp_Id;
+                                        if (Tomanager != null)
+                                        {
+
+                                            if (directManager.Manager_L1 != null)
+                                            {
+                                                <input type="hidden" value="@directManager.Manager_L1" name="Assigned_To_Emp_Id" />
+                                            }
+                                            else
+                                            {
+                                                <label for="file1">Select Next Level Assigned To</label>
+                                                <div id="divAssigned">
+                                                    <select class='form-control Ssearch' id='Assigned_To_Emp_Id' name='Assigned_To_Emp_Id' required></select>
+                                                </div>
+                                                <script type="text/javascript">
+                                   LoadEmp();
+                                                </script>
+                                            }
+                                        }
+                                        else if (ToEmp != null)
+                                        {
+                                            <input type="hidden" value="@ToEmp" name="Assigned_To_Emp_Id" id="Assigned_To_Emp_Id" />
+                                        }
+                                        else
+                                        {
+                                            <label for="file1">Select Next Level Assigned To</label>
+                                            <div id="divAssigned">
+                                                <select class='form-control Ssearch' id='Assigned_To_Emp_Id' name='Assigned_To_Emp_Id' required></select>
+                                            </div>
+                                            <script type="text/javascript">
+                                   LoadEmp();
+                                            </script>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <label for="file1">Select Next Level Assigned To</label>
+                                        <div id="divAssigned">
+                                            <select class='form-control Ssearch' id='Assigned_To_Emp_Id' name='Assigned_To_Emp_Id' required></select>
+                                        </div>
+                                            <script type="text/javascript">
+                                   LoadEmp();
+                                            </script>
+                                    }
+
+                                }
+                                <br />
+                                <br />
+                                <hr />
+
+                                <input type="submit" value="Send Request" class="btn btn-success pull-right"  />
+                                <a href="@Url.Action("New_Request","Requests")" class="btn btn-danger">Cancel</a>
+
+
+
+
+                            }
+
+
+                        </div>
+                    </div>
+
+
+                }
+            </div>
+
+        </div>
+    </div>
+}
+
+
+
+<div id="DivRequestDetail"></div>
+
+
+<script>
+    $('INPUT[type="file"]').change(function () {
+
+        if (typeof ($("file")[0].files) != "undefined") {
+            var size = parseFloat($("#fileUpload")[0].files[0].size / 1024).toFixed(2);
+            alert(size + " KB.");
+        } else {
+            alert("This browser does not support HTML5.");
+        }
+
+                var ext = this.value.match(/\.(.+)$/)[1];
+                switch (ext) {
+                    case 'jpg':
+                    case 'JPG':
+                    case 'PDF':
+                    case 'pdf':
+
+
+                        break;
+                    default:
+                        Swal.fire("warning!", "This is not an allowed file type." ,"error")
+                      
+                        this.value = '';
+                }
+            });
+</script>
+<script type="text/javascript">
+  
+    $("#LeaveDays").keyup(function () {
+		try
+		{
+
+        var LeaveDaysBalance = $("#LeaveDaysBalance").val();
+
+		var SetDays=	 parseInt($('#LeaveDays').val(),10);
+
+
+        if (SetDays > LeaveDaysBalance) {
+
+            Swal.fire("warning!", "you can't request for more than your leave balance .please contact your  Direct Manager !", "error");
+            $("#LeaveDays").val("");
+
+        }
+			else
+			{
+
+			}
+		}
+		catch(e)
+		{
+		alert(e)
+		}
+
+    });
+        $(document).ready(function () {
+
+            $('.Ssearch').select2({
+               placeholder: "Select",
+
+           });
+
+        });
+</script>
+<script>
+
+    function Fndate()
+    {
+        var Fdate = document.getElementById('Fdate').value;
+        var Tdate = document.getElementById('Tdate').value;
+        var date1 = new Date(Fdate);
+        var date2 = new Date(Tdate);
+        if (date2 >= date1) {
+            // To calculate the time difference of two dates
+            var Difference_In_Time = date2.getTime() - date1.getTime();
+
+            // To calculate the no. of days between two dates
+            var Difference_In_Days = Difference_In_Time / (1000 * 3600 * 24);
+            $("#LeaveDays").empty();
+            document.getElementById("LeaveDays").value = Difference_In_Days + 1;
+		  var LeaveDaysBalance = $("#LeaveDaysBalance").val();
+
+		var SetDays=	 parseInt($('#LeaveDays').val(),10);
+
+
+        if (SetDays > LeaveDaysBalance) {
+
+            Swal.fire("warning!", "you can't request for more than your leave balance .please contact your  Direct Manager !", "error");
+            $("#LeaveDays").val("");
+
+        }
+        } else {
+
+
+            Swal.fire("warning!", "please select date correctly!", "error");
+
+            document.getElementById('Fdate').value = "";
+            document.getElementById('Tdate').value = "";
+        }
+
+
+    }
+</script>
+
+@Html.Partial("_Request")
+
+
+
+@*<link href="~/assets/plugins/multipleselect/multiple-select.css" rel="stylesheet" />
+    <script src="~/assets/plugins/multipleselect/multiple-select.js"></script>*@
+<link href="~/assets/plugins/multipleselect/multiple-select.css" rel="stylesheet" />
+<script src="~/assets/plugins/multipleselect/multiple-select.js"></script>

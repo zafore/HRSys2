@@ -1,0 +1,51 @@
+﻿@model Present.Models.TempEmployee
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_LayoutMainPage.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>TempEmployee</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Employee_Number)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Employee_Number)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Employee_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Employee_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Employee.Employee_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Employee.Employee_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Machine.MachineName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Machine.MachineName)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.TempEmployeId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

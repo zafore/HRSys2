@@ -1,0 +1,115 @@
+﻿@model HRSys.Models.EMPLOYEMENT
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>EMPLOYEMENT</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.CR_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CR_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CR_USERID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CR_USERID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UPDATE_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UPDATE_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UPDATE_USER)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UPDATE_USER)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IS_USED)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IS_USED)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EMPLOYMENT_STATUS_ID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EMPLOYMENT_STATUS_ID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EMPLOYMENT_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EMPLOYMENT_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DEPARTMENT.DEPT_NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DEPARTMENT.DEPT_NAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Employe.FIRSTNAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Employe.FIRSTNAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GRADE_LEVEL.ACOUNT_NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GRADE_LEVEL.ACOUNT_NAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GRADE_LEVEL1.ACOUNT_NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GRADE_LEVEL1.ACOUNT_NAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.JOB_DESCRIPTION.JOB_TITLE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.JOB_DESCRIPTION.JOB_TITLE)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.EMPLOYEMENT_ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,58 @@
+﻿@model IEnumerable<Present.Models.Branch>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="col-12">
+    <div class="card mg-b-20">
+        <div class="card-body">
+
+            <p>
+                @Html.ActionLink("اضافة فرع", "Create")
+            </p>
+            <table class="table">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Branch_Name)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Branch_InUse)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Area.Area_Name)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Governorate.Governorate_Name)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Branch_Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Branch_InUse)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Area.Area_Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Governorate.Governorate_Name)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "Edit", new { id = item.Branch_Id }) |
+                            @Html.ActionLink("Details", "Details", new { id = item.Branch_Id }) |
+                            @Html.ActionLink("Delete", "Delete", new { id = item.Branch_Id })
+                        </td>
+                    </tr>
+                }
+
+            </table>
+            </div>
+</div>
+</div>

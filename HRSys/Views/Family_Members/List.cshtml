@@ -1,0 +1,65 @@
+﻿@model HRSys.Models.Family_Members
+
+@{
+    Layout = null;
+    List<HRSys.Models.Family_Members> FamilyList = ViewBag.FamilyList as List<HRSys.Models.Family_Members>;
+
+}
+
+
+<div class="card">
+
+    <div class="card-body">
+
+
+        <table class="table" id="example1">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FullName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.GenderId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Relative_TypeId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.IdCardNo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.PassportNo)
+                    </th>
+
+
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in FamilyList)
+            {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FullName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.GENDER.GENDER_Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.RelativeType.RelativeTypeName)
+                        </td>
+                        <td>
+
+                            <a href="@Url.Content("../" + item.MemberAttach)" target="_blank">@item.IdCardNo</a>
+                        </td>
+
+                        <td><a href="@Url.Content("../" + item.PassportAttach)" target="_blank">@item.PassportNo</a></td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>
+

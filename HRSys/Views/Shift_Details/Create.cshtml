@@ -1,0 +1,203 @@
+﻿@*odel Present.Models.Shift_Details*@
+
+@{
+    ViewBag.Title = "Create";
+    Layout = null;
+}
+
+hi from sheft Details
+@*<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+<div class="col-12">
+    <div class="card mg-b-20">
+        <div class="card-body">
+            <div class="main-content-label mg-b-5">
+                جدول الاجهزة
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table text-md-nowrap" id="example1">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Shift_hours)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Shift_Parts)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Start_Allow_Time)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.End_Allow_Time)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Start_Shift_Time)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.End_Shift_Time)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Shift_D_In_Use)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Day_Off)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Shift.Shift_Name)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.WeekDay.DayNameEng)
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Shift_hours)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Shift_Parts)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Start_Allow_Time)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.End_Allow_Time)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Start_Shift_Time)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.End_Shift_Time)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Shift_D_In_Use)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Day_Off)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Shift.Shift_Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.WeekDay.DayNameEng)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.Shift_D_Id }) |
+                @Html.ActionLink("Details", "Details", new { id = item.Shift_D_Id }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.Shift_D_Id })
+            </td>
+        </tr>
+                </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+</div>*@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@*<div class="container">
+    <table id="myTable" class=" table order-list">
+        <thead>
+            <tr>
+                <td>Name</td>
+                <td>Gmail</td>
+                <td>Phone</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="col-sm-4">
+                    <input type="text" name="name" class="form-control" />
+                </td>
+                <td class="col-sm-4">
+                    <input type="mail" name="mail" class="form-control" />
+                </td>
+                <td class="col-sm-3">
+                    <input type="text" name="phone" class="form-control" />
+                </td>
+                <td class="col-sm-2">
+                    <a class="deleteRow"></a>
+                </td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5" style="text-align: left;">
+                    <input type="button" class="btn btn-lg btn-block " id="addrow" value="Add Row" />
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+<script src="~/Scripts/bootstrap.min.js"></script>
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+
+
+<script>
+
+    $(document).ready(function () {
+        var counter = 0;
+
+        $("#addrow").on("click", function () {
+            var newRow = $("<tr>");
+            var cols = "";
+            cols += '<td><input type="button" class="ibtnDel btn btn-md btn-danger "  value="Delete"></td>';
+            cols += '<td><input type="text" class="form-control" name="name' + counter + '"/></td>';
+            cols += '<td><input type="text" class="form-control" name="mail' + counter + '"/></td>';
+            cols += '<td><input type="text" class="form-control" name="phone' + counter + '"/></td>';
+
+
+            newRow.append(cols);
+            $("table.order-list").append(newRow);
+            counter++;
+        });
+
+
+
+        $("table.order-list").on("click", ".ibtnDel", function (event) {
+            $(this).closest("tr").remove();
+            counter -= 1
+        });
+
+
+    });
+
+
+
+    function calculateRow(row) {
+        var price = +row.find('input[name^="price"]').val();
+
+    }
+
+    function calculateGrandTotal() {
+        var grandTotal = 0;
+        $("table.order-list").find('input[name^="price"]').each(function () {
+            grandTotal += +$(this).val();
+        });
+        $("#grandtotal").text(grandTotal.toFixed(2));
+    }
+</script>*@

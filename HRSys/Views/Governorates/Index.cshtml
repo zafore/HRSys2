@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Present.Models.Governorate>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="col-12">
+    <div class="card mg-b-20">
+        <div class="card-body">
+
+            <p>
+                @Html.ActionLink("اضافة", "Create")
+            </p>
+            <table class="table">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Governorate_Name)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Governorate_Use)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Area.Area_Name)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Governorate_Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Governorate_Use)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Area.Area_Name)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "Edit", new { id = item.Governorate_Id }) |
+                            @Html.ActionLink("Details", "Details", new { id = item.Governorate_Id }) |
+                            @Html.ActionLink("Delete", "Delete", new { id = item.Governorate_Id })
+                        </td>
+                    </tr>
+                }
+
+            </table>
+            </div>
+</div>
+</div>

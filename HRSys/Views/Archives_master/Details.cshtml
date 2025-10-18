@@ -1,0 +1,83 @@
+﻿@model HRSys.Models.Archives_master
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Archives_master</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Archives_master_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Archives_master_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Archives_master_Note)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Archives_master_Note)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Cr_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Cr_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Archives_master_Active)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Archives_master_Active)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Up_UserId)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Up_UserId)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.up_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.up_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.AspNetUser.Email)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AspNetUser.Email)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Department.Department_Name_Eng)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Department.Department_Name_Eng)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Archives_master_Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

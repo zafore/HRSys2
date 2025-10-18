@@ -1,0 +1,61 @@
+﻿@model IEnumerable<HRSys.Models.DEDUCTION_MAST>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card card-custom">
+
+    <p>
+        @Html.ActionLink("Create New", "Create")
+    </p>
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.DEDUCTION_MAST_NAME)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DEDUCTION_MAST_DESC)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DEDUCTION_MAST_STATUS_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cr_UserId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cr_Date)
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DEDUCTION_MAST_NAME)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DEDUCTION_MAST_DESC)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DEDUCTION_MAST_STATUS_ID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cr_UserId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cr_Date)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.DEDUCTION_MAST_Id }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.DEDUCTION_MAST_Id }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.DEDUCTION_MAST_Id })
+                </td>
+            </tr>
+        }
+
+    </table>
+
+    </div>

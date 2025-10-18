@@ -1,0 +1,351 @@
+﻿@model IEnumerable<HRSys.Models.Request_Level>
+@using MVCEncrypt; 
+@{
+    ViewBag.Title = "My_Request_Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.5/jspdf.min.js"></script>  
+@Html.Partial("_Request")
+<div style="text-align:right">
+    
+    <button  id="create_pdf"  class="btn pull-right" style="color:white; background-color:#125fb0">PDF <i class="flaticon-file" style="color:#ffffff"></i></button>
+    <button id="PrintExl" class="btn pull-right" style="color:white; background-color:#125fb0">Excel <i class="flaticon-file" style="color:#ffffff"></i></button>
+</div>
+<div class="card noExl">
+
+    <div class="form-horizontal">
+
+
+        <input type="hidden" id="Request_ID" value="@Model.First().Request_ID" />
+
+        <table class="table  table-bordered">
+            <thead class="label-danger">
+                <tr>
+                    <th>Request #</th>
+                    @*<th>Employee Name</th>*@
+                    <th>Request Type</th>
+                    <th>Request will be sent to</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Model.First().Request.Employe.EMPLOYEE_NO-@Model.First().Request_ID</td>
+                    @*<td>@Model.First().Request.Employe.FIRSTNAME</td>*@
+                        <td>@Model.First().Application_Levels.Application.Application_Name_Eng</td>
+                        <td>@Model.First().Request.Application.Department.Department_Name_Eng</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        @foreach (var Req in Model.Where(x=>x.Application_Levels.HiddenLevel !=true))
+        {
+           
+            <div class="box box-title">
+                <div class="box-header with-border label-primary ">
+                    <h3 class="box-title ">@Req.Application_Levels.Application_Level_Name</h3>
+
+                </div>
+
+
+                <table class="table table-bordered ">
+                    <tr>
+                        @*<td> Time </td>*@
+                        <td>Request Date & Time</td>
+                        @if (Req.Application_Levels.Application_Level_Index == 0)
+                        {
+                            <td>Requested by</td>
+                        }
+                        else
+                        {
+                            <td>Request Approval by</td>
+
+                        }
+@if (Req.Application_Levels.Application_Level_Index != 0)
+{
+                        <td>Status</td>
+}
+                    </tr>
+                    <tbody>
+                        <tr>
+
+                            @*<td> @if(Req.Action_Date !=null )*@
+                            @*{@((@Req.Action_Date - @Req.Assigned_Date).Value.TotalMinutes)}</td>*@
+                            <td>@Req.Assigned_Date</td>
+                            <td>@Req.Employe.FIRSTNAME  @Req.Employe.LASTNAME - @Req.Employe.EMPLOYEE_NO</td>
+@if (Req.Application_Levels.Application_Level_Index != 0)
+{
+                            <td>@Req.Request_Details_Status.Request_Details_Status_Eng</td>
+}
+</tr>
+                    </tbody>
+                </table>
+
+                <div class="form-horizontal">
+                    @foreach (var Detail in Req.Request_Details)
+                    {
+
+                        <div class="form-group">
+                            @if (Detail.Application_Requirement.Tools_Id != 8)
+                            {
+                            <label for="inputEmail" class="label-primary" >@Detail.Application_Requirement.Column_Name_Value</label>
+                            }
+                            else
+                            {
+                                if(Detail.Request_Details_Attach.Count>0 )
+                                {
+                                <label for="inputEmail" class="label-info mr-1">@Detail.Application_Requirement.Column_Name_Value</label>
+                                    }
+                                }
+                            <div class="col-lg-12">
+                                @if (Detail.Application_Requirement.Tools_Id == 1)
+                                {
+                                    <label  class="form-control"  >@Detail.S_Value</label>
+
+                                }
+
+                                @if (Detail.Application_Requirement.Tools_Id == 2)
+                                {
+                                    <label class="form-control"   >@Detail.S_Value</label>
+
+                                }
+                                @if (Detail.Application_Requirement.Tools_Id == 3)
+                                {
+                                    if (Detail.S_Date != null)
+                                    {
+                                    <label class="form-control">@Detail.S_Date.Value.ToString("dd-MM-yyyy")</label>
+                                    }
+                                }
+                                @if (Detail.Application_Requirement.Tools_Id == 4)
+                                {
+
+                                        <select class="form-control" style=""  required>
+                                            @*<option disabled value="">None</option>*@
+                                           
+                                            @foreach (var Drop in Detail.Application_Requirement.Application_Requirement_Details.Where(x=>x.Application_Req_Details_Id== Detail.S_Application_Req_Details_Id))
+                                            {
+                                                if (Detail.S_Application_Req_Details_Id == Drop.Application_Req_Details_Id)
+                                                {
+                                                <option value="@Drop.Application_Req_Details_Id" disabled selected >@Drop.App_Req_D_Value</option>
+
+                                                }
+                                            }
+                                        </select>
+
+
+
+
+                                    
+
+
+                                }
+                                @if (Detail.Application_Requirement.Tools_Id == 5)
+                                {
+                                    //FromDataBase
+
+                                    if (Detail.Application_Requirement.Shared_Table_Id != null)
+                                    {
+
+                                        <script type="text/javascript">
+                                            var Id = '@Detail.Application_Requirement.Application_Requirement_Id';
+                                            var SelecteV=@Detail.S_Shared_Table_Id_Value
+                                            LoadSharedTableSelected(Id, SelecteV);
+                                        </script>
+                                        <select id='@Detail.Application_Requirement.Application_Requirement_Id' class="form-control"   ></select>
+
+
+
+
+                                    }
+                                }
+                                @if (Detail.Application_Requirement.Tools_Id == 6)
+                                {///CheckBox New
+                                    foreach (var S_Details in Detail.Application_Requirement.Application_Requirement_Details)
+                                    {
+
+                                        <label class="form-control">@S_Details.App_Req_D_Value</label>
+                                        @*<label class="checkbox-inline"><input class="form-control" type="checkbox" id="CurrentLevel.Application_Requirement_Id" value="S_Details.Application_Req_Details_Id">S_Details.App_Req_D_Value</label>*@
+
+
+                                    }
+                                }
+
+
+                                @if (Detail.Application_Requirement.Tools_Id == 7)
+                                {///CheckBox From Data Base
+                                <input class="form-control" type="checkbox" />
+
+                                }
+                               
+                                @if (Detail.Application_Requirement.Tools_Id == 8 || Detail.Application_Requirement.Tools_Id == 11)
+                                {///Upload
+
+                                    if(Detail.Request_Details_Attach.Count > 0)
+                                    {
+                                        var attachinfo = Detail.Request_Details_Attach.ToList();
+                                        foreach (var item in attachinfo)
+                                        {
+                                        <a href="@Url.Content("~/Files/Request/" + item.Request_Details_Attach_Path)" style="display: flex;" target="_blank">@item.Request_Details_Attach_Name </a>
+                                        }
+                                        }
+                                
+                                    @*<label
+            @*<label for="file1">Filename:</label>
+                <input type="file" id="file1" class="form-control" />
+
+                        <label for="file2" class="form-control">Filename:</label>
+                        <input type="file" id="file2" class="form-control" />*@
+
+                                }
+                                @if (Detail.Application_Requirement.Tools_Id == 10)
+                                {
+
+                                    <div id="@Detail.Application_Requirement.Application_Requirement_Id"></div>
+                                    <script>
+
+        var Functionname = '@Detail.Application_Requirement.DisplayLink.DisplayFunction';
+        var Emp = '@Detail.Request.Employe.Employe_Id';
+        var DivId = '@Detail.Application_Requirement_Id';
+                                        var Request_ID=@Model.First().Request_ID;
+                                        // Call function:
+                                        window[Functionname](Emp, DivId,Request_ID);
+       
+        
+                                    </script>
+                                }
+                            </div>
+                        </div>
+
+
+
+
+
+
+
+                    }
+                </div>
+
+
+            </div>
+        }
+    </div>
+
+</div>
+<script>
+    $("#PrintExl").click(function(){
+        let file = new Blob([$('.noExl').html()], {type:"application/vnd.ms-excel"});
+        let url = URL.createObjectURL(file);
+        let a = $("<a />", {
+            href: url,
+            download: "filename.xls"}).appendTo("body").get(0).click();
+        e.preventDefault();
+      
+    });
+</script>
+<script>
+
+    (function () {
+        var
+         form = $('.noExl'),
+         cache_width = form.width(),
+         a4 = [595.28, 841.89]; // for a4 size paper width and height
+
+        $('#create_pdf').on('click', function () {
+            $('body').scrollTop(0);
+            createPDF();
+        });
+        //create pdf
+        function createPDF() {
+            getCanvas().then(function (canvas) {
+                var
+                 img = canvas.toDataURL("image/png"),
+                 doc = new jsPDF({
+                     unit: 'px',
+                     format: 'a4'
+                 });
+                doc.addImage(img, 'JPEG', 20, 20);
+                doc.save('Request.pdf');
+                form.width(cache_width);
+            });
+        }
+
+        // create canvas object
+        function getCanvas() {
+            form.width((a4[0] * 1.33333) - 80).css('max-width', 'none');
+            return html2canvas(form, {
+                imageTimeout: 2000,
+                removeContainer: true
+            });
+        }
+
+    }());
+</script>
+<script>
+
+    /*
+ * jQuery helper plugin for examples and tests
+ */
+    (function ($) {
+        $.fn.html2canvas = function (options) {
+            var date = new Date(),
+            $message = null,
+            timeoutTimer = false,
+            timer = date.getTime();
+            html2canvas.logging = options && options.logging;
+            html2canvas.Preload(this[0], $.extend({
+                complete: function (images) {
+                    var queue = html2canvas.Parse(this[0], images, options),
+                    $canvas = $(html2canvas.Renderer(queue, options)),
+                    finishTime = new Date();
+
+                    $canvas.css({ position: 'absolute', left: 0, top: 0 }).appendTo(document.body);
+                    $canvas.siblings().toggle();
+
+                    $(window).click(function () {
+                        if (!$canvas.is(':visible')) {
+                            $canvas.toggle().siblings().toggle();
+                            throwMessage("Canvas Render visible");
+                        } else {
+                            $canvas.siblings().toggle();
+                            $canvas.toggle();
+                            throwMessage("Canvas Render hidden");
+                        }
+                    });
+                    throwMessage('Screenshot created in ' + ((finishTime.getTime() - timer) / 1000) + " seconds<br />", 4000);
+                }
+            }, options));
+
+            function throwMessage(msg, duration) {
+                window.clearTimeout(timeoutTimer);
+                timeoutTimer = window.setTimeout(function () {
+                    $message.fadeOut(function () {
+                        $message.remove();
+                    });
+                }, duration || 2000);
+                if ($message)
+                    $message.remove();
+                $message = $('<div ></div>').html(msg).css({
+                    margin: 0,
+                    padding: 10,
+                    background: "#000",
+                    opacity: 0.7,
+                    position: "fixed",
+                    top: 10,
+                    right: 10,
+                    fontFamily: 'Tahoma',
+                    color: '#fff',
+                    fontSize: 12,
+                    borderRadius: 12,
+                    width: 'auto',
+                    height: 'auto',
+                    textAlign: 'center',
+                    textDecoration: 'none'
+                }).hide().fadeIn().appendTo('body');
+            }
+        };
+    })(jQuery);
+
+</script> 

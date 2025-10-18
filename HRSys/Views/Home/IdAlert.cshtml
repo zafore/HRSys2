@@ -1,0 +1,65 @@
+﻿@model HRSys.Models.Employe
+    @{ List <HRSys.Models.PrGetIdAlert_Result> ListData = ViewBag.ListData as List<HRSys.Models.PrGetIdAlert_Result>; }
+<div class="card">
+
+    <div class="card-body" style="width:100%">
+
+
+        <div id="m_datatable_latest_orders">
+            <div class="table-responsive">
+                <table class="table text-md-nowrap " id="example1">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.FIRSTNAME)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.MIDDLENAME)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.LASTNAME)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.EMPLOYEE_NO)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.MINISTRYCARDNO_Expire)
+                            </th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ListData)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.FIRSTNAME)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.MIDDLENAME)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.LASTNAME)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.EMPLOYEE_NO)
+                                </td>
+                                <td>
+                                    @item.MINISTRYCARDNO_Expire.Value.ToString("yyyy-MM-dd")
+                                </td>
+
+
+
+
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+

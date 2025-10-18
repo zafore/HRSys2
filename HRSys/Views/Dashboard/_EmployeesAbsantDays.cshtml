@@ -1,0 +1,59 @@
+﻿@model  List<HRSys.Models.PrReportAbsantDays_Result>
+@{
+    Layout = null;
+}
+
+<div id="DivEmpLate">
+    <div class="card">
+        <div class="card-header" style="text-align:right "><span class="pull-right clickable close-icon" onclick="ShowHide('DivDep', 'DivAll');" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
+        <div class="card-body" style="width:100%">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Employee No</th>
+                        <th>Absence Days</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+            {
+                        <tr onclick="LoadEmp('','',@item.EmployeeID)">
+                            <td>@item.Employee_Name</td>
+                            <td>@item.Employee_Number</td>
+                            <td>@item.CountLateDays</td>
+                           
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script>
+   function LoadEmp(year, Month, EmpId) {
+        try {
+            var url = '@Url.Action("EmpDashBoard", "Dashboard")';
+            StartLoader();
+            $.get(url, { year, Month, EmpId }, function (data) {
+            $("#DivDep").empty();
+            $("#DivDep").append(data);
+            $('#DivDetails').remove();
+
+            EndLoader();
+            ShowHide('DivAll', 'DivDep');
+
+            });
+
+            }
+            catch (ex) {
+            EndLoader();
+            }
+
+
+
+   }
+
+</script>

@@ -1,0 +1,124 @@
+﻿@model IEnumerable<HRSys.Models.Application>
+@using MVCEncrypt;
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+        window.onload = function () {
+            alert("@ViewBag.Message");
+        };
+    </script>
+}
+<div class="card">
+
+    <div class="card-body">
+        <table class="table text-md-nowrap " id="example1">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayName("Application Name Eng")
+                    </th>
+                    <th>
+                        @Html.DisplayName("Application Name Ar")
+                    </th>
+
+                    <th>
+                        @Html.DisplayName("Application Status")
+                    </th>
+
+                    <th>
+                        @Html.DisplayName("Department")
+                    </th>
+                 
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Application_Name_Eng)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Application_Name_Ar)
+                        </td>
+
+                        <td>
+                            @if (item.Application_In_Use)
+                            {
+                                <button class="btn btn-danger" onclick="Change_ApplicationStatus(@item.Application_Id)"> Stop &nbsp; <span class="fa fa-stop"></span> </button>
+                            }
+                            @*<input type="checkbox" name="Application_In_Use"  checked="@item.Application_In_Use" />*@
+                            @if (!item.Application_In_Use)
+                            {
+                                @*<input type="submit" name="Active" value="Active" class="btn btn-success" />*@
+                                <button class="btn btn-success" onclick="Change_ApplicationStatus(@item.Application_Id)"> Start &nbsp; <span class="fa fa-play"></span> </button>
+                            }
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Department.Department_Name_Eng)
+                        </td>
+                     
+                        <td>
+                            <a href='@Url.Action("Edit","Applications", new {AppId=item.Application_Id  })' class="btn btn-info">Details</a>
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+    </div>
+        <div class="modal fade" id="myModal" role="dialog">
+            <div class="modal-dialog">
+
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">Modal Header</h4>
+                    </div>
+                    <div class="modal-body">
+                        <p>Some text in the modal.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<script>
+    function Change_ApplicationStatus(Application_Id) {
+
+   
+        var url = "@Url.Action("change_Application_status", "Applications")";
+        var request = $.getJSON(url + '/' + Application_Id);
+        request.done(function (Data) {
+            var Fdata = Data;
+            alert(Data);
+            location.reload();
+        });
+
+
+    }
+</script>
+@*<script src="~/Scripts/knockout-3.4.2.js"></script>
+    <script src="~/BLL/ApplicationRequerment.js"></script>*@
+@Html.Partial("_ApplicationRequerment")
+
+@*<script>
+    $(document).ready(function () {
+        ko.applyBindings(new AppRequerment());
+
+    });</script>*@

@@ -1,0 +1,1686 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="dtappsc1_PresentModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="ExplodeDates" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="startdate" Type="datetime" Mode="In" />
+          <Parameter Name="enddate" Type="datetime" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="thedate" Type="datetime" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Fn_Emp_Loc_Shift" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="id" Type="int" Nullable="false" />
+                <Property Name="EmployeeID" Type="int" />
+                <Property Name="MachineID" Type="int" />
+                <Property Name="Branch_Id" Type="int" />
+                <Property Name="Department_Id" Type="int" />
+                <Property Name="Section_Id" Type="int" />
+                <Property Name="Shift_Id" Type="int" />
+                <Property Name="Department_Name" Type="nvarchar(max)" />
+                <Property Name="Section_Name" Type="nvarchar(max)" />
+                <Property Name="Branch_Name" Type="nvarchar(max)" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Fn_Get_All_Employees" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="id" Type="int" Nullable="false" />
+                <Property Name="EmployeeID" Type="int" />
+                <Property Name="Employee_Number" Type="int" />
+                <Property Name="Employee_Name" Type="nvarchar(max)" />
+                <Property Name="NT_User" Type="nvarchar(max)" />
+                <Property Name="Email" Type="nvarchar(max)" />
+                <Property Name="mobile" Type="nvarchar(max)" />
+                <Property Name="Employee_Active" Type="nvarchar(max)" />
+                <Property Name="Employee_Photo" Type="nvarchar(max)" />
+                <Property Name="Def_MachineID" Type="nvarchar(max)" />
+                <Property Name="Emp_Type_ID" Type="nvarchar(max)" />
+                <Property Name="MilitaryRank_Id" Type="int" />
+                <Property Name="Branch_Id" Type="int" />
+                <Property Name="Department_Id" Type="int" />
+                <Property Name="Section_Id" Type="int" />
+                <Property Name="EmpTypeName" Type="nvarchar(max)" />
+                <Property Name="Military_Rank_Name" Type="nvarchar(max)" />
+                <Property Name="Department_Name" Type="nvarchar(max)" />
+                <Property Name="Section_Name" Type="nvarchar(max)" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Fn_Get_Branches" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+          <Parameter Name="IsAdmin" Type="bit" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="id" Type="int" Nullable="false" />
+                <Property Name="Branch_Id" Type="int" />
+                <Property Name="Branch_Name" Type="nvarchar(max)" />
+                <Property Name="Governorate_Id" Type="int" />
+                <Property Name="Area_Id" Type="int" />
+                <Property Name="Group_Detail_Id" Type="int" />
+                <Property Name="Group_ID" Type="int" />
+                <Property Name="EmployeeID" Type="int" />
+                <Property Name="Governorate_Name" Type="nvarchar(max)" />
+                <Property Name="Area_Name" Type="nvarchar(max)" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Fn_Get_Department" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+          <Parameter Name="IsAdmin" Type="bit" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="id" Type="int" Nullable="false" />
+                <Property Name="Department_Id" Type="int" />
+                <Property Name="Branch_Id" Type="int" />
+                <Property Name="Department_Name" Type="nvarchar(max)" />
+                <Property Name="Group_Detail_Id" Type="int" />
+                <Property Name="Group_ID" Type="int" />
+                <Property Name="EmployeeID" Type="int" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Fn_Get_Employees" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+          <Parameter Name="IsAdmin" Type="bit" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="id" Type="int" Nullable="false" />
+                <Property Name="EmployeeID" Type="int" />
+                <Property Name="Employee_Number" Type="int" />
+                <Property Name="Employee_Name" Type="nvarchar(max)" />
+                <Property Name="NT_User" Type="nvarchar(max)" />
+                <Property Name="Email" Type="nvarchar(max)" />
+                <Property Name="mobile" Type="nvarchar(max)" />
+                <Property Name="Employee_Active" Type="nvarchar(max)" />
+                <Property Name="Employee_Photo" Type="nvarchar(max)" />
+                <Property Name="Def_MachineID" Type="nvarchar(max)" />
+                <Property Name="Emp_Type_ID" Type="nvarchar(max)" />
+                <Property Name="MilitaryRank_Id" Type="int" />
+                <Property Name="Branch_Id" Type="int" />
+                <Property Name="Department_Id" Type="int" />
+                <Property Name="Section_Id" Type="int" />
+                <Property Name="EmpTypeName" Type="nvarchar(max)" />
+                <Property Name="Military_Rank_Name" Type="nvarchar(max)" />
+                <Property Name="Department_Name" Type="nvarchar(max)" />
+                <Property Name="Section_Name" Type="nvarchar(max)" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Fn_Get_Groups" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+          <Parameter Name="IsAdmin" Type="bit" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="id" Type="int" Nullable="false" />
+                <Property Name="Group_ID" Type="int" />
+                <Property Name="Group_Name" Type="nvarchar(max)" />
+                <Property Name="Group_In_Use" Type="bit" />
+                <Property Name="Cr_Date" Type="datetime" />
+                <Property Name="Group_Note" Type="nvarchar(max)" />
+                <Property Name="UsersInGroup" Type="int" />
+                <Property Name="SectionsInGroup" Type="int" />
+                <Property Name="RolesInGroup" Type="int" />
+                <Property Name="UserName" Type="nvarchar(max)" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Fn_Get_Section" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+          <Parameter Name="IsAdmin" Type="bit" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="id" Type="int" Nullable="false" />
+                <Property Name="Section_Id" Type="int" />
+                <Property Name="Department_Id" Type="int" />
+                <Property Name="Section_Name" Type="nvarchar(max)" />
+                <Property Name="Group_Detail_Id" Type="int" />
+                <Property Name="Group_ID" Type="int" />
+                <Property Name="EmployeeID" Type="int" />
+                <Property Name="Department_Name" Type="nvarchar(max)" />
+                <Property Name="Branch_Id" Type="int" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Fn_Get_User_Roles" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="id" Type="int" Nullable="false" />
+                <Property Name="EmployeeID" Type="int" />
+                <Property Name="RoleID" Type="int" />
+                <Property Name="RoleName" Type="nvarchar(max)" />
+                <Property Name="RoleNameAr" Type="nvarchar(max)" />
+                <Property Name="Group_ID" Type="int" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Fn_Get_leave_Requests" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="id" Type="int" Nullable="false" />
+                <Property Name="Request_Id" Type="int" />
+                <Property Name="Request_Type_Id" Type="int" />
+                <Property Name="EmployeeID" Type="int" />
+                <Property Name="Request_Date" Type="date" />
+                <Property Name="From_Time" Type="time" Precision="7" />
+                <Property Name="To_Time" Type="time" Precision="7" />
+                <Property Name="Request_Note" Type="text" />
+                <Property Name="Attachment_Id" Type="int" />
+                <Property Name="Is_Request_New" Type="bit" />
+                <Property Name="From_Date" Type="date" />
+                <Property Name="To_Date" Type="date" />
+                <Property Name="Is_Request_End" Type="bit" />
+                <Property Name="Request_Process_End_Date" Type="date" />
+                <Property Name="Employee_Name" Type="nvarchar(max)" />
+                <Property Name="NT_User" Type="nvarchar(max)" />
+                <Property Name="Email" Type="nvarchar(max)" />
+                <Property Name="mobile" Type="nvarchar(max)" />
+                <Property Name="MilitaryRank_Id" Type="int" />
+                <Property Name="Branch_Id" Type="int" />
+                <Property Name="Department_Id" Type="int" />
+                <Property Name="Section_Id" Type="int" />
+                <Property Name="Emp_Type_ID" Type="int" />
+                <Property Name="EmpTypeName" Type="nvarchar(max)" />
+                <Property Name="Military_Rank_Name" Type="nvarchar(max)" />
+                <Property Name="Department_Name" Type="nvarchar(max)" />
+                <Property Name="Section_Name" Type="nvarchar(max)" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Fn_Hierarchy" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="Department_Name" Type="varchar" MaxLength="50" />
+                <Property Name="Department_Id" Type="int" Nullable="false" />
+                <Property Name="Branch_Id" Type="int" />
+                <Property Name="Branch_Name" Type="varchar" MaxLength="50" />
+                <Property Name="Branch_InUse" Type="int" Nullable="false" />
+                <Property Name="Governorate_Id" Type="int" Nullable="false" />
+                <Property Name="Area_Id" Type="int" />
+                <Property Name="Area_Name" Type="nvarchar" MaxLength="50" />
+                <Property Name="Governorate_Name" Type="varchar" MaxLength="2" Nullable="false" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Get_All_Request_Not_End" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="Request_Id" Type="int" Nullable="false" />
+                <Property Name="Request_Type_Id" Type="int" Nullable="false" />
+                <Property Name="EmployeeID" Type="int" Nullable="false" />
+                <Property Name="Request_Date" Type="datetime" Nullable="false" />
+                <Property Name="From_Time" Type="time" Precision="7" />
+                <Property Name="To_Time" Type="time" Precision="7" />
+                <Property Name="Request_Note" Type="text" Nullable="false" />
+                <Property Name="Attachment_Id" Type="int" />
+                <Property Name="Is_Request_New" Type="bit" Nullable="false" />
+                <Property Name="From_Date" Type="date" />
+                <Property Name="To_Date" Type="date" />
+                <Property Name="Is_Request_End" Type="bit" />
+                <Property Name="Request_Process_End_Date" Type="date" />
+                <Property Name="Employee_Name" Type="nvarchar(max)" />
+                <Property Name="NT_User" Type="nvarchar(max)" />
+                <Property Name="Email" Type="nvarchar(max)" />
+                <Property Name="mobile" Type="nvarchar(max)" />
+                <Property Name="MilitaryRank_Id" Type="int" />
+                <Property Name="Branch_Id" Type="int" />
+                <Property Name="Department_Id" Type="int" />
+                <Property Name="Section_Id" Type="int" />
+                <Property Name="Emp_Type_ID" Type="nvarchar(max)" />
+                <Property Name="EmpTypeName" Type="nvarchar(max)" />
+                <Property Name="Military_Rank_Name" Type="nvarchar(max)" />
+                <Property Name="Department_Name" Type="nvarchar(max)" />
+                <Property Name="Section_Name" Type="nvarchar(max)" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="PrReportAbsantDays" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="depId" Type="int" Mode="In" />
+          <Parameter Name="Fdate" Type="date" Mode="In" />
+          <Parameter Name="Tdate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="PrReportEmpAbsence" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+          <Parameter Name="Fdate" Type="date" Mode="In" />
+          <Parameter Name="Tdate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="PrReportEmpLate" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+          <Parameter Name="Fdate" Type="date" Mode="In" />
+          <Parameter Name="Tdate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="PrReportLateDays" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DepId" Type="int" Mode="In" />
+          <Parameter Name="Fdate" Type="date" Mode="In" />
+          <Parameter Name="Tdate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="PrReportTotal" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Fdate" Type="date" Mode="In" />
+          <Parameter Name="Tdate" Type="date" Mode="In" />
+          <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="MINISTRYCARDNO" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="EMPLOYEE_NO" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="DEPT_ID" Type="int" Mode="In" />
+          <Parameter Name="JOB_DESCRIPTION_ID" Type="int" Mode="In" />
+          <Parameter Name="Nationality_Id" Type="int" Mode="In" />
+          <Parameter Name="FMINISTRYCARDNO_Expire" Type="date" Mode="In" />
+          <Parameter Name="TMINISTRYCARDNO_Expire" Type="date" Mode="In" />
+          <Parameter Name="MINISTRYCARDTYPE_Id" Type="int" Mode="In" />
+          <Parameter Name="UserId" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="FEMPLOYMENT_DATE" Type="date" Mode="In" />
+          <Parameter Name="TEMPLOYMENT_DATE" Type="date" Mode="In" />
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+          <Parameter Name="GENDER_ID" Type="int" Mode="In" />
+          <Parameter Name="COMPID" Type="int" Mode="In" />
+          <Parameter Name="DIVISIONID" Type="int" Mode="In" />
+          <Parameter Name="EMPSTATUSID" Type="nvarchar(max)" Mode="In" />
+        </Function>
+        <Function Name="Pr_Add_AttendData" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_Complement_List" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Complement_Id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_FullSheet" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Fdate" Type="date" Mode="In" />
+          <Parameter Name="Tdate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="Pr_LoginSheet_By_Date" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Fdate" Type="date" Mode="In" />
+          <Parameter Name="Tdate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="Pr_LoginSheet_By_List" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_New_Shift_Details" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Shift_Id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_ReportManagerMonthForEmp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="FDate" Type="date" Mode="In" />
+          <Parameter Name="TDate" Type="date" Mode="In" />
+          <Parameter Name="ManagerId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Report_Areas" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_Report_ComplementStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_Report_Complement_Details" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_Report_Dep_Header" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DepId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Report_Department" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_Report_Details" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+          <Parameter Name="Fdate" Type="date" Mode="In" />
+          <Parameter Name="Tdate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="Pr_Report_Emp_Header" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Report_Header" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_Report_Header_Emp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Report_Month" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_Report_MonthForDeps" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="FDate" Type="date" Mode="In" />
+          <Parameter Name="TDate" Type="date" Mode="In" />
+          <Parameter Name="DepId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Report_MonthForEmp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="FDate" Type="date" Mode="In" />
+          <Parameter Name="TDate" Type="date" Mode="In" />
+          <Parameter Name="DepId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Report_Month_Department" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_Report_Month_Emp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="FDate" Type="date" Mode="In" />
+          <Parameter Name="TDate" Type="date" Mode="In" />
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Report_Total" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmpName" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="EmpNumber" Type="int" Mode="In" />
+          <Parameter Name="Department_Id" Type="int" Mode="In" />
+          <Parameter Name="Fdate" Type="date" Mode="In" />
+          <Parameter Name="Tdate" Type="date" Mode="In" />
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+          <Parameter Name="IsAdmin" Type="bit" Mode="In" />
+          <Parameter Name="section" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Shift_Details" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_Temp_exc_Loginsheet" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_Update_Location" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_UserRoles" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="PrReportDays" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dtappsc1_admin">
+          <Parameter Name="Fdate" Type="date" Mode="In" />
+          <Parameter Name="Tdate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="PrTodayAttend" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dtappsc1_admin" />
+        <Function Name="PrUpdateEmployees" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dtappsc1_admin" />
+        <EntityContainer Name="dtappsc1_PresentModelStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="dtappsc1_PresentModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="dtappsc1_PresentEntities" annotation:LazyLoadingEnabled="true">
+          <FunctionImport Name="ExplodeDates" IsComposable="true" ReturnType="Collection(DateTime)">
+            <Parameter Name="startdate" Mode="In" Type="DateTime" />
+            <Parameter Name="enddate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="Fn_Emp_Loc_Shift" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Emp_Loc_Shift_Result)" />
+          <FunctionImport Name="Fn_Get_All_Employees" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_All_Employees_Result)" />
+          <FunctionImport Name="Fn_Get_Branches" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_Branches_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="IsAdmin" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="Fn_Get_Department" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_Department_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="IsAdmin" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="Fn_Get_Employees" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_Employees_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="IsAdmin" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="Fn_Get_Groups" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_Groups_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="IsAdmin" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="Fn_Get_Section" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_Section_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="IsAdmin" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="Fn_Get_User_Roles" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_User_Roles_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Fn_Get_leave_Requests" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_leave_Requests_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Fn_Hierarchy" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Hierarchy_Result)" />
+          <FunctionImport Name="Get_All_Request_Not_End" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Get_All_Request_Not_End_Result)" />
+          <FunctionImport Name="PrReportAbsantDays" ReturnType="Collection(dtappsc1_PresentModel.PrReportAbsantDays_Result)">
+            <Parameter Name="depId" Mode="In" Type="Int32" />
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="PrReportEmpAbsence" ReturnType="Collection(dtappsc1_PresentModel.PrReportEmpAbsence_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="PrReportEmpLate" ReturnType="Collection(dtappsc1_PresentModel.PrReportEmpLate_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="PrReportLateDays" ReturnType="Collection(dtappsc1_PresentModel.PrReportLateDays_Result)">
+            <Parameter Name="DepId" Mode="In" Type="Int32" />
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="PrReportTotal">
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
+            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
+            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
+            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
+            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
+            <Parameter Name="UserId" Mode="In" Type="String" />
+            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
+            <Parameter Name="COMPID" Mode="In" Type="Int32" />
+            <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
+            <Parameter Name="EMPSTATUSID" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Add_AttendData" />
+          <FunctionImport Name="Pr_Complement_List">
+            <Parameter Name="Complement_Id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_FullSheet">
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_LoginSheet_By_Date" ReturnType="Collection(dtappsc1_PresentModel.Pr_LoginSheet_By_Date_Result)">
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_LoginSheet_By_List" />
+          <FunctionImport Name="Pr_New_Shift_Details">
+            <Parameter Name="Shift_Id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_ReportManagerMonthForEmp" ReturnType="Collection(dtappsc1_PresentModel.Pr_ReportManagerMonthForEmp_Result)">
+            <Parameter Name="FDate" Mode="In" Type="DateTime" />
+            <Parameter Name="TDate" Mode="In" Type="DateTime" />
+            <Parameter Name="ManagerId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Report_Areas" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Areas_Result)" />
+          <FunctionImport Name="Pr_Report_ComplementStatus" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_ComplementStatus_Result)" />
+          <FunctionImport Name="Pr_Report_Complement_Details" />
+          <FunctionImport Name="Pr_Report_Dep_Header" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Dep_Header_Result)">
+            <Parameter Name="DepId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Report_Department" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Department_Result)" />
+          <FunctionImport Name="Pr_Report_Details" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Details_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Report_Emp_Header" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Emp_Header_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Report_Header" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Header_Result)" />
+          <FunctionImport Name="Pr_Report_Header_Emp" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Header_Emp_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Report_Month" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Month_Result)" />
+          <FunctionImport Name="Pr_Report_MonthForDeps" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_MonthForDeps_Result)">
+            <Parameter Name="FDate" Mode="In" Type="DateTime" />
+            <Parameter Name="TDate" Mode="In" Type="DateTime" />
+            <Parameter Name="DepId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Report_MonthForEmp" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_MonthForEmp_Result)">
+            <Parameter Name="FDate" Mode="In" Type="DateTime" />
+            <Parameter Name="TDate" Mode="In" Type="DateTime" />
+            <Parameter Name="DepId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Report_Month_Department" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Month_Department_Result)" />
+          <FunctionImport Name="Pr_Report_Month_Emp" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Month_Emp_Result)">
+            <Parameter Name="FDate" Mode="In" Type="DateTime" />
+            <Parameter Name="TDate" Mode="In" Type="DateTime" />
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Report_Total" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Total_Result)">
+            <Parameter Name="EmpName" Mode="In" Type="String" />
+            <Parameter Name="EmpNumber" Mode="In" Type="Int32" />
+            <Parameter Name="Department_Id" Mode="In" Type="Int32" />
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="IsAdmin" Mode="In" Type="Boolean" />
+            <Parameter Name="section" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Shift_Details" />
+          <FunctionImport Name="Pr_Temp_exc_Loginsheet" />
+          <FunctionImport Name="Pr_Update_Location" />
+          <FunctionImport Name="Pr_UserRoles">
+            <Parameter Name="UserId" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="PrReportDays" ReturnType="Collection(dtappsc1_PresentModel.PrReportDays_Result)">
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="PrTodayAttend" ReturnType="Collection(dtappsc1_PresentModel.PrTodayAttend_Result)" />
+          <FunctionImport Name="PrUpdateEmployees" />
+        </EntityContainer>
+        <ComplexType Name="Fn_Emp_Loc_Shift_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="Int32" Name="MachineID" Nullable="true" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="Int32" Name="Shift_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+          <Property Type="String" Name="Section_Name" Nullable="true" />
+          <Property Type="String" Name="Branch_Name" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Fn_Get_All_Employees_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="Int32" Name="Employee_Number" Nullable="true" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="String" Name="NT_User" Nullable="true" />
+          <Property Type="String" Name="Email" Nullable="true" />
+          <Property Type="String" Name="mobile" Nullable="true" />
+          <Property Type="String" Name="Employee_Active" Nullable="true" />
+          <Property Type="String" Name="Employee_Photo" Nullable="true" />
+          <Property Type="String" Name="Def_MachineID" Nullable="true" />
+          <Property Type="String" Name="Emp_Type_ID" Nullable="true" />
+          <Property Type="Int32" Name="MilitaryRank_Id" Nullable="true" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="String" Name="EmpTypeName" Nullable="true" />
+          <Property Type="String" Name="Military_Rank_Name" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+          <Property Type="String" Name="Section_Name" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Fn_Get_Branches_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="String" Name="Branch_Name" Nullable="true" />
+          <Property Type="Int32" Name="Governorate_Id" Nullable="true" />
+          <Property Type="Int32" Name="Area_Id" Nullable="true" />
+          <Property Type="Int32" Name="Group_Detail_Id" Nullable="true" />
+          <Property Type="Int32" Name="Group_ID" Nullable="true" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="Governorate_Name" Nullable="true" />
+          <Property Type="String" Name="Area_Name" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Fn_Get_Department_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+          <Property Type="Int32" Name="Group_Detail_Id" Nullable="true" />
+          <Property Type="Int32" Name="Group_ID" Nullable="true" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Fn_Get_Employees_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="Int32" Name="Employee_Number" Nullable="true" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="String" Name="NT_User" Nullable="true" />
+          <Property Type="String" Name="Email" Nullable="true" />
+          <Property Type="String" Name="mobile" Nullable="true" />
+          <Property Type="String" Name="Employee_Active" Nullable="true" />
+          <Property Type="String" Name="Employee_Photo" Nullable="true" />
+          <Property Type="String" Name="Def_MachineID" Nullable="true" />
+          <Property Type="String" Name="Emp_Type_ID" Nullable="true" />
+          <Property Type="Int32" Name="MilitaryRank_Id" Nullable="true" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="String" Name="EmpTypeName" Nullable="true" />
+          <Property Type="String" Name="Military_Rank_Name" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+          <Property Type="String" Name="Section_Name" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Fn_Get_Groups_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Group_ID" Nullable="true" />
+          <Property Type="String" Name="Group_Name" Nullable="true" />
+          <Property Type="Boolean" Name="Group_In_Use" Nullable="true" />
+          <Property Type="DateTime" Name="Cr_Date" Nullable="true" Precision="23" />
+          <Property Type="String" Name="Group_Note" Nullable="true" />
+          <Property Type="Int32" Name="UsersInGroup" Nullable="true" />
+          <Property Type="Int32" Name="SectionsInGroup" Nullable="true" />
+          <Property Type="Int32" Name="RolesInGroup" Nullable="true" />
+          <Property Type="String" Name="UserName" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Fn_Get_Section_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Section_Name" Nullable="true" />
+          <Property Type="Int32" Name="Group_Detail_Id" Nullable="true" />
+          <Property Type="Int32" Name="Group_ID" Nullable="true" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Fn_Get_User_Roles_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="Int32" Name="RoleID" Nullable="true" />
+          <Property Type="String" Name="RoleName" Nullable="true" />
+          <Property Type="String" Name="RoleNameAr" Nullable="true" />
+          <Property Type="Int32" Name="Group_ID" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Fn_Get_leave_Requests_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Request_Id" Nullable="true" />
+          <Property Type="Int32" Name="Request_Type_Id" Nullable="true" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="DateTime" Name="Request_Date" Nullable="true" Precision="10" />
+          <Property Type="Time" Name="From_Time" Nullable="true" />
+          <Property Type="Time" Name="To_Time" Nullable="true" />
+          <Property Type="String" Name="Request_Note" Nullable="true" MaxLength="256" />
+          <Property Type="Int32" Name="Attachment_Id" Nullable="true" />
+          <Property Type="Boolean" Name="Is_Request_New" Nullable="true" />
+          <Property Type="DateTime" Name="From_Date" Nullable="true" Precision="10" />
+          <Property Type="DateTime" Name="To_Date" Nullable="true" Precision="10" />
+          <Property Type="Boolean" Name="Is_Request_End" Nullable="true" />
+          <Property Type="DateTime" Name="Request_Process_End_Date" Nullable="true" Precision="10" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="String" Name="NT_User" Nullable="true" />
+          <Property Type="String" Name="Email" Nullable="true" />
+          <Property Type="String" Name="mobile" Nullable="true" />
+          <Property Type="Int32" Name="MilitaryRank_Id" Nullable="true" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="Int32" Name="Emp_Type_ID" Nullable="true" />
+          <Property Type="String" Name="EmpTypeName" Nullable="true" />
+          <Property Type="String" Name="Military_Rank_Name" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+          <Property Type="String" Name="Section_Name" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Fn_Hierarchy_Result">
+          <Property Type="String" Name="Department_Name" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Department_Id" Nullable="false" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="String" Name="Branch_Name" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Branch_InUse" Nullable="false" />
+          <Property Type="Int32" Name="Governorate_Id" Nullable="false" />
+          <Property Type="Int32" Name="Area_Id" Nullable="true" />
+          <Property Type="String" Name="Area_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Governorate_Name" Nullable="false" MaxLength="2" />
+        </ComplexType>
+        <ComplexType Name="Get_All_Request_Not_End_Result">
+          <Property Type="Int32" Name="Request_Id" Nullable="false" />
+          <Property Type="Int32" Name="Request_Type_Id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="false" />
+          <Property Type="DateTime" Name="Request_Date" Nullable="false" Precision="23" />
+          <Property Type="Time" Name="From_Time" Nullable="true" />
+          <Property Type="Time" Name="To_Time" Nullable="true" />
+          <Property Type="String" Name="Request_Note" Nullable="false" MaxLength="Max" />
+          <Property Type="Int32" Name="Attachment_Id" Nullable="true" />
+          <Property Type="Boolean" Name="Is_Request_New" Nullable="false" />
+          <Property Type="DateTime" Name="From_Date" Nullable="true" Precision="10" />
+          <Property Type="DateTime" Name="To_Date" Nullable="true" Precision="10" />
+          <Property Type="Boolean" Name="Is_Request_End" Nullable="true" />
+          <Property Type="DateTime" Name="Request_Process_End_Date" Nullable="true" Precision="10" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="String" Name="NT_User" Nullable="true" />
+          <Property Type="String" Name="Email" Nullable="true" />
+          <Property Type="String" Name="mobile" Nullable="true" />
+          <Property Type="Int32" Name="MilitaryRank_Id" Nullable="true" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="String" Name="Emp_Type_ID" Nullable="true" />
+          <Property Type="String" Name="EmpTypeName" Nullable="true" />
+          <Property Type="String" Name="Military_Rank_Name" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+          <Property Type="String" Name="Section_Name" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="PrReportAbsantDays_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="CountLateDays" Nullable="true" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="String" Name="Employee_Number" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="PrReportEmpAbsence_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="TotalSheetId" Nullable="true" />
+          <Property Type="Int32" Name="AttendSheetID" Nullable="true" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="DateTime" Name="AttendDate" Nullable="true" />
+          <Property Type="Time" Name="LoginTime" Nullable="true" />
+          <Property Type="Time" Name="Logout" Nullable="true" />
+          <Property Type="Int32" Name="AttendMinute" Nullable="true" />
+          <Property Type="Int32" Name="MachineID" Nullable="true" />
+          <Property Type="DateTime" Name="SysDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="DayNameEng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DayNameAr" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="DayID" Nullable="true" />
+          <Property Type="Boolean" Name="IsLastRow" Nullable="true" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="Int32" Name="Shift_Id" Nullable="true" />
+          <Property Type="Int32" Name="Shift_D_Id" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_Active" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="SumMinute" Nullable="true" />
+          <Property Type="Int32" Name="onshift" Nullable="true" />
+          <Property Type="Int32" Name="Totalonshift" Nullable="true" />
+          <Property Type="Boolean" Name="IsAbsence" Nullable="true" />
+          <Property Type="Boolean" Name="ISMorning_Delay" Nullable="true" />
+          <Property Type="Int32" Name="ShiftHours" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_TotalOnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_Total" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="Int64" Name="Employee_Number" Nullable="true" />
+          <Property Type="String" Name="Email" Nullable="true" />
+          <Property Type="String" Name="mobile" Nullable="true" />
+          <Property Type="Int32" Name="AttendDateNo" Nullable="true" />
+          <Property Type="String" Name="AttendDateH" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="PrReportEmpLate_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="TotalSheetId" Nullable="true" />
+          <Property Type="Int32" Name="AttendSheetID" Nullable="true" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="DateTime" Name="AttendDate" Nullable="true" />
+          <Property Type="Time" Name="LoginTime" Nullable="true" />
+          <Property Type="Time" Name="Logout" Nullable="true" />
+          <Property Type="Int32" Name="AttendMinute" Nullable="true" />
+          <Property Type="Int32" Name="MachineID" Nullable="true" />
+          <Property Type="DateTime" Name="SysDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="DayNameEng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DayNameAr" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="DayID" Nullable="true" />
+          <Property Type="Boolean" Name="IsLastRow" Nullable="true" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="Int32" Name="Shift_Id" Nullable="true" />
+          <Property Type="Int32" Name="Shift_D_Id" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_Active" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="SumMinute" Nullable="true" />
+          <Property Type="Int32" Name="onshift" Nullable="true" />
+          <Property Type="Int32" Name="Totalonshift" Nullable="true" />
+          <Property Type="Boolean" Name="IsAbsence" Nullable="true" />
+          <Property Type="Boolean" Name="ISMorning_Delay" Nullable="true" />
+          <Property Type="Int32" Name="ShiftHours" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_TotalOnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_Total" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="Int64" Name="Employee_Number" Nullable="true" />
+          <Property Type="String" Name="Email" Nullable="true" />
+          <Property Type="String" Name="mobile" Nullable="true" />
+          <Property Type="Int32" Name="AttendDateNo" Nullable="true" />
+          <Property Type="String" Name="AttendDateH" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="PrReportLateDays_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="CountLateDays" Nullable="true" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="String" Name="Employee_Number" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_LoginSheet_By_Date_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="DateTime" Name="AttendDate" Nullable="true" />
+          <Property Type="Time" Name="LoginTime" Nullable="true" />
+          <Property Type="Time" Name="Logout" Nullable="true" />
+          <Property Type="Int64" Name="Column1" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_ReportManagerMonthForEmp_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="EmpName" Nullable="true" MaxLength="101" />
+          <Property Type="String" Name="MONTH_Name" Nullable="true" />
+          <Property Type="String" Name="yearNumber" Nullable="true" />
+          <Property Type="Int32" Name="TotalPer" Nullable="true" />
+          <Property Type="Int32" Name="monthint" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Areas_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Area_Id" Nullable="true" />
+          <Property Type="String" Name="Area_Name" Nullable="true" />
+          <Property Type="Decimal" Name="totalPer" Nullable="true" Precision="18" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_ComplementStatus_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+          <Property Type="DateTime" Name="Sdate" Nullable="true" />
+          <Property Type="String" Name="ComplementStatus" Nullable="false" MaxLength="19" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Dep_Header_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Decimal" Name="OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="TotalShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AttendPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AbsencePercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="MorningPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="ActiveEmpPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="departmentCount" Nullable="true" />
+          <Property Type="Int32" Name="EmpCount" Nullable="true" />
+          <Property Type="Int32" Name="AbsenceDays" Nullable="true" />
+          <Property Type="Int32" Name="LateDays" Nullable="true" />
+          <Property Type="Int32" Name="VACATIONS" Nullable="true" />
+          <Property Type="Int32" Name="DepId" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Department_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Area_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Branch_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Department_Name" Nullable="true" MaxLength="50" />
+          <Property Type="Decimal" Name="TotalPer" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="EmpPower" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Details_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="TotalSheetId" Nullable="true" />
+          <Property Type="Int32" Name="AttendSheetID" Nullable="true" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="DateTime" Name="AttendDate" Nullable="true" />
+          <Property Type="Time" Name="LoginTime" Nullable="true" />
+          <Property Type="Time" Name="Logout" Nullable="true" />
+          <Property Type="Int32" Name="AttendMinute" Nullable="true" />
+          <Property Type="Int32" Name="MachineID" Nullable="true" />
+          <Property Type="DateTime" Name="SysDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="DayNameEng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DayNameAr" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="DayID" Nullable="true" />
+          <Property Type="Boolean" Name="IsLastRow" Nullable="true" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="Int32" Name="Shift_Id" Nullable="true" />
+          <Property Type="Int32" Name="Shift_D_Id" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_Active" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="SumMinute" Nullable="true" />
+          <Property Type="Int32" Name="onshift" Nullable="true" />
+          <Property Type="Int32" Name="Totalonshift" Nullable="true" />
+          <Property Type="Boolean" Name="IsAbsence" Nullable="true" />
+          <Property Type="Boolean" Name="ISMorning_Delay" Nullable="true" />
+          <Property Type="Int32" Name="ShiftHours" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_TotalOnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_Total" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="String" Name="Employee_Number" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Email" Nullable="true" />
+          <Property Type="String" Name="mobile" Nullable="true" />
+          <Property Type="Int32" Name="AttendDateNo" Nullable="true" />
+          <Property Type="String" Name="AttendDateH" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Emp_Header_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="Decimal" Name="OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="TotalShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AttendPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AbsencePercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="MorningPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="ActiveEmpPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="departmentCount" Nullable="true" />
+          <Property Type="Int32" Name="EmpCount" Nullable="true" />
+          <Property Type="Int32" Name="AbsenceDays" Nullable="true" />
+          <Property Type="Int32" Name="LateDays" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Header_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Decimal" Name="OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="TotalShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AttendPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AbsencePercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="MorningPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="ActiveEmpPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="departmentCount" Nullable="true" />
+          <Property Type="Int32" Name="EmpCount" Nullable="true" />
+          <Property Type="Int32" Name="AbsenceDays" Nullable="true" />
+          <Property Type="Int32" Name="LateDays" Nullable="true" />
+          <Property Type="Int32" Name="VACATIONS" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Header_Emp_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Decimal" Name="OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="TotalShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AttendPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AbsencePercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="MorningPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="ActiveEmpPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="DateTime" Name="LastLogin" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Month_Result">
+          <Property Type="String" Name="MONTH_Name" Nullable="true" />
+          <Property Type="String" Name="yearNumber" Nullable="true" />
+          <Property Type="Decimal" Name="TotalPer" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="monthint" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_MonthForDeps_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="String" Name="MONTH_Name" Nullable="true" />
+          <Property Type="String" Name="yearNumber" Nullable="true" />
+          <Property Type="Int32" Name="TotalPer" Nullable="true" />
+          <Property Type="Int32" Name="monthint" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_MonthForEmp_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="EmpName" Nullable="true" MaxLength="101" />
+          <Property Type="String" Name="MONTH_Name" Nullable="true" />
+          <Property Type="String" Name="yearNumber" Nullable="true" />
+          <Property Type="Int32" Name="TotalPer" Nullable="true" />
+          <Property Type="Int32" Name="monthint" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Month_Department_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="HMonth" Nullable="true" />
+          <Property Type="String" Name="HYear" Nullable="true" />
+          <Property Type="String" Name="Area_Name" Nullable="true" />
+          <Property Type="String" Name="Branch_Name" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+          <Property Type="Decimal" Name="TotalPer" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="String" Name="HMonthName" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Month_Emp_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="EmpName" Nullable="true" MaxLength="101" />
+          <Property Type="String" Name="MONTH_Name" Nullable="true" />
+          <Property Type="String" Name="yearNumber" Nullable="true" />
+          <Property Type="Decimal" Name="TotalPer" Nullable="false" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="monthint" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Total_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="Int32" Name="Employee_Number" Nullable="true" />
+          <Property Type="String" Name="Employee_Photo" Nullable="true" />
+          <Property Type="String" Name="mobile" Nullable="true" />
+          <Property Type="String" Name="Email" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_Active" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="SumMinute" Nullable="true" />
+          <Property Type="Int32" Name="onshift" Nullable="true" />
+          <Property Type="Int32" Name="Totalonshift" Nullable="true" />
+          <Property Type="Int32" Name="CountDays" Nullable="true" />
+          <Property Type="Int32" Name="CountAbsence" Nullable="true" />
+          <Property Type="Boolean" Name="Morning_Delay" Nullable="true" />
+          <Property Type="Int32" Name="ShiftHours" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_TotalOnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_Total" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="String" Name="EmpTypeName" Nullable="true" />
+          <Property Type="String" Name="Military_Rank_Name" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+          <Property Type="String" Name="Section_Name" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="PrReportDays_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="CountLateDays" Nullable="true" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="String" Name="Employee_Number" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="PrTodayAttend_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="DepCount" Nullable="true" />
+          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="dtappsc1_PresentModelStoreContainer" CdmEntityContainer="dtappsc1_PresentEntities">
+          <FunctionImportMapping FunctionImportName="ExplodeDates" FunctionName="dtappsc1_PresentModel.Store.ExplodeDates" />
+          <FunctionImportMapping FunctionImportName="Fn_Emp_Loc_Shift" FunctionName="dtappsc1_PresentModel.Store.Fn_Emp_Loc_Shift">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Fn_Emp_Loc_Shift_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="MachineID" ColumnName="MachineID" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="Shift_Id" ColumnName="Shift_Id" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="Section_Name" ColumnName="Section_Name" />
+                <ScalarProperty Name="Branch_Name" ColumnName="Branch_Name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Fn_Get_All_Employees" FunctionName="dtappsc1_PresentModel.Store.Fn_Get_All_Employees">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Fn_Get_All_Employees_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="NT_User" ColumnName="NT_User" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="mobile" ColumnName="mobile" />
+                <ScalarProperty Name="Employee_Active" ColumnName="Employee_Active" />
+                <ScalarProperty Name="Employee_Photo" ColumnName="Employee_Photo" />
+                <ScalarProperty Name="Def_MachineID" ColumnName="Def_MachineID" />
+                <ScalarProperty Name="Emp_Type_ID" ColumnName="Emp_Type_ID" />
+                <ScalarProperty Name="MilitaryRank_Id" ColumnName="MilitaryRank_Id" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="EmpTypeName" ColumnName="EmpTypeName" />
+                <ScalarProperty Name="Military_Rank_Name" ColumnName="Military_Rank_Name" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="Section_Name" ColumnName="Section_Name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Fn_Get_Branches" FunctionName="dtappsc1_PresentModel.Store.Fn_Get_Branches">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Fn_Get_Branches_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Branch_Name" ColumnName="Branch_Name" />
+                <ScalarProperty Name="Governorate_Id" ColumnName="Governorate_Id" />
+                <ScalarProperty Name="Area_Id" ColumnName="Area_Id" />
+                <ScalarProperty Name="Group_Detail_Id" ColumnName="Group_Detail_Id" />
+                <ScalarProperty Name="Group_ID" ColumnName="Group_ID" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Governorate_Name" ColumnName="Governorate_Name" />
+                <ScalarProperty Name="Area_Name" ColumnName="Area_Name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Fn_Get_Department" FunctionName="dtappsc1_PresentModel.Store.Fn_Get_Department">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Fn_Get_Department_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="Group_Detail_Id" ColumnName="Group_Detail_Id" />
+                <ScalarProperty Name="Group_ID" ColumnName="Group_ID" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Fn_Get_Employees" FunctionName="dtappsc1_PresentModel.Store.Fn_Get_Employees">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Fn_Get_Employees_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="NT_User" ColumnName="NT_User" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="mobile" ColumnName="mobile" />
+                <ScalarProperty Name="Employee_Active" ColumnName="Employee_Active" />
+                <ScalarProperty Name="Employee_Photo" ColumnName="Employee_Photo" />
+                <ScalarProperty Name="Def_MachineID" ColumnName="Def_MachineID" />
+                <ScalarProperty Name="Emp_Type_ID" ColumnName="Emp_Type_ID" />
+                <ScalarProperty Name="MilitaryRank_Id" ColumnName="MilitaryRank_Id" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="EmpTypeName" ColumnName="EmpTypeName" />
+                <ScalarProperty Name="Military_Rank_Name" ColumnName="Military_Rank_Name" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="Section_Name" ColumnName="Section_Name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Fn_Get_Groups" FunctionName="dtappsc1_PresentModel.Store.Fn_Get_Groups">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Fn_Get_Groups_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Group_ID" ColumnName="Group_ID" />
+                <ScalarProperty Name="Group_Name" ColumnName="Group_Name" />
+                <ScalarProperty Name="Group_In_Use" ColumnName="Group_In_Use" />
+                <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
+                <ScalarProperty Name="Group_Note" ColumnName="Group_Note" />
+                <ScalarProperty Name="UsersInGroup" ColumnName="UsersInGroup" />
+                <ScalarProperty Name="SectionsInGroup" ColumnName="SectionsInGroup" />
+                <ScalarProperty Name="RolesInGroup" ColumnName="RolesInGroup" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Fn_Get_Section" FunctionName="dtappsc1_PresentModel.Store.Fn_Get_Section">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Fn_Get_Section_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Name" ColumnName="Section_Name" />
+                <ScalarProperty Name="Group_Detail_Id" ColumnName="Group_Detail_Id" />
+                <ScalarProperty Name="Group_ID" ColumnName="Group_ID" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Fn_Get_User_Roles" FunctionName="dtappsc1_PresentModel.Store.Fn_Get_User_Roles">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Fn_Get_User_Roles_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="RoleNameAr" ColumnName="RoleNameAr" />
+                <ScalarProperty Name="Group_ID" ColumnName="Group_ID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Fn_Get_leave_Requests" FunctionName="dtappsc1_PresentModel.Store.Fn_Get_leave_Requests">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Fn_Get_leave_Requests_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Request_Id" ColumnName="Request_Id" />
+                <ScalarProperty Name="Request_Type_Id" ColumnName="Request_Type_Id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Request_Date" ColumnName="Request_Date" />
+                <ScalarProperty Name="From_Time" ColumnName="From_Time" />
+                <ScalarProperty Name="To_Time" ColumnName="To_Time" />
+                <ScalarProperty Name="Request_Note" ColumnName="Request_Note" />
+                <ScalarProperty Name="Attachment_Id" ColumnName="Attachment_Id" />
+                <ScalarProperty Name="Is_Request_New" ColumnName="Is_Request_New" />
+                <ScalarProperty Name="From_Date" ColumnName="From_Date" />
+                <ScalarProperty Name="To_Date" ColumnName="To_Date" />
+                <ScalarProperty Name="Is_Request_End" ColumnName="Is_Request_End" />
+                <ScalarProperty Name="Request_Process_End_Date" ColumnName="Request_Process_End_Date" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="NT_User" ColumnName="NT_User" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="mobile" ColumnName="mobile" />
+                <ScalarProperty Name="MilitaryRank_Id" ColumnName="MilitaryRank_Id" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="Emp_Type_ID" ColumnName="Emp_Type_ID" />
+                <ScalarProperty Name="EmpTypeName" ColumnName="EmpTypeName" />
+                <ScalarProperty Name="Military_Rank_Name" ColumnName="Military_Rank_Name" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="Section_Name" ColumnName="Section_Name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Fn_Hierarchy" FunctionName="dtappsc1_PresentModel.Store.Fn_Hierarchy">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Fn_Hierarchy_Result">
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Branch_Name" ColumnName="Branch_Name" />
+                <ScalarProperty Name="Branch_InUse" ColumnName="Branch_InUse" />
+                <ScalarProperty Name="Governorate_Id" ColumnName="Governorate_Id" />
+                <ScalarProperty Name="Area_Id" ColumnName="Area_Id" />
+                <ScalarProperty Name="Area_Name" ColumnName="Area_Name" />
+                <ScalarProperty Name="Governorate_Name" ColumnName="Governorate_Name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Get_All_Request_Not_End" FunctionName="dtappsc1_PresentModel.Store.Get_All_Request_Not_End">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Get_All_Request_Not_End_Result">
+                <ScalarProperty Name="Request_Id" ColumnName="Request_Id" />
+                <ScalarProperty Name="Request_Type_Id" ColumnName="Request_Type_Id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Request_Date" ColumnName="Request_Date" />
+                <ScalarProperty Name="From_Time" ColumnName="From_Time" />
+                <ScalarProperty Name="To_Time" ColumnName="To_Time" />
+                <ScalarProperty Name="Request_Note" ColumnName="Request_Note" />
+                <ScalarProperty Name="Attachment_Id" ColumnName="Attachment_Id" />
+                <ScalarProperty Name="Is_Request_New" ColumnName="Is_Request_New" />
+                <ScalarProperty Name="From_Date" ColumnName="From_Date" />
+                <ScalarProperty Name="To_Date" ColumnName="To_Date" />
+                <ScalarProperty Name="Is_Request_End" ColumnName="Is_Request_End" />
+                <ScalarProperty Name="Request_Process_End_Date" ColumnName="Request_Process_End_Date" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="NT_User" ColumnName="NT_User" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="mobile" ColumnName="mobile" />
+                <ScalarProperty Name="MilitaryRank_Id" ColumnName="MilitaryRank_Id" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="Emp_Type_ID" ColumnName="Emp_Type_ID" />
+                <ScalarProperty Name="EmpTypeName" ColumnName="EmpTypeName" />
+                <ScalarProperty Name="Military_Rank_Name" ColumnName="Military_Rank_Name" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="Section_Name" ColumnName="Section_Name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrReportAbsantDays" FunctionName="dtappsc1_PresentModel.Store.PrReportAbsantDays">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.PrReportAbsantDays_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="CountLateDays" ColumnName="CountLateDays" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrReportEmpAbsence" FunctionName="dtappsc1_PresentModel.Store.PrReportEmpAbsence">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.PrReportEmpAbsence_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="TotalSheetId" ColumnName="TotalSheetId" />
+                <ScalarProperty Name="AttendSheetID" ColumnName="AttendSheetID" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="AttendDate" ColumnName="AttendDate" />
+                <ScalarProperty Name="LoginTime" ColumnName="LoginTime" />
+                <ScalarProperty Name="Logout" ColumnName="Logout" />
+                <ScalarProperty Name="AttendMinute" ColumnName="AttendMinute" />
+                <ScalarProperty Name="MachineID" ColumnName="MachineID" />
+                <ScalarProperty Name="SysDate" ColumnName="SysDate" />
+                <ScalarProperty Name="DayNameEng" ColumnName="DayNameEng" />
+                <ScalarProperty Name="DayNameAr" ColumnName="DayNameAr" />
+                <ScalarProperty Name="DayID" ColumnName="DayID" />
+                <ScalarProperty Name="IsLastRow" ColumnName="IsLastRow" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="Shift_Id" ColumnName="Shift_Id" />
+                <ScalarProperty Name="Shift_D_Id" ColumnName="Shift_D_Id" />
+                <ScalarProperty Name="Percent_Active" ColumnName="Percent_Active" />
+                <ScalarProperty Name="Percent_OnShift" ColumnName="Percent_OnShift" />
+                <ScalarProperty Name="SumMinute" ColumnName="SumMinute" />
+                <ScalarProperty Name="onshift" ColumnName="onshift" />
+                <ScalarProperty Name="Totalonshift" ColumnName="Totalonshift" />
+                <ScalarProperty Name="IsAbsence" ColumnName="IsAbsence" />
+                <ScalarProperty Name="ISMorning_Delay" ColumnName="ISMorning_Delay" />
+                <ScalarProperty Name="ShiftHours" ColumnName="ShiftHours" />
+                <ScalarProperty Name="Percent_TotalOnShift" ColumnName="Percent_TotalOnShift" />
+                <ScalarProperty Name="Percent_Total" ColumnName="Percent_Total" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="mobile" ColumnName="mobile" />
+                <ScalarProperty Name="AttendDateNo" ColumnName="AttendDateNo" />
+                <ScalarProperty Name="AttendDateH" ColumnName="AttendDateH" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrReportEmpLate" FunctionName="dtappsc1_PresentModel.Store.PrReportEmpLate">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.PrReportEmpLate_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="TotalSheetId" ColumnName="TotalSheetId" />
+                <ScalarProperty Name="AttendSheetID" ColumnName="AttendSheetID" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="AttendDate" ColumnName="AttendDate" />
+                <ScalarProperty Name="LoginTime" ColumnName="LoginTime" />
+                <ScalarProperty Name="Logout" ColumnName="Logout" />
+                <ScalarProperty Name="AttendMinute" ColumnName="AttendMinute" />
+                <ScalarProperty Name="MachineID" ColumnName="MachineID" />
+                <ScalarProperty Name="SysDate" ColumnName="SysDate" />
+                <ScalarProperty Name="DayNameEng" ColumnName="DayNameEng" />
+                <ScalarProperty Name="DayNameAr" ColumnName="DayNameAr" />
+                <ScalarProperty Name="DayID" ColumnName="DayID" />
+                <ScalarProperty Name="IsLastRow" ColumnName="IsLastRow" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="Shift_Id" ColumnName="Shift_Id" />
+                <ScalarProperty Name="Shift_D_Id" ColumnName="Shift_D_Id" />
+                <ScalarProperty Name="Percent_Active" ColumnName="Percent_Active" />
+                <ScalarProperty Name="Percent_OnShift" ColumnName="Percent_OnShift" />
+                <ScalarProperty Name="SumMinute" ColumnName="SumMinute" />
+                <ScalarProperty Name="onshift" ColumnName="onshift" />
+                <ScalarProperty Name="Totalonshift" ColumnName="Totalonshift" />
+                <ScalarProperty Name="IsAbsence" ColumnName="IsAbsence" />
+                <ScalarProperty Name="ISMorning_Delay" ColumnName="ISMorning_Delay" />
+                <ScalarProperty Name="ShiftHours" ColumnName="ShiftHours" />
+                <ScalarProperty Name="Percent_TotalOnShift" ColumnName="Percent_TotalOnShift" />
+                <ScalarProperty Name="Percent_Total" ColumnName="Percent_Total" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="mobile" ColumnName="mobile" />
+                <ScalarProperty Name="AttendDateNo" ColumnName="AttendDateNo" />
+                <ScalarProperty Name="AttendDateH" ColumnName="AttendDateH" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrReportLateDays" FunctionName="dtappsc1_PresentModel.Store.PrReportLateDays">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.PrReportLateDays_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="CountLateDays" ColumnName="CountLateDays" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrReportTotal" FunctionName="dtappsc1_PresentModel.Store.PrReportTotal" />
+          <FunctionImportMapping FunctionImportName="Pr_Add_AttendData" FunctionName="dtappsc1_PresentModel.Store.Pr_Add_AttendData" />
+          <FunctionImportMapping FunctionImportName="Pr_Complement_List" FunctionName="dtappsc1_PresentModel.Store.Pr_Complement_List" />
+          <FunctionImportMapping FunctionImportName="Pr_FullSheet" FunctionName="dtappsc1_PresentModel.Store.Pr_FullSheet" />
+          <FunctionImportMapping FunctionImportName="Pr_LoginSheet_By_Date" FunctionName="dtappsc1_PresentModel.Store.Pr_LoginSheet_By_Date">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_LoginSheet_By_Date_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="AttendDate" ColumnName="AttendDate" />
+                <ScalarProperty Name="LoginTime" ColumnName="LoginTime" />
+                <ScalarProperty Name="Logout" ColumnName="Logout" />
+                <ScalarProperty Name="Column1" ColumnName="Column1" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_LoginSheet_By_List" FunctionName="dtappsc1_PresentModel.Store.Pr_LoginSheet_By_List" />
+          <FunctionImportMapping FunctionImportName="Pr_New_Shift_Details" FunctionName="dtappsc1_PresentModel.Store.Pr_New_Shift_Details" />
+          <FunctionImportMapping FunctionImportName="Pr_ReportManagerMonthForEmp" FunctionName="dtappsc1_PresentModel.Store.Pr_ReportManagerMonthForEmp">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_ReportManagerMonthForEmp_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="EmpName" ColumnName="EmpName" />
+                <ScalarProperty Name="MONTH_Name" ColumnName="MONTH_Name" />
+                <ScalarProperty Name="yearNumber" ColumnName="yearNumber" />
+                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
+                <ScalarProperty Name="monthint" ColumnName="monthint" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Areas" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Areas">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Areas_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Area_Id" ColumnName="Area_Id" />
+                <ScalarProperty Name="Area_Name" ColumnName="Area_Name" />
+                <ScalarProperty Name="totalPer" ColumnName="totalPer" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_ComplementStatus" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_ComplementStatus">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_ComplementStatus_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="Sdate" ColumnName="Sdate" />
+                <ScalarProperty Name="ComplementStatus" ColumnName="ComplementStatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Complement_Details" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Complement_Details" />
+          <FunctionImportMapping FunctionImportName="Pr_Report_Dep_Header" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Dep_Header">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Dep_Header_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="OnShift" ColumnName="OnShift" />
+                <ScalarProperty Name="TotalShift" ColumnName="TotalShift" />
+                <ScalarProperty Name="AttendPercentage" ColumnName="AttendPercentage" />
+                <ScalarProperty Name="AbsencePercentage" ColumnName="AbsencePercentage" />
+                <ScalarProperty Name="MorningPercentage" ColumnName="MorningPercentage" />
+                <ScalarProperty Name="ActiveEmpPercentage" ColumnName="ActiveEmpPercentage" />
+                <ScalarProperty Name="departmentCount" ColumnName="departmentCount" />
+                <ScalarProperty Name="EmpCount" ColumnName="EmpCount" />
+                <ScalarProperty Name="AbsenceDays" ColumnName="AbsenceDays" />
+                <ScalarProperty Name="LateDays" ColumnName="LateDays" />
+                <ScalarProperty Name="VACATIONS" ColumnName="VACATIONS" />
+                <ScalarProperty Name="DepId" ColumnName="DepId" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Department" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Department">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Department_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Area_Name" ColumnName="Area_Name" />
+                <ScalarProperty Name="Branch_Name" ColumnName="Branch_Name" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
+                <ScalarProperty Name="EmpPower" ColumnName="EmpPower" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Details" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Details">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Details_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="TotalSheetId" ColumnName="TotalSheetId" />
+                <ScalarProperty Name="AttendSheetID" ColumnName="AttendSheetID" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="AttendDate" ColumnName="AttendDate" />
+                <ScalarProperty Name="LoginTime" ColumnName="LoginTime" />
+                <ScalarProperty Name="Logout" ColumnName="Logout" />
+                <ScalarProperty Name="AttendMinute" ColumnName="AttendMinute" />
+                <ScalarProperty Name="MachineID" ColumnName="MachineID" />
+                <ScalarProperty Name="SysDate" ColumnName="SysDate" />
+                <ScalarProperty Name="DayNameEng" ColumnName="DayNameEng" />
+                <ScalarProperty Name="DayNameAr" ColumnName="DayNameAr" />
+                <ScalarProperty Name="DayID" ColumnName="DayID" />
+                <ScalarProperty Name="IsLastRow" ColumnName="IsLastRow" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="Shift_Id" ColumnName="Shift_Id" />
+                <ScalarProperty Name="Shift_D_Id" ColumnName="Shift_D_Id" />
+                <ScalarProperty Name="Percent_Active" ColumnName="Percent_Active" />
+                <ScalarProperty Name="Percent_OnShift" ColumnName="Percent_OnShift" />
+                <ScalarProperty Name="SumMinute" ColumnName="SumMinute" />
+                <ScalarProperty Name="onshift" ColumnName="onshift" />
+                <ScalarProperty Name="Totalonshift" ColumnName="Totalonshift" />
+                <ScalarProperty Name="IsAbsence" ColumnName="IsAbsence" />
+                <ScalarProperty Name="ISMorning_Delay" ColumnName="ISMorning_Delay" />
+                <ScalarProperty Name="ShiftHours" ColumnName="ShiftHours" />
+                <ScalarProperty Name="Percent_TotalOnShift" ColumnName="Percent_TotalOnShift" />
+                <ScalarProperty Name="Percent_Total" ColumnName="Percent_Total" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="mobile" ColumnName="mobile" />
+                <ScalarProperty Name="AttendDateNo" ColumnName="AttendDateNo" />
+                <ScalarProperty Name="AttendDateH" ColumnName="AttendDateH" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Emp_Header" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Emp_Header">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Emp_Header_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="OnShift" ColumnName="OnShift" />
+                <ScalarProperty Name="TotalShift" ColumnName="TotalShift" />
+                <ScalarProperty Name="AttendPercentage" ColumnName="AttendPercentage" />
+                <ScalarProperty Name="AbsencePercentage" ColumnName="AbsencePercentage" />
+                <ScalarProperty Name="MorningPercentage" ColumnName="MorningPercentage" />
+                <ScalarProperty Name="ActiveEmpPercentage" ColumnName="ActiveEmpPercentage" />
+                <ScalarProperty Name="departmentCount" ColumnName="departmentCount" />
+                <ScalarProperty Name="EmpCount" ColumnName="EmpCount" />
+                <ScalarProperty Name="AbsenceDays" ColumnName="AbsenceDays" />
+                <ScalarProperty Name="LateDays" ColumnName="LateDays" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Header" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Header">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Header_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="OnShift" ColumnName="OnShift" />
+                <ScalarProperty Name="TotalShift" ColumnName="TotalShift" />
+                <ScalarProperty Name="AttendPercentage" ColumnName="AttendPercentage" />
+                <ScalarProperty Name="AbsencePercentage" ColumnName="AbsencePercentage" />
+                <ScalarProperty Name="MorningPercentage" ColumnName="MorningPercentage" />
+                <ScalarProperty Name="ActiveEmpPercentage" ColumnName="ActiveEmpPercentage" />
+                <ScalarProperty Name="departmentCount" ColumnName="departmentCount" />
+                <ScalarProperty Name="EmpCount" ColumnName="EmpCount" />
+                <ScalarProperty Name="AbsenceDays" ColumnName="AbsenceDays" />
+                <ScalarProperty Name="LateDays" ColumnName="LateDays" />
+                <ScalarProperty Name="VACATIONS" ColumnName="VACATIONS" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Header_Emp" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Header_Emp">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Header_Emp_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="OnShift" ColumnName="OnShift" />
+                <ScalarProperty Name="TotalShift" ColumnName="TotalShift" />
+                <ScalarProperty Name="AttendPercentage" ColumnName="AttendPercentage" />
+                <ScalarProperty Name="AbsencePercentage" ColumnName="AbsencePercentage" />
+                <ScalarProperty Name="MorningPercentage" ColumnName="MorningPercentage" />
+                <ScalarProperty Name="ActiveEmpPercentage" ColumnName="ActiveEmpPercentage" />
+                <ScalarProperty Name="LastLogin" ColumnName="LastLogin" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Month" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Month">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Month_Result">
+                <ScalarProperty Name="MONTH_Name" ColumnName="MONTH_Name" />
+                <ScalarProperty Name="yearNumber" ColumnName="yearNumber" />
+                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
+                <ScalarProperty Name="monthint" ColumnName="monthint" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_MonthForDeps" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_MonthForDeps">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_MonthForDeps_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="MONTH_Name" ColumnName="MONTH_Name" />
+                <ScalarProperty Name="yearNumber" ColumnName="yearNumber" />
+                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
+                <ScalarProperty Name="monthint" ColumnName="monthint" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_MonthForEmp" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_MonthForEmp">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_MonthForEmp_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="EmpName" ColumnName="EmpName" />
+                <ScalarProperty Name="MONTH_Name" ColumnName="MONTH_Name" />
+                <ScalarProperty Name="yearNumber" ColumnName="yearNumber" />
+                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
+                <ScalarProperty Name="monthint" ColumnName="monthint" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Month_Department" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Month_Department">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Month_Department_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="HMonth" ColumnName="HMonth" />
+                <ScalarProperty Name="HYear" ColumnName="HYear" />
+                <ScalarProperty Name="Area_Name" ColumnName="Area_Name" />
+                <ScalarProperty Name="Branch_Name" ColumnName="Branch_Name" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
+                <ScalarProperty Name="HMonthName" ColumnName="HMonthName" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Month_Emp" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Month_Emp">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Month_Emp_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="EmpName" ColumnName="EmpName" />
+                <ScalarProperty Name="MONTH_Name" ColumnName="MONTH_Name" />
+                <ScalarProperty Name="yearNumber" ColumnName="yearNumber" />
+                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
+                <ScalarProperty Name="monthint" ColumnName="monthint" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Total" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Total">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Total_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
+                <ScalarProperty Name="Employee_Photo" ColumnName="Employee_Photo" />
+                <ScalarProperty Name="mobile" ColumnName="mobile" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Percent_Active" ColumnName="Percent_Active" />
+                <ScalarProperty Name="Percent_OnShift" ColumnName="Percent_OnShift" />
+                <ScalarProperty Name="SumMinute" ColumnName="SumMinute" />
+                <ScalarProperty Name="onshift" ColumnName="onshift" />
+                <ScalarProperty Name="Totalonshift" ColumnName="Totalonshift" />
+                <ScalarProperty Name="CountDays" ColumnName="CountDays" />
+                <ScalarProperty Name="CountAbsence" ColumnName="CountAbsence" />
+                <ScalarProperty Name="Morning_Delay" ColumnName="Morning_Delay" />
+                <ScalarProperty Name="ShiftHours" ColumnName="ShiftHours" />
+                <ScalarProperty Name="Percent_TotalOnShift" ColumnName="Percent_TotalOnShift" />
+                <ScalarProperty Name="Percent_Total" ColumnName="Percent_Total" />
+                <ScalarProperty Name="EmpTypeName" ColumnName="EmpTypeName" />
+                <ScalarProperty Name="Military_Rank_Name" ColumnName="Military_Rank_Name" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="Section_Name" ColumnName="Section_Name" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Shift_Details" FunctionName="dtappsc1_PresentModel.Store.Pr_Shift_Details" />
+          <FunctionImportMapping FunctionImportName="Pr_Temp_exc_Loginsheet" FunctionName="dtappsc1_PresentModel.Store.Pr_Temp_exc_Loginsheet" />
+          <FunctionImportMapping FunctionImportName="Pr_Update_Location" FunctionName="dtappsc1_PresentModel.Store.Pr_Update_Location" />
+          <FunctionImportMapping FunctionImportName="Pr_UserRoles" FunctionName="dtappsc1_PresentModel.Store.Pr_UserRoles" />
+          <FunctionImportMapping FunctionImportName="PrReportDays" FunctionName="dtappsc1_PresentModel.Store.PrReportDays">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.PrReportDays_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="CountLateDays" ColumnName="CountLateDays" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrTodayAttend" FunctionName="dtappsc1_PresentModel.Store.PrTodayAttend">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.PrTodayAttend_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="DepCount" ColumnName="DepCount" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrUpdateEmployees" FunctionName="dtappsc1_PresentModel.Store.PrUpdateEmployees" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

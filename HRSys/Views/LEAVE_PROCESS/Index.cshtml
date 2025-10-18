@@ -1,0 +1,156 @@
+﻿@model IEnumerable<HRSys.Models.LEAVE_PROCESS>
+
+@{
+    ViewBag.Title = "Index";
+    Layout =null;
+}
+
+
+<table  class='table table-striped' id='tbworthy'  >
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.LEAVE_TYPE_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.START_DATE)
+            </th>
+           
+        
+            <th>
+                @Html.DisplayNameFor(model => model.END_DATE)
+            </th>
+
+    
+            <th>
+                @Html.DisplayNameFor(model => model.LEAVE_Dayes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Return_Date)
+            </th>
+            
+          
+
+
+           
+          <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LEAVE_TYPE.LEAVE_TYPE_NAME)
+                </td>
+                <td>
+@if (item.START_DATE != null)
+{
+                    @item.START_DATE.ToString("yyyy-MM-dd")
+}
+                </td>
+
+                <td>
+                    @if(item.Return_Date !=null)
+                    {
+                    @item.END_DATE.Value.ToString("yyyy-MM-dd")
+                    }
+                </td>
+
+               
+                <td>
+                    @Html.DisplayFor(modelItem => item.LEAVE_Dayes)
+                </td>
+                <td>
+                    @if(item.Return_Date != null)
+                    {
+                    @item.Return_Date.Value.ToString("yyyy-MM-dd")
+                    }
+                </td>
+                
+               
+               
+                <td>
+@if (Request.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("HRAdmin")))
+{
+                   <button onclick="DeleteLeave(@item.LEAVE_PROCESS_ID)" class="btn btn-danger">Delete</button>
+}
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+ <!-- Data tables -->
+<script src="~/assets/plugins/datatables.net/js/jquery.dataTables.min.js"></script>
+<script src="~/assets/plugins/datatables.net-dt/js/dataTables.dataTables.min.js"></script>
+<script src="~/assets/plugins/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+<script src="~/assets/plugins/datatables.net-responsive-dt/js/responsive.dataTables.min.js"></script>
+<script src="~/assets/plugins/datatable/js/jquery.dataTables.js"></script>
+<script src="~/assets/plugins/datatable/js/dataTables.bootstrap4.js"></script>
+<script src="~/assets/plugins/datatable/js/dataTables.buttons.min.js"></script>
+<script src="~/assets/plugins/datatable/js/buttons.bootstrap4.min.js"></script>
+<script src="~/assets/plugins/datatable/js/jszip.min.js"></script>
+<script src="~/assets/plugins/datatable/js/pdfmake.min.js"></script>
+<script src="~/assets/plugins/datatable/js/vfs_fonts.js"></script>
+<script src="~/assets/plugins/datatable/js/buttons.html5.min.js"></script>
+<script src="~/assets/plugins/datatable/js/buttons.print.min.js"></script>
+<script src="~/assets/js/pages/crud/forms/widgets/select2.js"></script>
+<script src="~/Scripts/moment.min.js"></script>
+<script>
+    $(document).ready(function () {
+        try {
+
+            $('#tbworthy').DataTable({
+                //scrollY: "600px",
+                //scrollX: true,
+                //scrollCollapse: true,
+                //paging: false,
+                //fixedColumns: {
+
+                //    rightColumns: 1
+                //},
+
+
+
+
+                dom: 'Bfrtip',
+                buttons: [
+           'copy', 'print'
+                ]
+            });
+        }
+        catch (ex) {
+            alert(ex)
+        }
+    });
+
+    function DeleteLeave(LEAVE_PROCESS_ID) {
+        try
+        {
+            var r = confirm("Are you sure to delete !");
+            if (r == true) {
+                StartLoader();
+                var EMPID = document.getElementById("EMPID").value;
+                var url = '@Url.Action("DeleteConfirmed", "LEAVE_PROCESS")';
+                var Result = $.get(url, { id: LEAVE_PROCESS_ID, EMPID: EMPID });
+                Result.done(function (data) {
+                    $("#VacationsList").empty();
+                    $("#VacationsList").append(data);
+                    Get_LEAVE_worthy();
+                    Get_Create_worthy();
+                    GetVacationsList();
+                    EndLoader();
+                });
+            }
+        }
+        catch(ex)
+        {
+            EndLoader();
+            alert(ex);
+        }
+
+    }
+</script>

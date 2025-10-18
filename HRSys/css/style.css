@@ -1,0 +1,232 @@
+﻿@charset "utf-8";
+/* CSS Document */
+
+
+body{
+	padding:0px !important;
+	margin:0px !important;
+	font-family: 'DroidKufi-Regular' , Fallback , sana-serif;
+	font-size:12px;
+	/*background:#b7d2ee !important ;*/
+	background: -moz-linear-gradient(top,  rgb(125,185,232) 0%, rgb(32,124,202) 0%, rgb(149,219,244) 100%); 
+background: -webkit-linear-gradient(top,  rgb(125,185,232) 0%,rgb(32,124,202) 0%,rgb(149,219,244) 100%); 
+background: linear-gradient(to bottom,  rgb(125,185,232) 0%,rgb(32,124,202) 0%,rgb(149,219,244) 100%); 
+	direction:rtl !important;
+	}
+
+
+.clear{
+	clear: both;
+}
+
+img{
+	border:none;	
+}
+
+
+a{
+	text-decoration:none;	
+}
+
+a img{
+	border:none;	
+}
+
+@font-face {
+	font-family: 'DroidKufi-Regular';
+	src:url(fonts/DroidKufi-Regular.ttf);
+}
+	
+
+@font-face {
+	font-family: 'DroidKufi-Regular';
+	src: url("../fonts/DroidKufi-Regular.eot");
+	src:url("../fonts/DroidKufi-Regular.eot")format('embedded-opentype');
+	
+}
+
+@font-face {
+	font-family: 'DroidKufi-Regular';
+	src:url("../fonts/DroidKufi-Regular.ttf");
+}
+
+.wrapper{
+	width:100%;
+	/*height: 700px;*/
+	font-family:'Droid Arabic Kufi';	
+	margin:0px auto;	
+	background:url("../img/finger-print2.png") no-repeat fixed!important;
+	background-position: 100% 90% !important;
+	background-size:auto;
+	padding-top: 150px;
+	direction: rtl !important;
+	text-align: right;
+}
+
+
+.login-container{
+	width: 910px ;
+	min-height: 320px !important;
+	background: #fff;
+	padding: 90px 35px;
+	margin: 0px auto;
+    box-shadow: 0px 2px 3.72px 0.28px rgba(0, 0, 0, 0.26);
+}
+
+.login-page{
+	width: 100%;
+	margin: 0px auto;
+}
+
+.login-form{
+	width: 450px !important;
+	float: right;
+	border-left: 1px solid #cfd8e0 ;
+	padding-left: 80px;
+	margin: 0px auto;
+}
+
+.login-form table{
+	border: 0px;
+	width: 90%;
+	margin-right: 20px;
+}
+
+.login-form table td{
+	border: 0px;
+	padding: 10px 0px;
+}
+
+.login-form table td img{
+	border: 0px;
+	padding: 0px 10px;
+	vertical-align: middle;
+}
+
+.login-form table td input[type="text"]{
+	border: 1px #D2D2D2 solid;
+	padding: 10px 10px;
+	vertical-align: middle;
+	width: 100%;
+	-webkit-border-radius: 10px;
+	-moz-border-radius: 10px;
+	-ms-border-radius: 10px;
+	-o-border-radius: 10px;
+	border-radius: 10px;
+}
+
+.login-form table td button{
+	width: 204px;
+	height: 45px;
+	font-family: 'DroidKufi-Regular' , Fallback , sana-serif;
+	cursor: pointer;
+    background:url("../img/btn.png") no-repeat; /* Green */
+	border: none;
+	color: white;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 16px;
+}
+
+.login-logo{
+	width: 200px;
+	margin: 50px auto;
+	float: left;
+	display: inline-block;
+	/*padding: 0px 20px;*/
+}
+
+.login-logo img{
+	width: 150px;
+	height: 200px;
+	margin: 0px 25%;
+	
+}
+
+.footer{
+	width: 100%;
+	margin: 70px auto;
+	text-align: center;
+	font-size: 16px;
+	min-height: 200px;
+	font-family: 'DroidKufi-Regular' , Fallback , sana-serif;
+}
+
+@media (min-width: 1200px) {
+  .container, .container-sm, .container-md, .container-lg, .container-xl {
+    max-width: 910px !important;
+  }
+}
+
+
+
+
+@media (min-width: 576px){
+	.col-sm-12{
+	border-left: 1px solid #cfd8e0; 
+		
+}
+
+}
+
+@media (min-width: 576px){
+	.login-logo img{
+	margin: 0px 30%;
+}
+
+}
+
+
+@media (min-width: 750px){
+	.login-logo img{
+	margin: 0px 20%;
+}
+
+}
+
+@media (min-width: 376px){
+	.col-sm-12{
+	border-left: none; 
+}
+
+}
+
+@media (min-width: 450px){
+	.col-sm-12{
+	border-left: none; 
+}
+
+}
+
+@media (min-width: 992px){
+	.col-lg-8, .col-md-8{
+	border-left: 1px solid #cfd8e0;
+}
+
+}
+
+@media (min-width: 768px){
+.col-md-8 {
+	border-left: 1px solid #cfd8e0;
+}
+
+}
+
+
+@media (min-width: 450px){
+	.login-logo img{
+	margin: 0px 26% !important; 
+}
+
+}
+
+@media (min-width: 450px){
+	.mrg{
+		width: 200px;
+	height: 200px;
+	margin: 0px auto !important; 
+}
+
+}
+ 

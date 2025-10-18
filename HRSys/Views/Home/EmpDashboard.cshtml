@@ -1,0 +1,312 @@
+﻿@{
+    ViewBag.Title = "Home Page"; Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+
+    Present.Models.Pr_Report_Header_Emp_Result Header = ViewData["Header"] as Present.Models.Pr_Report_Header_Emp_Result;
+
+
+}
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+<div class="container">
+
+    <!--Main Content Header-->
+    <div class="main-content-header pt-4 pb-4">
+        <h3 class="main-content-title tx-18 mg-b-5 mg-t-7"> مؤاشرات الحضور</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+            <li class="breadcrumb-item active" aria-current="page">مؤاشرات الحضور</li>
+        </ol>
+    </div>
+    <!--Main Content Header-->
+    <!--Row-->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mg-b-20">
+                <div class="row mr-0 ml-0">
+                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">اسم</p>
+                            <h5 class="mb-0">@ViewBag.Name</h5>
+
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">رقم</p>
+                            <h2 class="mb-0">@ViewBag.Employee_Number</h2>
+                            
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">نسبة الحضور </p>
+                            <h2 class="mb-0">@Header.AttendPercentage%</h2>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-info progress-bar-striped" role="progressbar"
+                                     aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AttendPercentage%">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">نسبة الغياب</p>
+                            <h2 class="mb-0">@Header.AbsencePercentage%</h2>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-danger " role="progressbar"
+                                     aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AbsencePercentage%">
+                                    @*@Header.AbsencePercentage% Complete (danger)*@
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">نسبة التاخير الصباحي</p>
+                            <h2 class="mb-0">@Header.MorningPercentage%</h2>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-warning " role="progressbar"
+                                     aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width:@Header.MorningPercentage%">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    
+                    <div class="col-xl-2 col-lg-5 col-sm-5 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1">اخر بصمة بتاريخ</p>
+                            <h5 class="mb-0">
+                            @if (Header.LastLogin != null)
+                            {
+                            @Header.LastLogin.Value.ToString("dd-MM-yyyy")
+                            }</h5>
+
+                        </div>
+                    </div>
+
+                    
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--/Row-->
+
+    <div class="row row-sm">
+    
+        <div class="col-xl-12">
+            <div class="card mg-b-20">
+
+                <div class="card-body">
+                    <div id="DivActiveContainer" ></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Row-->
+    
+
+</div>
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script src="~/Scripts/highcharts.js"></script>
+
+<script src="~/Scripts/highcharts-more.js"></script>
+
+
+<script src="~/Scripts/exporting.js"></script>
+<script src="~/Scripts/export-data.js"></script>
+
+<script src="~/Scripts/accessibility.js"></script>
+<script src="~/BLL/D1.js"></script>
+<script>
+
+
+
+    $(document).ready(function () {
+   
+        ContainerChart();
+     
+
+    });
+    function ContainerChart() {
+        // Build the chart
+        var CHContainerData = [];
+        $.ajax({
+            url: '@Url.Action("ReportMonthEmp", "Reports")',
+            type: 'post',
+            cache: false,
+            async: true,
+
+            success: function (result) {
+
+                $.each(result, function (k, v) {
+                    CHContainerData.push(v);
+                });
+
+
+
+                Highcharts.chart('DivActiveContainer', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    title: {
+                        text: 'نسبة الحضور '
+                    },
+                    subtitle: {
+                        //text: 'Click the columns to view versions. Source: <a href="http://statcounter.com" target="_blank">statcounter.com</a>'
+                    },
+                    accessibility: {
+                        announceNewData: {
+                            enabled: true
+                        }
+                    },
+                    xAxis: {
+                        type: 'pie'
+                    },
+                    yAxis: {
+                        title: {
+                            text: 'Total percent market share'
+                        }
+
+                    },
+                    legend: {
+                        enabled: false
+                    },
+                    plotOptions: {
+                        series: {
+                            borderWidth: 0,
+                            dataLabels: {
+                                enabled: true
+                                //format: '{point.y:.1f}%'
+                            }
+                        }
+                    },
+
+                    tooltip: {
+                        headerFormat: '<span style="font-size:11px">{series.name}</span><br>',
+                        pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y:.2f}%</b> of total<br/>'
+                    },
+
+
+                    series: [{
+
+                        data: CHContainerData,
+                        colorByPoint: true
+                    }],
+
+                });
+            }
+        });
+    }
+
+
+    function GreadChart() {
+        // Build the chart
+        var CHProductionData = [];
+        $.ajax({
+            url: '@Url.Action("ReportArea", "Reports")',
+            type: 'post',
+            cache: false,
+            async: true,
+
+            success: function (result) {
+
+                $.each(result, function (k, v) {
+                    CHProductionData.push(v);
+                });
+                //Highcharts.chart('GreadChart', {
+
+                //    chart: {
+                //        plotBackgroundColor: null,
+                //        plotBorderWidth: null,
+                //        plotShadow: false,
+                //        type: 'pie'
+                //    },
+                //    title: {
+                //        text: 'نسبة المناطق'
+                //    },
+                //    tooltip: {
+                //        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                //    },
+                //    accessibility: {
+                //        point: {
+                //            valueSuffix: '%'
+                //        }
+                //    },
+                //    plotOptions: {
+                //        pie: {
+                //            allowPointSelect: true,
+                //            cursor: 'pointer',
+                //            dataLabels: {
+                //                enabled: false
+                //            },
+                //            format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                //            showInLegend: true
+
+                //        }
+                //    },
+
+                //    series: [{
+
+                //        data: CHProductionData
+                //    }]
+
+
+                //});
+             //  $('#GreadChart').highcharts(ChProduction);
+            }
+        });
+    }
+
+    //var CHProductionData = [];
+    var ChProduction = {
+        chart: {
+            plotBackgroundColor: null,
+            plotBorderWidth: null,
+            plotShadow: false,
+            type: 'pie'
+        },
+        title: {
+            text: 'production percentage'
+        },
+        tooltip: {
+            pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+        },
+        accessibility: {
+            point: {
+                valueSuffix: '%'
+            }
+        },
+        plotOptions: {
+            pie: {
+                allowPointSelect: true,
+                cursor: 'pointer',
+                dataLabels: {
+                    enabled: false
+                },
+                //format: '<b>{point.name}</b>: {point.percentage:.1f} %'
+                showInLegend: true
+
+            }
+        },
+
+        series: [{
+
+            data: CHProductionData
+        }]
+
+
+    };
+  
+</script>
+

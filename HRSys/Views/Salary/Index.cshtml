@@ -1,0 +1,509 @@
+﻿@model HRSys.Models.Pr_Search_Emp_Result
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var IsAdmin = false;
+    if (User.IsInRole("Admin") || User.IsInRole("HRAdmin"))
+    {
+        IsAdmin = true;
+    }
+}
+
+
+
+
+@Html.AntiForgeryToken()
+
+
+<div class="card">
+    @*<div class="card-headr">
+            <div class="main-content-label mg-b-5">
+                Add New Empoyee
+            </div>
+        </div>*@
+    <div class="card-body">
+
+
+
+
+        <div class="row ">
+            <div class="parsley-input col-md-6" id="fnWrapper">
+                <span>Name</span>
+
+                @*@Html.EditorFor(model =>  Employes.FIRSTNAME, new { htmlAttributes = new { @class = "form-control" } })*@
+                <input type="text" id="FIRSTNAME" name="FIRSTNAME" class="form-control" required />
+                @Html.ValidationMessageFor(model => model.FIRSTNAME, "", new { @class = "text-danger" })
+
+            </div>
+
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+                @Html.LabelFor(model => model.EMPLOYEE_NO, htmlAttributes: new { @class = "" })
+
+                @Html.EditorFor(model => model.EMPLOYEE_NO, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.EMPLOYEE_NO, "", new { @class = "text-danger" })
+
+
+
+
+            </div>
+
+        </div>
+        <div class="row mg-b-20">
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+                @Html.LabelFor(model => model.CompId, htmlAttributes: new { @class = "" })
+                @Html.DropDownList("COMPID", null, "--Select---", htmlAttributes: new { @class = "form-control", @onchange = "GetDivistionByCompany()" })
+                @Html.ValidationMessageFor(model => model.CompId, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+                <label>  Division</label>
+
+                @Html.DropDownList("DIVISIONID", null, "--Select---", htmlAttributes: new { @class = "form-control", @onchange = "GetDepartmentByDivision()" })
+            </div>
+        </div>
+        <div class="row mg-b-20">
+
+
+
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+
+                <span> Department</span>
+
+                @Html.DropDownList("DEPT_ID", null, "--Select Department--", htmlAttributes: new { @class = "form-control" })
+
+            </div>
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                Job Title
+                @Html.DropDownList("JOB_DESCRIPTION_ID", null, "--select--", htmlAttributes: new { @class = "form-control", @required = "required" })
+                @*<select class="form-control select2" id="JOB_DESCRIPTION_ID" name="JOB_DESCRIPTION_ID">
+                        <option label="Label"></option>
+                        @foreach (var item in ViewBag.kt_select2_11)
+                        {
+                            <option value="@item.JOB_DESCRIPTION_ID">@item.JOB_TITLE</option>
+                        }
+
+                    </select>*@
+            </div>
+
+
+
+
+
+        </div>
+        <div class="row mg-b-20">
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                <span> Joining Date From</span>
+
+                <input type="date" name="FEMPLOYMENT_DATE" id="FEMPLOYMENT_DATE" class="form-control" required />
+
+            </div>
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                <span> Joining Date To</span>
+
+                <input type="date" name="TEMPLOYMENT_DATE" id="TEMPLOYMENT_DATE" class="form-control" required />
+
+
+            </div>
+        </div>
+
+
+        <div class="row mg-b-20">
+
+
+
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+
+                @Html.LabelFor(model => model.GENDER_ID, htmlAttributes: new { @class = "" })
+
+                @Html.DropDownList("GENDER_ID", null, "--Select Gender--", htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.GENDER_ID, "", new { @class = "text-danger" })
+            </div>
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                @Html.LabelFor(model => model.Nationality_Id, htmlAttributes: new { @class = "" })
+
+                @Html.DropDownList("Nationality_Id", null, "--Select Nationality-- ", htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Nationality_Id, "", new { @class = "text-danger" })
+
+            </div>
+
+
+
+        </div>
+
+        <div class="row mg-b-20">
+
+
+
+
+
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+
+
+                @Html.LabelFor(model => model.MINISTRYCARDTYPE_Id, htmlAttributes: new { @class = "" })
+
+                @Html.DropDownList("MINISTRYCARDTYPE_Id", null, "--Select Id Type--", htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.MINISTRYCARDTYPE_Id, "", new { @class = "text-danger" })
+
+
+
+
+            </div>
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                @Html.LabelFor(model => model.MINISTRYCARDNO, htmlAttributes: new { @class = "" })
+
+                @Html.EditorFor(model => model.MINISTRYCARDNO, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.MINISTRYCARDNO, "", new { @class = "text-danger" })
+            </div>
+
+
+        </div>
+        <div class="row mg-b-20">
+
+
+
+
+
+
+
+
+
+        </div>
+        <div class="row mg-b-20">
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                @Html.LabelFor(model => model.MINISTRYCARDNO_Expire, htmlAttributes: new { @class = "" })
+
+                <input type="date" name="FMINISTRYCARDNO_Expire" id="FMINISTRYCARDNO_Expire" class="form-control" required />
+                @*@Html.EditorFor(model =>  model.MINISTRYCARDNO_Expire, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.MINISTRYCARDNO_Expire, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                @Html.LabelFor(model => model.MINISTRYCARDNO_Expire, htmlAttributes: new { @class = "" })
+
+                <input type="date" name="TMINISTRYCARDNO_Expire" id="TMINISTRYCARDNO_Expire" class="form-control" required />
+                @*@Html.EditorFor(model =>  model.MINISTRYCARDNO_Expire, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.MINISTRYCARDNO_Expire, "", new { @class = "text-danger" })
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+        <div class="mg-t-30 pull-left">
+            <button class="btn btn-success pd-x-20" type="button" onclick="Search()">Search</button>
+
+            <input type="reset" value="Clear" class="btn btn-main-primary pd-x-20" id="btnClear" />
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<br />
+<br />
+
+    <div class="card">
+        <div class="card-body">
+            <div class="main-content-label mg-b-5">
+
+            </div>
+            <div id="DivEmpList">
+                @*<div id="m_datatable_latest_orders">
+                        <div class="table-responsive">
+                            <table class="table text-md-nowrap " id="example1">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.FIRSTNAME)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.MIDDLENAME)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.LASTNAME)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.EMPLOYEE_NO)
+                                        </th>
+
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.TELEPHONE)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.EMAILADDRESS)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.BIRTHDATE)
+                                        </th>
+
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.BLOODTYPEID)
+                                        </th>
+
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.MINISTRYCARDNO)
+                                        </th>
+
+
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.MINISTRYCARDNO_Expire)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.MINISTRYCARDNO_From)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.Relative_Person_One_Name)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.Relative_Person_Two_Name)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.Relative_Person_One_Tel)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.Relative_Person_Two_Tel)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.GENDER.GENDER_Name_ar)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.MINISTRYCARDTYPE.MINISTRYCARDTYPE_Name)
+                                        </th>
+                                        <th>
+                                            @Html.DisplayNameFor(model => model.Nationality.Nationality_Name)
+                                        </th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Employeslist)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.FIRSTNAME)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.MIDDLENAME)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.LASTNAME)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.EMPLOYEE_NO)
+                                            </td>
+
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.TELEPHONE)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.EMAILADDRESS)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.BIRTHDATE)
+                                            </td>
+
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.BLOODTYPEID)
+                                            </td>
+
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.MINISTRYCARDNO)
+                                            </td>
+
+
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.MINISTRYCARDNO_Expire)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.MINISTRYCARDNO_From)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Relative_Person_One_Name)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Relative_Person_Two_Name)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Relative_Person_One_Tel)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Relative_Person_Two_Tel)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.GENDER.GENDER_Name_ar)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.MINISTRYCARDTYPE.MINISTRYCARDTYPE_Name)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Nationality.Nationality_Name)
+                                            </td>
+                                            <td>
+                                                @Html.ActionLink("Edit", "Edit", new { id = item.Employe_Id })
+
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>*@
+
+            </div>
+        </div>
+    </div>
+
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<script>
+
+    function Search()
+    {
+        try
+        {
+            var Url='@Url.Action("SearchJson")';
+            var Name = document.getElementById("FIRSTNAME").value;
+            var MINISTRYCARDNO = document.getElementById("MINISTRYCARDNO").value;
+            var Employe_NO = document.getElementById("EMPLOYEE_NO").value;
+            var DEPT_ID = document.getElementById("DEPT_ID").value;
+            var JOB_DESCRIPTION_ID = document.getElementById("JOB_DESCRIPTION_ID").value;
+            var FMINISTRYCARDNO_Expire = document.getElementById("FMINISTRYCARDNO_Expire").value;
+            var TMINISTRYCARDNO_Expire = document.getElementById("TMINISTRYCARDNO_Expire").value;
+            var MINISTRYCARDTYPE_Id = document.getElementById("MINISTRYCARDTYPE_Id").value;
+            var GENDER_ID = document.getElementById("GENDER_ID").value;
+            var FEMPLOYMENT_DATE = document.getElementById("FEMPLOYMENT_DATE").value;
+            var TEMPLOYMENT_DATE = document.getElementById("TEMPLOYMENT_DATE").value;
+            var Nationality_Id = document.getElementById("Nationality_Id").value;
+            var EMPSTATUSID = 1;
+            var Data = { Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, GENDER_ID, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, Nationality_Id,EMPSTATUSID };
+            $.getJSON(Url, Data, function (Result) {
+                DataList(Result);
+            }
+            );
+        }
+        catch(ex)
+        {
+            alert(ex);
+            console.log(ex);
+        }
+
+
+    }
+
+    function DataList(data)
+    {
+        try
+        {
+            var UrlEdit = '@Url.Action("EmpDetails","Emp")';
+            var html="";
+            html += "<table class='table' id='example1'> <thead> <tr>";
+
+            html +=  '<th>@Html.DisplayNameFor(model => model.FIRSTNAME)  </th>';
+            html += '<th>@Html.DisplayNameFor(model => model.LASTNAME)  </th>';
+            html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEE_NO)  </th>';
+            html += '<th>@Html.DisplayNameFor(model => model.TELEPHONE)  </th>';
+            html += '<th>@Html.DisplayNameFor(model => model.EMAILADDRESS)  </th>';
+            html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDNO)  </th>';
+            html += '<th>@Html.DisplayNameFor(model => model.EMPLOYMENT_DATE)  </th>';
+            html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDTYPE_Name)  </th>';
+            html += '<th>@Html.DisplayNameFor(model => model.Nationality_Name)  </th>';
+            html += '<th>Credit</th>';
+            html += '<th> debit</th>';
+            html += '<th> Total</th>';
+            html += '<th>  </th>';
+            html += " </tr> </thead>";
+            html += "<tbody>";
+            $.each(data,function(key, v)
+
+            {
+                var IsAdmin = '@IsAdmin';
+                var Url =UrlEdit+ "?id=" +v.EMPID;
+                html += "<tr>";
+                html += "<td>" + v.FIRSTNAME + "</td>";
+                html += "<td>" + v.LASTNAME + "</td>";
+                html += "<td>" + v.EMPLOYEE_NO + "</td>";
+                html += "<td>" + v.TELEPHONE + "</td>";
+                html += "<td>" + v.EMAILADDRESS + "</td>";
+                html += "<td>" + v.MINISTRYCARDNO + "</td>";
+                html += "<td>" +moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD")  + "</td>";
+                html += "<td>" + v.MINISTRYCARDTYPE_Name + "</td>";
+                html += "<td>" + v.Nationality_Name + "</td>";
+            
+                html += "<td>" + v.Credit.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
+                html += "<td>" + v.debit.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
+                html += "<td>" + v.Total.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'); + "</td>";
+                if (IsAdmin == 'True') {
+                    html += "<td> <a href=" + Url + " class='btn btn-info'>Details</a></td>";
+                } else { html += "<td> </td>"; }
+                html += "</tr>";
+            }
+            );
+
+
+            html += "</tbody></table>";
+            $("#DivEmpList").empty() ;
+            $("#DivEmpList").append( html);
+            $('#example1').DataTable({
+                scrollY: "600px",
+                scrollX: true,
+                scrollCollapse: true,
+                paging: false,
+                fixedColumns: {
+
+                    rightColumns: 1
+                },
+
+
+
+
+                dom: 'Bfrtip',
+                buttons: [
+           'copy',   'print'
+                ]
+            });
+
+
+
+
+
+        }
+        catch(ex)
+        {
+            alert(ex);
+            console.log(ex);
+        }
+    }
+</script>
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/assets/js/pages/crud/forms/widgets/select2.js"></script>
+@*<script src="~/assets/plugins/custom/datatables/datatables.bundle.js"></script>*@
+<!--end::Page Vendors-->
+<!--begin::Page Scripts(used by this page)-->
+<script src="~/assets/js/pages/crud/datatables/basic/scrollable.js"></script>
+
+<!--end::Page Scripts-->

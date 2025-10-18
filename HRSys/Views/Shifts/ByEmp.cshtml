@@ -1,0 +1,201 @@
+﻿
+@model List<Present.Models.Shift_With_Dep_Emp>
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+@{
+    //IEnumerable<Present.Models.Pr_Report_Total_Result> Employee = ViewData["Employee"] as IEnumerable<Present.Models.Pr_Report_Total_Result>;
+    IEnumerable<Present.BLL.NastedBranch> Branches = ViewData["Branches"] as IEnumerable<Present.BLL.NastedBranch>;
+}
+
+@using (Ajax.BeginForm("AddEmp", "shifts", new AjaxOptions { HttpMethod = "POST", InsertionMode = InsertionMode.Replace, UpdateTargetId = "DivShiftDetails", OnBegin = "Start_Loader()", OnSuccess = "OnSuccess(FN='EmpForm');End_Loader()", OnFailure = "not8();End_Loader()" }, new { id = "EmpForm" }))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" value="@ViewBag.Shift_Id" name="Shift_Id" />
+    <div id="loading" style="display: none;">
+        <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+    </div>
+
+    <div class="card">
+        <div class="card-header"><span class="pull-right clickable close-icon" onclick="ShowHide('DivShiftDetails', 'DivShiftList')" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
+        <div class="card-body">
+            <div class="main-content-label mg-b-5">
+                اضافة موظفين
+            </div>
+            @*<p class="mg-b-20">It is Very Easy to Customize and it uses in your website apllication.</p>*@
+            <form action="form-validation.html" class="parsley-style-1" id="selectForm2" name="selectForm2" novalidate="" data-select2-id="selectForm2">
+                <div class="">
+
+                    <div class="row mg-b-20">
+
+
+
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+                            <div class="form-group row mb-lg-0">
+                                <label class="col-xl-12 form-label mg-b-5">الاداراة</label>
+                                <div class="col-xl-12">
+                                    <select class="form-control select2" name="Department_Id" id="Department_Id" required="required">
+                                        <option selected value="0">
+                                            الكل
+                                        </option>
+                                        @if (Branches != null)
+                                        {
+                                            foreach (var item in Branches)
+                                            {
+                                                <optgroup label="@item.Area_Name - @item.Governorate_Name -@item.Branch_Name">
+                                                    @foreach (var Dep in item.DeparmentList)
+                                                    {
+                                                        <option class="hemant" value="@Dep.Department_Id">@Dep.Department_Name</option>
+
+                                                    }
+
+                                                </optgroup>
+
+                                            }
+                                        }
+
+                                    </select>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            @*@Html.LabelFor(model => model.EmpName, htmlAttributes: new { @class = "" })*@
+                            الموظفين
+                            <div class="col-xl-12" id="SelectSction">
+
+                                <select  class="form-control select2" id="EmployeeID" name="EmployeeID"></select>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="mg-t-30 pull-left">
+                        <button class="btn btn-success pd-x-20" type="submit" >حفظ</button>
+
+                        <input type="reset" value="اخلاء" class="btn btn-main-primary pd-x-20" id="btnClear" />
+                    </div>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+
+}
+<br />
+<hr />
+
+    <div class="card">
+
+        <div class="card-body">
+            <div class="main-content-label mg-b-5">
+
+                <table class="table text-md-nowrap" id="example1">
+
+
+
+                    <thead>
+                        <tr>
+                            <th>
+                              موظف
+                            </th>
+                       
+
+
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @foreach (var item in Model.Where(x=>x.EmployeeID!=null))
+                    {
+                            <tr>
+                                <td>
+@if (item.Employee != null)
+{
+                                    @item.Employee.Employee_Name
+}
+                                </td>
+
+                        
+                                <td>
+                                    @Ajax.ActionLink("مسح", "DeleteShift_Process_Emp", "Shifts", new { Shift_Process_ID = item.Shift_Process_ID, Shift_Id = item.Shift_Id }, new AjaxOptions { UpdateTargetId = "DivShiftDetails", OnBegin = "Start_Loader()", OnSuccess = "ShowHide('DivShiftList', 'DivShiftDetails')", OnComplete = "End_Loader()", OnFailure = "End_Loader()" }, new { @class = "btn btn-danger" })
+
+
+                                </td>
+                            </tr>
+
+
+
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        //Dropdownlist Selectedchange event
+        $("#Department_Id").change(function () {
+            $("#EmployeeID").remove();
+            $.ajax({
+
+                url: '@Url.Action("GetEmployess", "Employees")', // we are calling json method
+
+                dataType: 'json',
+
+                data: { Department_Id: $("#Department_Id").val() },
+                // here we are get value of selected country and passing same value
+
+
+                success: function (optgroups) {
+
+
+                    var $NewSele = $("<select   id='EmployeeID' name='EmployeeID' ></select>");
+                    $("#SelectSction").html($NewSele);
+                    var $select = document.getElementById('EmployeeID');
+
+
+                    $.each(optgroups, function (x, SectionList) {
+               
+
+                        var $option = $("<option>", { text: SectionList.Employee_Name, value: SectionList.EmployeeID });
+                        $option.appendTo($select);
+                            
+                        });
+
+                    
+                    $("#EmployeeID").addClass("search_test");
+                    $('#EmployeeID').multipleSelect({
+                        filter: true,
+                        multiple: true
+                    });
+
+                },
+                error: function (ex) {
+                    //alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        })
+    });
+</script>
+
+@*<link href="~/assets/plugins/select2/css/select2.min.css" rel="stylesheet">
+
+<script src="~/assets/plugins/select2/js/select2.min.js"></script>*@

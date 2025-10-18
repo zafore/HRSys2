@@ -1,0 +1,155 @@
+﻿@model HRSys.Models.LEAVE_PROCESS
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>LEAVE_PROCESS</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.START_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.START_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.END_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.END_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CR_USERID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CR_USERID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CR_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CR_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Is_Return)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Is_Return)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Return_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Return_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Return_UserId)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Return_UserId)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Return_Cr_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Return_Cr_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Return_Note)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Return_Note)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LEAVE_Note)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LEAVE_Note)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LEAVE_Dayes)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LEAVE_Dayes)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Worthy_Days)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Worthy_Days)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Remaining_Days)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Remaining_Days)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Employe.FIRSTNAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Employe.FIRSTNAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LEAVE_PROCESS1.CR_USERID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LEAVE_PROCESS1.CR_USERID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LEAVE_PROCESS2.CR_USERID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LEAVE_PROCESS2.CR_USERID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LEAVE_TYPE.LEAVE_TYPE_NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LEAVE_TYPE.LEAVE_TYPE_NAME)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.LEAVE_PROCESS_ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

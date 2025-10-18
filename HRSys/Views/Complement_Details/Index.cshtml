@@ -1,0 +1,71 @@
+﻿@model IEnumerable<Present.Models.Complement_Details>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+    <p>
+        @Html.ActionLink("Create New", "Create")
+    </p>
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Complement_Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Note)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Complement_Details1.Note)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Complement_Details2.Note)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee.Employee_Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Request_Type.Request_Type_Name)
+            </th>
+            <th></th>
+        </tr>
+    
+    @foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Complement_Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Note)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Complement_Details1.Note)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Complement_Details2.Note)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Employee.Employee_Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Request_Type.Request_Type_Name)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id=item.Complement_Detail_Id }) |
+                @Html.ActionLink("Details", "Details", new { id=item.Complement_Detail_Id }) |
+                @Html.ActionLink("Delete", "Delete", new { id=item.Complement_Detail_Id })
+            </td>
+        </tr>
+    }
+    
+    </table>
+</body>
+</html>

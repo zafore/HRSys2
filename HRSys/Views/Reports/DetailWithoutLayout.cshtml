@@ -1,0 +1,253 @@
+﻿@model HRSys.BLL.EmpReport
+
+@{
+    ViewBag.Title = "تقرير تفصيلي";
+    Layout = null;
+}
+@{
+    HRSys.Models.Pr_Report_Total_Result Total = ViewData["Total"] as HRSys.Models.Pr_Report_Total_Result;
+}
+
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+
+<div class="col-12">
+    <div class="card mg-b-20">
+        
+        <div class="card-header"><span class="pull-right clickable close-icon" onclick="ShowHide('DivEmpDetails', 'DivEmpList')" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
+        <div class="card-body">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card mg-b-20">
+                            <div class="row mr-0 ml-0">
+                                <div class="col-xl-3 col-lg-4 col-sm-4 pr-0 pl-0 border-left">
+                                    <div class="card-body text-center">
+                                        <p class="mb-1">الأسم</p>
+                                        <h4 class="mb-1">@Model.EmpInfo.Employee_Name</h4>
+
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-4 col-sm-4 pr-0 pl-0 border-left">
+                                    <div class="card-body text-center">
+                                        <p class="mb-1">رقم</p>
+                                        <h4 class="mb-1">@Model.EmpInfo.Employee_Number</h4>
+
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-4 col-sm-4 pr-0 pl-0 border-left">
+                                    <div class="card-body text-center">
+                                        <p class="mb-1">من تاريخ</p>
+                                        <h4 class="mb-1">@Model.EmpInfo.Fdate</h4>
+
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-4 col-sm-4 pr-0 pl-0 border-left">
+                                    <div class="card-body text-center">
+                                        <p class="mb-1">الي تاريخ</p>
+                                        <h4 class="mb-1">@Model.EmpInfo.Tdate</h4>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+
+            <div class="stripe row-border order-column" style="width:100%">
+
+                <table id="example" class="stripe row-border order-column" style="width:100%">
+
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Report_Details.DayNameAr)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Report_Details.AttendDate)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Report_Details.AttendDateH)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Report_Details.LoginTime)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Report_Details.Logout)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Report_Details.Percent_Active)
+                            </th>
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.Report_Details.Percent_OnShift)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Report_Details.ShiftHours)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Report_Details.Percent_TotalOnShift)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Report_Details.Percent_Total)
+                            </th>
+
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Report_DetailsList != null)
+                        {
+                            foreach (var item in Model.Report_DetailsList)
+                            {
+
+
+
+
+                                <tr class="@(item.IsAbsence.Value == true ? "bg-secondary text-white " : item.IsLastRow.Value == true ? "bg-primary text-white" : "")">
+
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.DayNameAr)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.AttendDate)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.AttendDateH)
+                                    </td>
+
+                                    <td class="@(item.ISMorning_Delay.Value == true ? "badge badge-danger" : "")">
+                                        @Html.DisplayFor(modelItem => item.LoginTime)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Logout)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Percent_Active)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Percent_OnShift)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ShiftHours)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Percent_TotalOnShift)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Percent_Total)
+                                    </td>
+
+
+                                </tr>
+
+                            }
+                        }
+                    </tbody>
+                    <tfoot class="text-center">
+
+
+
+
+
+
+
+
+
+
+                        <tr>
+                            <th></th>
+                            <th>الدوام المفترض</th>
+
+                            <th>الدوام الفعلي</th>
+                            <th></th>
+
+                            <th>الدوام الرسمي</th>
+                            <th>الصافي</th>
+                            <th></th>
+
+                            <th>  تاخير الصباحي</th>
+                            <th>غياب ايام</th>
+
+                            <th></th>
+                        </tr>
+
+                        @if (Model.Report_DetailsList != null)
+                        {
+
+                            <tr>
+                                <td></td>
+                                <td>
+                                    <span class="text-primary"> @Model.Report_Total.ShiftHours </span>
+                                </td>
+                                <td>
+                                    <span class="text-primary">  @Model.Report_Total.Percent_Active </span>
+                                </td>
+                                <td></td>
+
+                                <td>
+                                    <span class="text-primary">  @Model.Report_Total.Percent_OnShift </span>
+                                </td>
+                                <td class="@(Model.Report_Total.Percent_Total < 0 ? "badge badge-danger" : "text-primary")">
+
+                                    <span>   @Model.Report_Total.Percent_Total</span>
+                                </td>
+
+                                <td></td>
+                                <td>
+                                    <span class="text-primary">   @Model.Report_Total.Morning_Delay </span>
+                                </td>
+
+                                <td class="@(Model.Report_Total.CountAbsence > 0 ? "badge badge-danger" : "text-primary")">
+                                    <span> @Model.Report_Total.CountAbsence </span>
+                                </td>
+
+                                <td></td>
+
+                            </tr>
+
+                        }
+
+
+
+
+
+
+                    </tfoot>
+                </table>
+                <br />
+                <hr />
+            </div>
+
+        </div>
+    </div>
+
+</div>
+ <!-- Data table css -->
+<link href="~/assets/plugins/datatable/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="~/assets/plugins/datatable/css/buttons.bootstrap4.min.css">
+<link href="~/assets/plugins/datatable/responsive.bootstrap4.min.css" rel="stylesheet" />
+
+<script src="~/assets/plugins/datatables.net/js/jquery.dataTables.min.js"></script>
+<script src="~/assets/plugins/datatables.net-dt/js/dataTables.dataTables.min.js"></script>
+<script src="~/assets/plugins/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+<script src="~/assets/plugins/datatables.net-responsive-dt/js/responsive.dataTables.min.js"></script>
+<script src="~/assets/plugins/datatable/js/jquery.dataTables.js"></script>
+<script src="~/assets/plugins/datatable/js/dataTables.bootstrap4.js"></script>
+<script src="~/assets/plugins/datatable/js/dataTables.buttons.min.js"></script>
+<script src="~/assets/plugins/datatable/js/buttons.bootstrap4.min.js"></script>
+<script src="~/assets/plugins/datatable/js/jszip.min.js"></script>
+<script src="~/assets/plugins/datatable/js/pdfmake.min.js"></script>
+<script src="~/assets/plugins/datatable/js/vfs_fonts.js"></script>
+<script src="~/assets/plugins/datatable/js/buttons.html5.min.js"></script>
+<script src="~/assets/plugins/datatable/js/buttons.print.min.js"></script>
+<script src="~/assets/plugins/datatable/js/buttons.colVis.min.js"></script>
+<script src="~/assets/plugins/datatable/dataTables.responsive.min.js"></script>
+<script src="~/assets/plugins/datatable/responsive.bootstrap4.min.js"></script>
+<script src="~/assets/js/table-data.js"></script>
+<!-- Datatable js -->

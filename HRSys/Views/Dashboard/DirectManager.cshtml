@@ -1,0 +1,509 @@
+﻿@model List<HRSys.Models.PrDirectManagerEmps_Result>
+@{
+
+}
+<div id="DivMaster">
+    <div id="DivAll">
+        <div class="main-content-header pt-4 pb-4">
+
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Attendance Indicators</li>
+            </ol>
+
+
+        </div>
+
+
+
+
+        <div class="card">
+            <div class="card-header ">
+
+
+
+                <div class="row ">
+                    <div class="col-md-6" id="fnWrapper">
+                        <label>Date From</label>
+
+
+                        <input type="date" id="FDate" name="FDate" class="form-control" required="">
+
+
+                    </div>
+
+
+                    <div class="col-md-6" id="fnWrapper">
+
+
+                        <label class="" for="EMPLOYEE_NO">Date To</label>
+
+
+                        <input type="date" id="TDate" name="TDate" class="form-control" required="">
+
+
+
+
+
+
+                    </div>
+
+
+                </div>
+                <div class="row mt-4">
+                    <button class="btn btn-success mt-8 " onclick="SearchDep()">Search</button>
+
+                </div>
+            </div>
+            <div class="card-body" style="width:100%">
+                <div class="row">
+                    <div class="col-6">
+
+
+                        <div class="card-body pt-0 pb-3">
+                            <div class="tab-content">
+                                <!--begin::Table-->
+                                <div class="table-responsive">
+                                    <table class="table table-head-custom table-head-bg table-borderless table-vertical-center">
+                                        <thead>
+                                            <tr class="text-left text-uppercase">
+                                                <th style="min-width: 250px" class="pl-7">
+                                                    <span class="text-dark-75">Name</span>
+                                                </th>
+                                                <th style="min-width: 100px"><span class="text-dark-75">Attend rate</span></th>
+                                                <th style="min-width: 100px"><span class="text-dark-75">Absent days</span></th>
+                                                <th style="min-width: 100px"><span class="text-dark-75">Late days</span></th>
+                                                <th style="min-width: 100px"><span class="text-dark-75">Manager of</span></th>
+                                                <th style="min-width: 80px"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model)
+                                        {
+                                                <tr>
+                                                    <td class="pl-0 py-8">
+                                                        <div class="d-flex align-items-center">
+                                                            <div class="symbol symbol-50 symbol-light mr-4">
+                                                                <span class="symbol-label">
+                                                                    @if (item.PHOTO == null)
+                                                            {
+                                                                        <img src="~/assets/media/svg/avatars/001-boy.svg" class="h-75 align-self-end" alt="" />
+                                                            }
+                                                            else
+                                                            {
+                                                                        <img src="@Url.Content("../" + item.PHOTO)" class="h-100 align-self-end" alt="" />
+                                                            }
+                                                                </span>
+                                                            </div>
+                                                            <div>
+                                                                <a href="#" class="text-dark-75 font-weight-bolder text-hover-primary mb-1 font-size-lg">@item.Fname</a>
+                                                                <span class="text-muted font-weight-bold d-block">@item.EMPLOYEE_NO</span>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td onclick="LoadEmpDetails(@item.EmployeeID)">
+                                                        <h2 class="mb-0">@item.AttendPercentage%</h2>
+                                                        <div class="progress">
+                                                            <div class="progress-bar progress-bar-info progress-bar-striped" role="progressbar"
+                                                                 aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width:@item.AttendPercentage%">
+
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td onclick="LoadAbsant(@item.EmployeeID)">
+                                                        <div class="card-body text-center">
+
+                                                            <h2 class="mb-0">@item.AbsenceDays</h2>
+                                                            <div class="progress">
+                                                                <div class="progress-bar bg-danger" role="progressbar"
+                                                                     aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width:@item.AbsencePercentage%">
+                                                                    @item.AbsencePercentage%
+                                                                    @*@Header.AbsencePercentage% Complete (danger)*@
+                                                                </div>
+                                                            </div>
+
+
+                                                        </div>
+                                                    </td>
+                                                    <td onclick="LoadMoringDelay(@item.EmployeeID)">
+                                                        <h2 class="mb-0">@item.LateDays</h2>
+                                                        <div class="progress">
+                                                            <div class="progress-bar bg-info" role="progressbar"
+                                                                 aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width:@item.MorningPercentage%">
+                                                                @item.MorningPercentage%
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-center ">
+
+                                                        <h4 class="mb-0 text-primary ">@item.ManagerNo</h4>
+                                                    </td>
+                                                    <td class="pr-0 text-right">
+                                                        @if (item.ManagerNo > 0)
+                                                {
+                                                            <a href="@Url.Action("DirectManager", "Dashboard", new { ManagerId = item.EmployeeID })" class="btn btn-light-success font-weight-bolder font-size-sm" target="_blank">Show</a>
+                                                }
+                                                    </td>
+                                                </tr>
+                                        }
+                                        </tbody>
+                                    </table>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-6">
+
+
+
+                        <div class="mt-8" id="DivmanagerDetail"></div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+<div id="DivDep"></div>
+<div id="DivDetails"></div>
+<script>
+    $(document).ready(function () {
+        try {
+            var FDate = '@ViewBag.FDate';
+            var TDate = '@ViewBag.TDate';
+            var managerId = '@ViewBag.managerId';
+
+            EmpMonthChart(FDate, TDate, managerId);
+        }
+        catch (ex) {
+
+
+        }
+    }
+           );
+
+
+    function DepMonthChart(FDate, TDate, DepId) {
+
+        try {
+            var CHPMAxData = [];
+            var categoriesDataPMAx = [];
+            $.ajax({
+                url: '@Url.Action("ReportDeparmentMonth", "Dashboard")',
+                data: { FDate, TDate, managerId },
+                type: 'post',
+                cache: false,
+                async: true,
+                success: function (result) {
+
+                    categoriesDataPMAx = result.Y;
+                    $.each(result.Datalists, function (k, v) {
+
+                        CHPMAxData.push({ name: v.Name, data: v.data }
+
+                            );
+                    });
+
+                    Highcharts.chart('DivDepDetail', {
+                        chart: {
+                            //column
+                            type: 'column'
+                        },
+                        title: {
+                            text: ''
+                        },
+                        credits: {
+                            enabled: false
+                        },
+                        subtitle: {
+                            //  text: 'Source: thesolarfoundation.com'
+                        },
+
+                        xAxis: {
+                            categories: categoriesDataPMAx,
+
+                        },
+                        tooltip: {
+                            headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                            pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                                '<td style="padding:0"><b>{point.y:.1f} </b></td></tr>',
+                            footerFormat: '</table>',
+                            shared: true,
+                            useHTML: true
+                        },
+                        plotOptions: {
+                            column: {
+                                pointPadding: 0.2,
+                                borderWidth: 0
+                            }
+                        },
+
+                        series: CHPMAxData,
+
+
+                        responsive: {
+                            rules: [{
+                                condition: {
+                                    //maxWidth: 500
+                                },
+                                chartOptions: {
+                                    legend: {
+                                        layout: 'horizontal',
+                                        align: 'center',
+                                        verticalAlign: 'bottom'
+                                    }
+                                }
+                            }]
+                        }
+
+                    });
+                }
+            });
+
+
+
+
+
+
+        }
+        catch (ex) {
+            alert(ex);
+        }
+    }
+
+    function EmpMonthChart(FDate, TDate, managerId) {
+
+        try {
+            var CHPMAxData = [];
+            var categoriesDataPMAx = [];
+            $.ajax({
+                url: '@Url.Action("ReportMonthForManagerEmp", "Dashboard")',
+                data: { FDate, TDate, managerId },
+                type: 'post',
+                cache: false,
+                async: true,
+                success: function (result) {
+
+                    categoriesDataPMAx = result.Y;
+                    $.each(result.Datalists, function (k, v) {
+
+                        CHPMAxData.push({ name: v.Name, data: v.dataNew }
+
+                            );
+                    });
+
+                    Highcharts.chart('DivmanagerDetail', {
+                        chart: {
+                            //column
+                            type: 'column'
+                        },
+                        title: {
+                            text: ''
+                        },
+                        credits: {
+                            enabled: false
+                        },
+                        subtitle: {
+                            //  text: 'Source: thesolarfoundation.com'
+                        },
+
+                        xAxis: {
+                            categories: categoriesDataPMAx,
+
+                        },
+                        tooltip: {
+                            headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                            pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                                '<td style="padding:0"><b>{point.y:.1f} </b></td></tr>',
+                            footerFormat: '</table>',
+                            shared: true,
+                            useHTML: true
+                        },
+                        plotOptions: {
+                            column: {
+                                pointPadding: 0.2,
+                                borderWidth: 0
+                            },
+                            series: {
+                                point: {
+                                    events: {
+                                        click: function () {
+
+                                            LoadEmp(this.year, this.month, this.id);
+                                        }
+                                    }
+                                }
+                            }
+                        },
+
+                        series: CHPMAxData,
+
+
+                        responsive: {
+                            rules: [{
+                                condition: {
+                                    //maxWidth: 500
+                                },
+                                chartOptions: {
+                                    legend: {
+                                        layout: 'horizontal',
+                                        align: 'center',
+                                        verticalAlign: 'bottom'
+                                    }
+                                }
+                            }]
+                        }
+
+                    });
+                }
+            });
+
+
+
+
+
+
+        }
+        catch (ex) {
+            alert(ex);
+        }
+    }
+
+
+
+
+    function SearchDep() {
+
+        try {
+            var FDate = document.getElementById('FDate').value;
+            var TDate = document.getElementById('TDate').value;
+            var managerId = '@ViewBag.managerId';
+            EmpMonthChart(FDate, TDate, managerId);
+        }
+        catch (ex) {
+
+
+        }
+    }
+
+
+    function LoadEmp(year, Month, EmpId) {
+        try {
+            var url = '@Url.Action("EmpDashBoard", "Dashboard")';
+            StartLoader();
+            $.get(url, { year, Month, EmpId }, function (data) {
+                $("#DivDep").empty();
+                $("#DivDep").append(data);
+                $('#DivDetails').remove();
+              
+                EndLoader();
+                ShowHide('DivAll', 'DivDep');
+
+            });
+
+        }
+        catch (ex) {
+            EndLoader();
+        }
+
+
+
+    }
+    function LoadMoringDelay(EmpId)
+    {
+        try
+        {
+            StartLoader();
+         
+
+            var FDate = '@ViewBag.FDate';
+            var TDate = '@ViewBag.TDate';
+            
+            var Url = "@Url.Action("EmpLateDays")";
+            $.get(Url, { EmpId: EmpId, Fdate: FDate, Tdate: TDate }, function (data) {
+
+                $("#DivDetails").empty();
+                $("#DivDetails").append(data);
+                EndLoader();
+                ShowHide("DivMaster", "DivDetails");
+                     
+                
+            })
+            
+        }
+        catch(ex)
+        {
+            EndLoader();
+            alert(ex);
+        }
+
+
+    }
+    function LoadAbsant(EmpId)
+    {
+        try
+        {
+            StartLoader();
+            
+
+            var FDate = '@ViewBag.FDate';
+            var TDate = '@ViewBag.TDate';
+            
+            var Url = "@Url.Action("EmpAbsence")";
+            $.get(Url, { EmpId: EmpId, Fdate: FDate, Tdate: TDate }, function (data) {
+
+                $("#DivDetails").empty();
+                $("#DivDetails").append(data);
+                EndLoader();
+                ShowHide("DivMaster", "DivDetails");
+                     
+                
+            })
+            
+        }
+        catch(ex)
+        {
+            EndLoader();
+            alert(ex);
+        }
+
+
+    }
+    function LoadEmpDetails(EmpId)
+    {
+        try
+        {
+            StartLoader();
+       
+
+            var FDate = '@ViewBag.FDate';
+            var TDate = '@ViewBag.TDate';
+            
+            var Url = "@Url.Action("EmpDetails")";
+            $.get(Url, { EmpId: EmpId, Fdate: FDate, Tdate: TDate }, function (data) {
+
+                $("#DivDetails").empty();
+                $("#DivDetails").append(data);
+                EndLoader();
+                ShowHide("DivMaster", "DivDetails");
+                     
+                
+            })
+            
+        }
+        catch(ex)
+        {
+            EndLoader();
+            alert(ex);
+        }
+
+
+    }
+</script>
+

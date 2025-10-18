@@ -1,0 +1,91 @@
+﻿@model Present.Models.Complement
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Complement</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Complement_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Complement_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Department_Id)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Department_Id)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Is_Confirm)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Is_Confirm)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Is_New)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Is_New)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Action_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Action_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Send_Complement)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Send_Complement)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.AspNetUser.Email)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AspNetUser.Email)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Department.Department_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Department.Department_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Section.Section_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Section.Section_Name)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Complement_Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

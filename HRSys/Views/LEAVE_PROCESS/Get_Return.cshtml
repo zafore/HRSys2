@@ -1,0 +1,124 @@
+﻿@model HRSys.Models.LEAVE_PROCESS
+
+@{
+    ViewBag.Title = "Return";
+    Layout = null;
+}
+
+
+<div class="card-body">
+
+
+    <div class="form-horizontal">
+
+        <hr />
+        <input type="hidden" value="@Model.LEAVE_PROCESS_ID" id="LEAVE_PROCESS_ID" />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.LEAVE_TYPE.LEAVE_TYPE_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("LEAVE_TYPE_ID", null, htmlAttributes: new { disabled = "disabled", @class = "form-control", })
+                @Html.ValidationMessageFor(model => model.LEAVE_TYPE_ID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.START_DATE, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.START_DATE, new { htmlAttributes = new { @type = "date", @class = "form-control", disabled = "disabled", @Value = Model.START_DATE.Date != null ? Model.START_DATE.Date.ToString("yyyy-MM-dd") : "" } })
+                @Html.ValidationMessageFor(model => model.START_DATE, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.END_DATE, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.END_DATE, new { htmlAttributes = new { @type = "date", @class = "form-control", disabled = "disabled", @Value = Model.END_DATE.Value != null ? Model.END_DATE.Value.ToString("yyyy-MM-dd") : "" } })
+                @Html.ValidationMessageFor(model => model.END_DATE, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.LEAVE_Dayes, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.LEAVE_Dayes, new { htmlAttributes = new { disabled = "disabled", @type = "int", @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.LEAVE_Dayes, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.LEAVE_Note, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.LEAVE_Note, new { htmlAttributes = new { disabled = "disabled", @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.LEAVE_Note, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Return_Date, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Return_Date, new { htmlAttributes = new { @type = "date", @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Remaining_Days, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Return_Note, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Return_Note, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Return_Note, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Save" onclick="AddReturn();" class="btn btn-success" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    function AddReturn()
+    {
+        try {
+
+          
+            var EMPID = document.getElementById("EMPID").value;
+            
+            var START_DATE = document.getElementById('START_DATE').value;
+            var LEAVE_PROCESS_ID = document.getElementById('LEAVE_PROCESS_ID').value;
+            var Return_Date = document.getElementById('Return_Date').value;
+            var Return_Note = document.getElementById('Return_Note').value;
+            if (Return_Date >= START_DATE) {
+                var PData = { EMPID, LEAVE_PROCESS_ID, Return_Date, Return_Note };
+                var url = '@Url.Action("Add_Return", "LEAVE_PROCESS")';
+                var Result = $.get(url, PData);
+                Result.done(function (data) {
+                    $("#CrateVacations").empty();
+                    $("#CrateVacations").append(data);
+                    // GetVacationsList();
+                });
+            }
+            else
+                alert('Return Date Must be greater or equal Start Date ');
+
+        }
+
+        catch(ex)
+        {
+            alert(ex);
+        }
+
+
+    }
+
+</script>

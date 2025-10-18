@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Present.Models.TempEmployee>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutMainPage.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Employee_Number)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Employee_Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Employee.Employee_Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Machine.MachineName)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Employee_Number)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Employee_Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Employee.Employee_Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Machine.MachineName)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.TempEmployeId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.TempEmployeId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.TempEmployeId })
+        </td>
+    </tr>
+}
+
+</table>

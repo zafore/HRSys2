@@ -1,0 +1,83 @@
+﻿@model HRSys.Models.Emp_Privilege_Master
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Emp_Privilege_Master</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Privilege_AMOUNT)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Privilege_AMOUNT)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Cr_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Cr_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Emp_Privilege_InUse)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Emp_Privilege_InUse)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.AspNetUser.Email)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AspNetUser.Email)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Employe.FIRSTNAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Employe.FIRSTNAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LEVEL_PRIVILEGES.PRIVILEGE_NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LEVEL_PRIVILEGES.PRIVILEGE_NAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Emp_Privilege_Master1.Cr_UserId)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Emp_Privilege_Master1.Cr_UserId)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Emp_Privilege_Master2.Cr_UserId)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Emp_Privilege_Master2.Cr_UserId)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Emp_Privilege_Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

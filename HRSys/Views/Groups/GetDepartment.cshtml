@@ -1,0 +1,213 @@
+﻿@model List<Present.Models.GroupLocation>
+
+
+@{
+    ViewBag.Title = "اضافة الاقسام";
+    Layout = null;
+}
+
+@{
+    IEnumerable<Present.BLL.NastedBranch> Branches = ViewData["Branches"] as IEnumerable<Present.BLL.NastedBranch>;
+    IEnumerable<Present.BLL.RoleType> Roles = ViewData["Roles"] as IEnumerable<Present.BLL.RoleType>;
+}
+
+
+
+@using (Ajax.BeginForm("AddLocaction", "Groups", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "DivRoles",OnSuccess = "OnSuccess(FN='DepForm')", OnFailure = "not8()" }, new { id = "DepForm" }))
+{   <input type="hidden" name="Group_ID" value="@ViewBag.Group_ID" />
+    @Html.AntiForgeryToken()
+    <div class="col-12">
+        <div class="card mg-b-20">
+            <div class="card-body">
+                <div class="row mg-b-20">
+                    <div class="parsley-input col-md-6" id="fnWrapper">
+                        <label class="col-xl-12 form-label mg-b-5">الفرع</label>
+                        <div class="col-xl-12">
+                            <select class="search-txt" name="Branch_Id" id="Branch_Id2">
+                                <option selected value="0">
+                                    كل الادارات
+                                </option>
+                                @if (Branches != null)
+                                {
+                                    foreach (var item in Branches)
+                                    {
+                                        <optgroup label="@item.Area_Name - @item.Governorate_Name -@item.Branch_Name">
+                                            @foreach (var Dep in item.DeparmentList)
+                                            {
+                                                <option class="hemant" value="@Dep.Department_Id">@Dep.Department_Name</option>
+
+                                            }
+
+                                        </optgroup>
+
+                                    }
+                                }
+
+                            </select>
+
+                        </div>
+
+                    </div>
+                    <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                        <label class="col-xl-12 form-label mg-b-5"> الادارة و الشعبة</label>
+                        <div class="col-xl-12" id="SelectSction2">
+
+                            <select multiple="multiple" class="group-filter" id="Section_Id2" name="Section_Id" required></select>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="mg-t-30 pull-left ">
+                    <button class="btn btn-success pd-x-20" type="submit">حفظ</button>
+
+                    <input type="reset" value="اخلاء" class="btn btn-main-primary pd-x-20" id="btnClear" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="col-12">
+    <div class="card mg-b-20">
+        <div class="card-body">
+            <div class="main-content-label mg-b-5">
+                جدول الادارة
+            </div>
+
+
+            <div class="stripe row-border order-column" style="width:100%">
+              <table id="example" class="table table-bordered" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>
+                                الادارة
+                            </th>
+
+                            <th>
+                                الشعبة
+                            </th>
+                            <th>
+
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Department.Department_Name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Section.Section_Name)
+                                </td>
+
+                                <td>
+
+
+                                    @Ajax.ActionLink("مسح", "DeleteLocation", "Groups", new { GroupLocation_Id = item.GroupLocation_Id, Group_ID = item.Group_ID }, new AjaxOptions { UpdateTargetId = "DivRoles", OnBegin = "Start_Loader();", OnSuccess = "End_Loader();", OnComplete = "ShowPopup();End_Loader();" }, new { @class = "btn btn-danger ", onclick = "return confirm('هل انت متاكد من العملية ؟؟')" })
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@*<script src="~/Scripts/jquery-1.10.2.js"></script>*@
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        //Dropdownlist Selectedchange event
+        $("#Branch_Id2").change(function () {
+            $("#Section_Id2").remove();
+            $.ajax({
+
+                url: '@Url.Action("GetDepartmentWithSections", "Departments")', // we are calling json method
+
+                dataType: 'json',
+
+                data: { id: $("#Branch_Id2").val() },
+               // here we are get value of selected country and passing same value
+
+
+                success: function (optgroups) {
+
+                  
+                    var $NewSele = $("<select id='Section_Id2'  name='Section_Id' required></select>");
+                    $("#SelectSction2").html($NewSele);
+                    var $select= document.getElementById('Section_Id2');
+
+                        $.each(optgroups, function (x, optgroups) {
+                            var $optgroup = $("<optgroup>", { label: optgroups.Department_Name, id: optgroups.Department_Id });
+                            $optgroup.appendTo($select);
+
+
+                            $.each(optgroups.SectionList, function (j, SectionList) {
+                                if (SectionList.length == 0) {
+                                }
+                                else {
+
+
+                                    var $option = $("<option>", { name: Section_Id+j, text: SectionList.Section_Name, value: SectionList.Section_Id });
+                                    $option.appendTo($optgroup);
+                                }
+                                });
+
+                        });
+                        $("#Section_Id2").addClass("group-filter");
+                        $('#Section_Id2').multipleSelect({
+                            filter: true,
+                            multiple: true
+                        });
+
+                },
+                error: function (ex) {
+                    //alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        })
+    });
+</script>
+
+
+
+
+@*<script src="~/BLL/Loader.js"></script>*@
+
+<script src="~/assets/plugins/multipleselect/multiple-select.js"></script>
+<script src="~/assets/plugins/multipleselect/multi-select.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

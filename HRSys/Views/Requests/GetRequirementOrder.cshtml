@@ -1,0 +1,67 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+    HRSys.Models.PrGetRequirementOrderDetail_Result RequirementOrder = ViewBag.RequirementOrders as HRSys.Models.PrGetRequirementOrderDetail_Result;
+    List<HRSys.Models.PrGetRequirementOrderDetail_Result> RequirementOrderDetail = ViewBag.RequirementOrderDetail as List<HRSys.Models.PrGetRequirementOrderDetail_Result>;
+
+}
+
+
+
+
+
+
+    <input type="hidden" name="RequirementOrderId" value="@RequirementOrder.RequirementOrderId" />
+ 
+<div class="card">
+
+    <div class="card-body">
+
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Project Name</th>
+                    <th>Project Code</th>
+                
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@RequirementOrder.RequirementOrderId</td>
+                    <td>@RequirementOrder.ProjectName</td>
+                    <td>@RequirementOrder.ProjectCode</td>
+                </tr>
+            </tbody>
+            </table>
+            <br />
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Order Quantity</th>
+                        <th>Avilable In Stock</th>
+                        <th>Unit</th>
+                    </tr>
+                </thead>
+                @foreach (var item in RequirementOrderDetail)
+            {
+                    <tr>
+                        <td>@item.ItemName</td>
+                        <td>@item.RequirementOrderQuanity</td>
+                        <td>@item.TotalInStockOld</td>
+                        <td>@item.Items_Sub_Unit_Name</td>
+                    </tr>
+
+                }
+            </table>
+
+</div>
+</div>
+
+
+
+

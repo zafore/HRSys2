@@ -1,0 +1,358 @@
+﻿@model Present.Models.Group
+
+@{
+    ViewBag.Title = "اضافة مجموعة";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    ViewBag.Title = "تسجيل داخلي";
+}
+@{
+    IEnumerable<Present.BLL.NastedBranch> Branches = ViewData["Branches"] as IEnumerable<Present.BLL.NastedBranch>;
+    IEnumerable<Present.BLL.RoleType> Roles = ViewData["Roles"] as IEnumerable<Present.BLL.RoleType>;
+    IEnumerable<Present.BLL.EmpGroup> Employees = ViewData["Employes"] as IEnumerable<Present.BLL.EmpGroup>;
+    IEnumerable<Present.Models.Fn_Get_Groups_Result> grouplist = ViewData["grouplist"] as IEnumerable<Present.Models.Fn_Get_Groups_Result> ;
+
+}
+
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+
+
+@*@using (Ajax.BeginForm("AddGroup", "Groups", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "DivMachineList", OnSuccess = "OnSuccess(FN='MachinesForm')", OnFailure = "not8()" }, new { id = "MachinesForm" }))
+{*@
+    @using (Html.BeginForm("AddGroup", "Groups"))
+    {
+    @Html.AntiForgeryToken()
+
+
+
+
+
+
+    <div id="loading" style="display: none;">
+        <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+    </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="main-content-label mg-b-5">
+                    اضافة المجموعات
+                </div>
+
+
+
+                <div class="row mg-b-20">
+                    <div class="parsley-input col-md-6" id="fnWrapper">
+                        @Html.LabelFor(model => model.Group_Name, htmlAttributes: new { @class = "" })
+
+                        @Html.EditorFor(model => model.Group_Name, new { htmlAttributes = new { @class = "form-control" , @required = "required" } })
+                        @Html.ValidationMessageFor(model => model.Group_Name, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                        @Html.LabelFor(model => model.Group_Note, htmlAttributes: new { @class = "" })
+
+                        @Html.EditorFor(model => model.Group_Note, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Group_Note, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="row mg-b-20">
+                    <div class="parsley-input col-md-6" id="fnWrapper">
+                        <label class="col-xl-12 form-label mg-b-5">الفرع</label>
+                        <div class="col-xl-12">
+                            <select class="search_test" name="Branch_Id" id="Branch_Id">
+                                <option selected value="0">
+                                    كل الادارات
+                                </option>
+                                @if (Branches != null)
+                                {
+                                    foreach (var item in Branches)
+                                    {
+                                        <optgroup label="@item.Area_Name - @item.Governorate_Name -@item.Branch_Name">
+                                            @foreach (var Dep in item.DeparmentList)
+                                            {
+                                                <option class="hemant" value="@Dep.Department_Id">@Dep.Department_Name</option>
+
+                                            }
+
+                                        </optgroup>
+
+                                    }
+                                }
+
+                            </select>
+
+                        
+
+                        </div>
+
+                    </div>
+                    <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+
+                        <div class="parsley-input col-md-12" id="fnWrapper">
+                            <label class="form-label mg-b-5">المستخدمين</label>
+                            <select multiple="multiple" class="search_test" name="Employees" id="Employees"  required>
+
+                                @foreach (var item in Employees)
+                                {
+                                    <optgroup label="@item.Department_Name">
+                                        @foreach (var Emp in item.EmpList)
+                                        {
+                                            <option value="@Emp.EmployeeID">@Emp.Employee_Name-@Emp.Employee_Number</option>
+
+                                        }
+                                    </optgroup>
+                                }
+
+                            </select>
+                        </div>
+                        
+
+                    </div>
+                </div>
+
+              <div class="row mg-b-20">
+                  <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                      <label class="col-xl-12 form-label mg-b-5"> الادارة و الشعبة</label>
+                      <div class="col-xl-12" id="SelectSction">
+
+                          <select multiple="multiple" class="group-filter" id="Section_Id" name="Section_Id" required></select>
+
+                      </div>
+
+
+                  </div>
+              <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                  <div class="parsley-input col-md-12" id="fnWrapper">
+                      <div class="form-group mb-lg-0">
+
+                          <label class="form-label mg-b-5">الصلاحيات</label>
+                          <select multiple="multiple" name="Roles" id="Roles" class="multiselect" required>
+                              @{
+                                  int i = 0;
+                                  foreach (var RoleType in Roles)
+                                  {
+
+                                      <optgroup label="@RoleType.Role_Type_Name" class="text-primary">
+                                          @foreach (var role in RoleType.RoleList)
+                                          {
+                                              <option value="@role.Id">@role.NameAr</option>
+
+
+                                          }
+
+
+                                      </optgroup>
+                                      i++;
+                                  }
+                              }
+
+                          </select>
+                      </div>
+                  </div>
+
+
+
+    </div>
+                   
+
+              
+          
+                
+            </div>
+                <div class="mg-t-30 pull-left">
+                    <button class="btn btn-success pd-x-20" type="submit">حفظ</button>
+
+                    <input type="reset" value="اخلاء" class="btn btn-main-primary pd-x-20" id="btnClear" />
+                </div>
+        </div>
+
+
+</div>
+
+
+
+}
+
+
+
+
+
+
+
+<br />
+<hr />
+<div id="DivUserList">
+    
+
+
+    <div class="col-12">
+        <div class="card mg-b-20">
+            <div class="card-body">
+                <div class="main-content-label mg-b-5">
+                    جدول المجموعات
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table text-md-nowrap" id="example1">
+                        <thead>
+                            <tr>
+                                <th>
+                               اسم المجموعة
+                                </th>
+                                <th>
+                                عدد المستخدمين
+                                </th>
+                                <th>
+                                   عدد الصلاحيات
+                                </th>
+                                <th>
+                                   عدد الاقسام و الادارة
+                                </th>
+                                <th>
+                                 المستخدم
+                                </th>
+
+                                <th>
+                                  تاريخ
+                                </th>
+                                <th>
+                              ملاحظات
+                                </th>
+                                <th></th>
+                           
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in grouplist)
+
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Group_Name)
+                                    </td>
+                                    <td>
+                                        @Ajax.ActionLink(item.UsersInGroup.ToString(), "GetUsers", "Groups", new { Group_ID = item.Group_ID }, new AjaxOptions { UpdateTargetId = "DivRoles", OnBegin = "Start_Loader();", OnSuccess = "End_Loader();", OnComplete = "ShowPopup();End_Loader();" }, new { @class = "text-primary strong ", data_toggle = "modal", data_target = "#myModal" })
+                                       
+                                    </td>
+                                    <td>
+                                        
+                                        @Ajax.ActionLink(item.RolesInGroup.ToString(), "GetRoles", "Groups", new { Group_ID = item.Group_ID }, new AjaxOptions { UpdateTargetId = "DivRoles", OnBegin = "Start_Loader();", OnSuccess = "End_Loader();", OnComplete = "ShowPopup();End_Loader();" }, new { @class = "text-primary strong ", data_toggle = "modal", data_target = "#myModal" })
+                                    
+                                    </td>
+                                    <td>
+                                        @Ajax.ActionLink(item.SectionsInGroup.ToString(), "GetDepartment", "Groups", new { Group_ID = item.Group_ID }, new AjaxOptions { UpdateTargetId = "DivRoles", OnBegin = "Start_Loader();", OnSuccess = "End_Loader();", OnComplete = "ShowPopup();End_Loader();" }, new { @class = "text-primary strong ", data_toggle = "modal", data_target = "#myModal" })
+                            
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.UserName)
+                                    </td>
+                                    <td>
+                                     @item.Cr_Date
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Group_Note)
+                                    </td>
+                                   
+                                    <td>
+                                    
+                                        @Html.ActionLink("مسح", "Delete", new { id = item.Group_ID }, new { @class = "btn btn-danger", onclick = "return confirm('هل انت متاكد من العملية ؟؟')" })
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade bd-example-modal-lg" id="myModal" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+            </div>
+            <div class="modal-body">
+                <div id="DivRoles"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        //Dropdownlist Selectedchange event
+        $("#Branch_Id").change(function () {
+            $("#Section_Id").remove();
+            $.ajax({
+
+                url: '@Url.Action("GetDepartmentWithSections", "Departments")', // we are calling json method
+
+                dataType: 'json',
+
+                data: { id: $("#Branch_Id").val() },
+               // here we are get value of selected country and passing same value
+
+
+                success: function (optgroups) {
+              
+                 
+                    var $NewSele = $("<select id='Section_Id' name='Section_Id' required></select>");
+                    $("#SelectSction").html($NewSele);
+                    var $select= document.getElementById('Section_Id');
+                   
+                        $.each(optgroups, function (x, optgroups) {
+                            var $optgroup = $("<optgroup>", { label: optgroups.Department_Name, id: optgroups.Department_Id });
+                            $optgroup.appendTo($select);
+                           
+                           
+                            $.each(optgroups.SectionList, function (j, SectionList) {
+                                if (SectionList.length == 0) {
+                                }
+                                else {
+
+
+                                    var $option = $("<option>", { name: Section_Id+j, text: SectionList.Section_Name, value: SectionList.Section_Id });
+                                    $option.appendTo($optgroup);
+                                }
+                                });
+                            
+                        });
+                        $("#Section_Id").addClass("group-filter");
+                        $('.group-filter').multipleSelect({
+                            filter: true,
+                            multiple: true
+                        });
+             
+                },
+                error: function (ex) {
+                    //alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        })
+    });
+</script>
+
+
+ <!--MutipleSelect js-->
+@*<script src="~/assets/plugins/multipleselect/multiple-select.js"></script>
+<script src="~/assets/plugins/multipleselect/multi-select.js"></script>*@

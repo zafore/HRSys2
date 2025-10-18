@@ -1,0 +1,74 @@
+﻿@model Present.Models.Complement_Details
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Details</title>
+</head>
+<body>
+    <div>
+        <h4>Complement_Details</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.Complement_Id)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Complement_Id)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.Note)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Note)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.Complement_Details1.Note)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Complement_Details1.Note)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.Complement_Details2.Note)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Complement_Details2.Note)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.Employee.Employee_Name)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Employee.Employee_Name)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.Request_Type.Request_Type_Name)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Request_Type.Request_Type_Name)
+            </dd>
+    
+        </dl>
+    </div>
+    <p>
+        @Html.ActionLink("Edit", "Edit", new { id = Model.Complement_Detail_Id }) |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+</body>
+</html>

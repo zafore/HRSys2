@@ -1,0 +1,91 @@
+﻿@model Present.Models.Emp_Location
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Emp_Location</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Emp_Location_In_USe)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Emp_Location_In_USe)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Cr_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Cr_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Branch_Id)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Branch_Id)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Area.Area_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Area.Area_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Department.Department_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Department.Department_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Employee.Employee_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Employee.Employee_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Governorate.Governorate_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Governorate.Governorate_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Machine.MachineName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Machine.MachineName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Section.Section_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Section.Section_Name)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Emp_Location_Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

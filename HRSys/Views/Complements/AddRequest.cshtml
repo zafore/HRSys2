@@ -1,0 +1,54 @@
+﻿@model Present.Models.Complement_Details
+
+@{
+    ViewBag.Title = "اضافة اذن";
+    Layout =null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+      
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <input type="hidden" value="@ViewBag.Complement_Id" name="Complement_Id" />
+        <input type="hidden" value="@ViewBag.Complement_Detail_Id" name="Complement_Detail_Id" />
+        <input type="hidden" value="@ViewBag.EmployeeID " name="EmployeeID" />
+        <div class="form-group">
+            <span class="control-label col-md-2">الاسم</span>
+            <div class="col-md-10">
+                <span class="form-control"> @ViewBag.Employee_Name </span> 
+            </div>
+        </div>
+
+            <div class="form-group">
+                <span class="control-label col-md-2">الاذن</span>
+                <div class="col-md-10">
+                    @Html.DropDownList("Request_Type_Id", null, htmlAttributes: new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Request_Type_Id, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <span class="control-label col-md-2">شرح</span>
+                <div class="col-md-10">
+
+                    <textarea class="form-control" name="Note" id="Note" placeholder="Textarea" rows="3">
+                  @if(Model !=null)
+                  { @Model.Note}
+                  
+
+
+                    </textarea>
+                    @Html.ValidationMessageFor(model => model.Note, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="حفظ" class="btn btn-success" />
+                </div>
+            </div>
+        </div>
+}

@@ -1,0 +1,52 @@
+﻿@model  List<HRSys.Models.Pr_Report_Details_Result>
+@{
+    Layout = null;
+}
+
+<div id="DivEmpLate">
+    <div class="card">
+        <div class="card-header" style="text-align:right "><span class="pull-right clickable close-icon" onclick="ShowHide('DivDetails', 'DivMaster');" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
+       
+        <table class="table table-bordered table-striped text-center">
+            <tr>
+                <td><label class="bold">Name</label></td>
+              
+                <td> <label class="bold"> Employment No</label></td>
+         
+            </tr>
+            <tr>
+                <td>@Model.First().Employee_Name</td>
+                <td class="pull-left">@Model.First().Employee_Number</td>
+            </tr>
+        </table>
+        <div class="card-body" style="width:100%">
+            <table class="table table-bordered ">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Date</th>
+                        <th>Login</th>
+                        <th>Logout</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+
+                        <tr class="@(item.IsAbsence.Value == true  ? "bg-danger text-white " :  "")">
+                            <td>@item.DayNameEng</td>
+                            <td>@item.AttendDate.Value.ToString("yyyy-MM-dd")</td>
+                            <td>@item.LoginTime</td>
+                            <td>@item.Logout</td>
+                            <td>@item.Percent_Active</td>
+                        </tr>
+
+
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

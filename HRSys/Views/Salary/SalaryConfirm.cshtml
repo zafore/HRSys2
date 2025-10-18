@@ -1,0 +1,303 @@
+﻿@model HRSys.Models.Pr_GetcurrentSalarysumaryTotal_Result
+<div style="text-align:right">
+    <button onclick="printDiv('DivMainSalary', 'Salary Confirm')" class="btn pull-right" style="color:white; background-color:#125fb0">PDF <i class="flaticon-file" style="color:#ffffff"></i></button>
+    <button id="PrintExl" class="btn pull-right" style="color:white; background-color:#125fb0">Excel <i class="flaticon-file" style="color:#ffffff"></i></button>
+    </div>
+    <div id="DivMainSalary"  class="noExl">
+        <div class="card ">
+            @*<div class="card-headr">
+                    <div class="main-content-label mg-b-5">
+                        Add New Empoyee
+                    </div>
+                </div>*@
+            <div class="card-body">
+
+                <table class="table table-bordered">
+                    <tr class="h3"><td colspan="5">Total salary confirm</td></tr>
+                    <tr class="text-center">
+                        <td>Month</td>
+
+                        <td>Year</td>
+                        <td>Total Earnings</td>
+                        <td>Total DEDUCTIONS</td>
+                        <td>Total GOSI</td>
+                    </tr>
+                    <tr class="text-center">
+                        <td>@ViewBag.Month</td>
+                        <td>@ViewBag.Year</td>
+
+                        <td>@Model.Credit.Value.ToString("0.00")</td>
+
+                        <td>@Model.debit.Value.ToString("0.00")</td>
+
+                        <td>@Model.GOSI.Value.ToString("0.00")</td>
+                    </tr>
+                    <tr class="text-center h4">
+                        <td>Total</td>
+                        <td>@Model.Total.Value.ToString("0.00")</td>
+                        <td></td>
+
+                        <td>
+                            @if (!ViewBag.IsConfirm)
+                            {
+                                <button class="btn btn-success" onclick="confirmSalary(@ViewBag.Month,@ViewBag.Year)">Confirm</button>  }
+                        </td>
+
+                        <td></td>
+
+                    </tr>
+                </table>
+
+
+                <br />
+
+                <div id="DivSalaryDetails"></div>
+            </div>
+        </div>
+    </div>
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.5/jspdf.min.js"></script>
+    <script>
+        var Url = '@Url.Action("SalaryToConfirmJson")';
+        var Month = '@ViewBag.Month';
+        var Year = '@ViewBag.Year';
+        $(document).ready(function () {
+            $.getJSON(Url, { Month: Month, Year: Year }, function (data) {
+                if (data.Satatus == 1) {
+                    SalaryData(data);
+                }
+
+
+            })
+        });
+
+        function SalaryData(data) {
+            try {
+                var html = "";
+                $.each(data.Salary, function (i, d) {
+                    html += "<div class='card'> <div class='card-header' style='background-color: #83cb94;' >";
+                    html += "  <lable class='H4'> Department Name: " + d.DEPT_NAME + "</lable>";
+                    html += "</div><div class='card-body'>";
+
+
+                    var DepTotal = 0;
+                    $.each(d.salaryInfo, function (i1, e) {
+                        html += "<table class='table table-border' > <thead> <tr><th>Name</th> <th>Employee No.</th> <th>Earnings</th> <th>DEDUCTIONS</th> <th>Total</th></tr></thead> ";
+                        html += "<body>";
+                        html += "<tr>";
+                        html += "<td>" + e.FIRSTNAME + ' ' + e.MIDDLENAME + ' ' + e.LASTNAME + "</td>";
+                        html += "<td>" + e.EMPLOYEE_NO + "</td>";
+                        html += "<td>" + e.Credit + "</td>";
+                        html += "<td>" + e.debit + "</td>";
+                        html += "<td>" + e.Total + "</td>";
+                        html += "</tr>";
+                        html += "<tr>";
+                        html += "<td colspan='5'>"
+                        $.each(e.details, function (i2, v) {
+
+                            html += "<tr class='text-center' style='width:100%' >";
+                            html += "<td>" + v.ActionName + "</td>";
+                            html += "<td>" + v.Credit + "</td>";
+                            html += "<td>" + v.debit + "</td>";
+                            html += "</tr>  ";
+
+                        })
+
+                        html += "</td>";
+
+                        DepTotal += e.Total;
+                        html += "</body></table> ";
+                    });
+
+                    html += "</div> <div class='card-footer' style='background-color: #83cb94;'><lable class='h4'> Department Total: " + DepTotal.toFixed("0.00") + " SAR";
+                    html += " </div></div><br><hr>";
+
+                });
+
+
+
+                $("#DivSalaryDetails").empty();
+                $("#DivSalaryDetails").append(html);
+            }
+            catch (ex) {
+                alert(ex);
+            }
+
+        }
+        function confirmSalary(Month, Year) {
+            try {
+                let text = "Are you sure you want to Confirm this?";
+                if (confirm(text) == true) {
+                    StartLoader();
+                    var url = "@Url.Action("CofirmSalary")";
+                    $.get(url, { Month: Month, Year: Year }, function (data) {
+
+                        $("#DivMainSalary").empty();
+                        $("#DivMainSalary").append(data);
+                        $.getJSON(Url, { Month: Month, Year: Year }, function (data) {
+                            if (data.Satatus == 1) {
+                                SalaryData(data);
+                            }
+
+
+                        });
+                        EndLoader();
+                    });
+                }
+                else {
+                    return false;
+                }
+
+            }
+            catch (ex) {
+                EndLoader();
+                alert(ex);
+            }
+        }
+
+    </script>
+    <script>
+        $("#PrintExl").click(function () {
+            StartLoader();
+            let file = new Blob([$('.noExl').html()], { type: "application/vnd.ms-excel" });
+            let url = URL.createObjectURL(file);
+            let a = $("<a />", {
+                href: url,
+                download: "filename.xls"
+            }).appendTo("body").get(0).click();
+            EndLoader();
+            e.preventDefault();
+
+        });
+    </script>
+    <script>
+
+        (function () {
+
+            var
+             form = $('.noExl'),
+             cache_width = form.width(),
+             a4 = [595.28, 841.89]; // for a4 size paper width and height
+
+            $('#create_pdf').on('click', function () {
+                StartLoader();
+                $('body').scrollTop(0);
+                createPDF();
+            });
+            //create pdf
+            function createPDF() {
+                getCanvas().then(function (canvas) {
+                    var
+                     img = canvas.toDataURL("image/png"),
+                     doc = new jsPDF({
+                         unit: 'px',
+                         format: 'a4'
+                     });
+                    doc.addImage(img, 'JPEG', 20, 20);
+                    //doc.addImage(img, 'JPEG', 15, 40, 180, 160);
+                    doc.save('Request.pdf');
+                    form.width(cache_width);
+                    EndLoader();
+                });
+            }
+
+            // create canvas object
+            function getCanvas() {
+                form.width((a4[0] * 1.33333) - 80).css('max-width', 'none');
+                return html2canvas(form, {
+                    imageTimeout: 2000,
+                    removeContainer: true
+                });
+            }
+
+        }());
+    </script>
+    <script>
+
+        /*
+     * jQuery helper plugin for examples and tests
+     */
+        (function ($) {
+            $.fn.html2canvas = function (options) {
+                var date = new Date(),
+                $message = null,
+                timeoutTimer = false,
+                timer = date.getTime();
+                html2canvas.logging = options && options.logging;
+                html2canvas.Preload(this[0], $.extend({
+                    complete: function (images) {
+                        var queue = html2canvas.Parse(this[0], images, options),
+                        $canvas = $(html2canvas.Renderer(queue, options)),
+                        finishTime = new Date();
+
+                        $canvas.css({ position: 'absolute', left: 0, top: 0 }).appendTo(document.body);
+                        $canvas.siblings().toggle();
+
+                        $(window).click(function () {
+                            if (!$canvas.is(':visible')) {
+                                $canvas.toggle().siblings().toggle();
+                                throwMessage("Canvas Render visible");
+                            } else {
+                                $canvas.siblings().toggle();
+                                $canvas.toggle();
+                                throwMessage("Canvas Render hidden");
+                            }
+                        });
+                        throwMessage('Screenshot created in ' + ((finishTime.getTime() - timer) / 1000) + " seconds<br />", 4000);
+                    }
+                }, options));
+
+                function throwMessage(msg, duration) {
+                    window.clearTimeout(timeoutTimer);
+                    timeoutTimer = window.setTimeout(function () {
+                        $message.fadeOut(function () {
+                            $message.remove();
+                        });
+                    }, duration || 2000);
+                    if ($message)
+                        $message.remove();
+                    $message = $('<div ></div>').html(msg).css({
+                        margin: 0,
+                        padding: 10,
+                        background: "#000",
+                        opacity: 0.7,
+                        position: "fixed",
+                        top: 10,
+                        right: 10,
+                        fontFamily: 'Tahoma',
+                        color: '#fff',
+                        fontSize: 12,
+                        borderRadius: 12,
+                        width: 'auto',
+                        height: 'auto',
+                        textAlign: 'center',
+                        textDecoration: 'none'
+                    }).hide().fadeIn().appendTo('body');
+                }
+
+                EndLoader();
+            };
+        })(jQuery);
+
+
+    </script>
+    <script>
+        function printDiv(divId, title) {
+            let mywindow = window.open('', 'PRINT', 'height=650,width=900,top=100,left=150');
+
+            mywindow.document.write(`<html><head><title>Salary Confirm</title>`);
+            mywindow.document.write('</head><body >');
+            mywindow.document.write(document.getElementById(divId).innerHTML);
+            mywindow.document.write('</body></html>');
+
+            mywindow.document.close(); // necessary for IE >= 10
+            mywindow.focus(); // necessary for IE >= 10*/
+
+            mywindow.print();
+            mywindow.close();
+
+            return true;
+        }
+    </script>

@@ -1,0 +1,336 @@
+﻿@model IEnumerable<Present.Models.Pr_New_Shift_Details_Result>
+
+@{
+   
+    Layout = null;
+}
+@*<script src="/Areas/Development/dist/libraries/jquery/jquery.js"></script>*@
+@*<script src="/Areas/Development/dist/modular/js/core.js" type="text/javascript"></script>
+<link href="/Areas/Development/dist/modular/css/core.css" rel="stylesheet" type="text/css">*@
+@*<link href="/Areas/Development/dist/modular/css/timepicker.css" rel="stylesheet" type="text/css">
+<script src="/Areas/Development/dist/modular/js/timepicker.js"></script>*@
+
+<link href="~/css/gijgo.min.css" rel="stylesheet" />
+<script src="~/js/gijgo.min.js"></script>
+@*<input id="timepicker" width="312" value="13.42" />
+<script>
+     var timepicker = $('#timepicker').timepicker({
+         format: 'HH.MM'
+     });
+</script>*@
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+<div class="col-12">
+    <div class="card mg-b-20">
+        <div class="card-header"><span class="pull-right clickable close-icon" onclick="ShowHide('DivShiftDetails', 'DivShiftList')" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
+        <div class="card-body">
+            <div class="main-content-label mg-b-5">
+                جدول تفاصيل الدوام
+            </div>
+
+            <br />
+            <br />
+            <br />
+            <div class="table-responsive">
+@using (Ajax.BeginForm("Create", "Shift_Details", new AjaxOptions { HttpMethod = "POST", InsertionMode = InsertionMode.Replace, UpdateTargetId = "DivShiftDetails", OnSuccess = "OnSuccess(FN='MachinesForm')", OnFailure = "not8()" }, new { id = "MachinesForm" }))
+{
+    @Html.AntiForgeryToken()
+
+                <table class="table text-md-nowrap" id="example1">
+
+                
+
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.DayNameAr)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Day_Off)
+                            </th>
+                            <th>دوامين</th>
+                         
+                            <th>التاخير الصباحي</th>
+                          
+                            <th>
+                                @Html.DisplayNameFor(model => model.Start_Shift_Time)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.End_Shift_Time)
+                            </th>
+                           
+                         
+
+                       
+                          
+                            <th>
+                                @Html.DisplayNameFor(model => model.Start_Shift_Time2)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.End_Shift_Time2)
+                            </th>
+
+                            
+                   
+                     
+                        </tr>
+                    </thead>
+                    <tbody>
+@{ int i = 0;
+                        foreach (var item in Model)
+                        {
+                            <tr id="@item.DayID" >
+                                <td>
+                                    <input type="hidden" value="@item.Shift_Id" name="shift_Details[@i].Shift_Id"  />
+                                    <input type="hidden" value="@item.DayID" name="shift_Details[@i].DayID" />
+                                    @Html.DisplayFor(modelItem => item.DayNameAr)
+                                </td>
+                                
+                                <td>
+                        
+
+
+                                    <input id="Day_Off" type="checkbox" value="true" name="shift_Details[@i].Day_Off" checked="@item.Day_Off" class="checkbox-inline" onchange="DayOff(@item.DayID)" />
+
+                                    <input type="hidden" value="false" name="shift_Details[@i].Day_Off"  />
+                                    <span></span>
+                                </td>
+                                <td>
+                                    <input id="Shift_Parts" type="checkbox"  value="true" checked="@item.Shift_Parts" class="checkbox-inline" name="shift_Details[@i].Shift_Parts"  onchange="ShiftParts(@item.DayID)"  @(item.Day_Off == true ? "disabled" : "")/>
+
+                                    <input type="hidden" value="false" id="Shift_Parts" name="shift_Details[@i].Shift_Parts" /></td>
+                                
+                   
+                                
+                                
+                          
+                                <td>
+                                    <input id="Morning_Delay" type="checkbox" value="true"  checked="@item.Morning_Delay"  name="shift_Details[@i].Morning_Delay"  class="checkbox-inline"  @(item.Day_Off == true ? "disabled" : "") />
+
+                                    <input type="hidden" value="false" id="Morning_Delay" name="shift_Details[@i].Morning_Delay" />
+                                </td>
+
+
+
+
+                                <td>
+
+                               
+                                        <input type='text' class="form-control" id="@("Start_Shift_Time" + @item.DayID)" name="shift_Details[@i].Start_Shift_Time" value="@item.Start_Shift_Time" required @(item.Day_Off == true ? "disabled" : "") />
+                              
+
+                                </td>
+                                <td>
+                                
+                                 
+                                        <input type='text' class="form-control" id="@("End_Shift_Time" + @item.DayID)" name="shift_Details[@i].End_Shift_Time" min="@item.Start_Shift_Time" required   value="@item.End_Shift_Time" @(item.Day_Off == true ? "disabled" : "")  dir="ltr" />
+                               
+                                 
+                                   
+                                </td>
+                           
+
+                                
+                                
+                                <td>
+
+                                   
+                                        <input type='text' class="form-control" id="@("Start_Shift_Time2" + @item.DayID)"  name="shift_Details[@i].Start_Shift_Time2" value="@item.Start_Shift_Time2" required @(item.Day_Off == true ? "disabled" : item.Shift_Parts == true ? "" :"disabled" ) />
+   
+
+                                </td>
+                                <td>
+
+
+                                        <input type='text' class="form-control" id="@("End_Shift_Time2" + @item.DayID)" name="shift_Details[@i].End_Shift_Time2" value="@item.End_Shift_Time2" required @(item.Day_Off == true ? "disabled" : item.Shift_Parts == true ? "" :"disabled" )  />
+                              
+
+
+                                </td>
+
+                                
+             
+                               
+                                <td></td>
+                            </tr>
+                            i++;
+                        }
+
+}
+                    </tbody>
+                    </table>
+                    <div class="mg-t-30 pull-left">
+                        <button class="btn btn-success pd-x-20" type="submit">حفظ</button>
+
+
+                    </div>
+}
+                </div>
+            </div>
+        </div>
+    
+    </div>
+
+<script>
+    function DayOff(id)
+{
+       
+      var row = $("#" + id);
+      var checkboxdd = row.find("#Day_Off").is(':checked');
+      if (checkboxdd) {
+          row.find("#End_Shift_Time").attr('disabled', true);
+          row.find("#Start_Shift_Time").attr('disabled', true);
+          row.find("#Shift_Parts").attr('disabled', true);
+          row.find("#Morning_Delay").attr('disabled', true);
+          row.find("#End_Shift_Time2").attr('disabled', true);
+          row.find("#Start_Shift_Time2").attr('disabled', true);
+          
+   
+      }
+      else 
+      {
+          row.find("#End_Shift_Time").attr('disabled', false);
+          row.find("#Start_Shift_Time").attr('disabled', false);
+          row.find("#Shift_Parts").attr('disabled', false);
+          row.find("#Morning_Delay").attr('disabled', false);
+          row.find("#End_Shift_Time2").attr('disabled', false);
+          row.find("#Start_Shift_Time2").attr('disabled', false);
+      }
+         
+    }
+    function ShiftParts(id) {
+
+        var row = $("#" + id);
+   
+        var checkboxdd = row.find("#Shift_Parts").is(':checked');
+  
+        if (checkboxdd) {
+            row.find("#Start_Shift_Time2").attr('disabled', false);
+            row.find("#End_Shift_Time2").attr('disabled', false);
+        }
+        else {
+            row.find("#Start_Shift_Time2").attr('disabled', true);
+            row.find("#End_Shift_Time2").attr('disabled', true);
+
+        }
+
+    }
+
+</script>
+
+
+
+<script type="text/javascript">
+                                        $(function () {
+                                            $("@("#Start_Shift_Time" + 1)").timepicker({
+                                               
+                                            });
+
+
+                                            $("@("#Start_Shift_Time" + 2)").timepicker({
+                                           format: 'HH:MM'
+                                            });
+                                            $("@("#Start_Shift_Time" + 3)").timepicker({
+                                           format: 'HH:MM'
+                                            });
+                                            $("@("#Start_Shift_Time" + 4)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#Start_Shift_Time" + 5)").timepicker({
+                                                format: 'HH.MM'
+                                            });
+                                            $("@("#Start_Shift_Time" + 6)").timepicker({
+                                                format: 'HH.MM'
+                                            });
+                                            $("@("#Start_Shift_Time" + 7)").timepicker({
+                                                format: 'HH.MM'
+                                        });
+
+
+    });
+
+</script>
+
+<script type="text/javascript">
+                                        $(function () {
+                                            $("@("#End_Shift_Time" + 1)").timepicker({
+                                               format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time" + 2)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time" + 3)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time" + 4)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time" + 5)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time" + 6)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time" + 7)").timepicker({
+                                           format: 'HH.MM'
+                                        });
+                                        });
+</script>
+
+<script type="text/javascript">
+                                        $(function () {
+                                            $("@("#Start_Shift_Time2" + 1)").timepicker({
+                                               format: 'HH.MM'
+                                            });
+
+
+                                            $("@("#Start_Shift_Time2" + 2)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#Start_Shift_Time2" + 3)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#Start_Shift_Time2" + 4)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#Start_Shift_Time2" + 5)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#Start_Shift_Time2" + 6)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#Start_Shift_Time2" + 7)").timepicker({
+                                           format: 'HH.MM'
+                                        });
+
+
+    });
+
+</script>
+
+<script type="text/javascript">
+                                        $(function () {
+                                            $("@("#End_Shift_Time2" + 1)").timepicker({
+                                               format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time2" + 2)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time2" + 3)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time2" + 4)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time2" + 5)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time2" + 6)").timepicker({
+                                           format: 'HH.MM'
+                                            });
+                                            $("@("#End_Shift_Time2" + 7)").timepicker({
+                                           format: 'HH.MM'
+                                        });
+                                        });
+</script>

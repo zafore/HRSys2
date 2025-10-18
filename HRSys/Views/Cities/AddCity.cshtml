@@ -1,0 +1,72 @@
+﻿@model HRSys.Models.City
+
+
+@Html.AntiForgeryToken()
+<div class="card">
+    <div class="card-header" style="text-align:right "><span class="pull-right clickable close-icon" onclick="ShowHide('DivRequestDetail', 'DivRequestForm');" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
+    <div class="card-body" style="width:100%">
+        <div class="form-horizontal">
+            <h4>City</h4>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="form-group">
+                @Html.LabelFor(model => model.CityName, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.CityName, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.CityName, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="button" value="Add" class="btn btn-success" onclick="AddCitypost()" />
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+<script>
+    function AddCitypost()
+    {
+        try
+        {
+            var CityName = $("#CityName").val();
+            if(CityName !="")
+            {
+                var url = "@Url.Action("AddCityData")";
+                $.getJSON(url, { CityName: CityName }, function (data) {
+                    
+                    if (data.ex == 0)
+                    {
+
+                        Swal.fire("warning!", "The city already exists!", "error");
+                        return;
+
+                    }
+                    $("#8144").empty();
+                    $("#8145").empty();
+                   
+                    var html = '<option value="" >--Select--</option>';
+
+                    $.each(data.cdata, function (i, DropD) {
+                        
+                        html += '<option  value="' + DropD.CityId + ' " >' + DropD.CityName + '</option>'
+                    })
+                    html += '<option value="505" >other</option>';
+                    $("#8144").append(html);
+                    $("#8145").append(html);
+                    ShowHide('DivRequestDetail', 'DivRequestForm');
+                })
+
+            }
+
+        }
+        catch(e)
+        {
+            alert(e);
+        }
+
+    }
+</script>
+
+

@@ -1,0 +1,89 @@
+﻿
+
+@model HRSys.Models.Employe
+
+
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+<div style="width:100%; height:100%">
+    @if (ViewBag.id == 1)
+    {
+    <iframe style="width:100%; height:100%" src="@Url.Content("~/Files/Policy/HR 1 - Conflict of Interest Policy.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+    }
+    @if (ViewBag.id ==2)
+    {
+        <iframe style="width:100%; height:100%" src="@Url.Content("~/Files/Policy/HR 2 - Code of Conduct Manual.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+    }
+    @if (ViewBag.id ==3)
+    {
+        <iframe style="width:100%; height:100%" src="@Url.Content("~/Files/Policy/HR 3 - Hiring Policy.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+    }
+    @if (ViewBag.id == 4)
+    {
+        <iframe style="width:100%; height:100%" src="@Url.Content("~/Files/Policy/HR 4 -Harassment Policy.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+    }
+    @if (ViewBag.id == 5)
+    {
+        <iframe style="width:100%; height:100%" src="@Url.Content("~/Files/Policy/HR 5 - Air Ticket Entitlement Policy.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+    }
+    @if (ViewBag.id == 6)
+    {
+        <iframe style="width:100%; height:100%" src="@Url.Content("~/Files/Policy/HR 6 - Travel for Business Policy.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+    }
+    @if (ViewBag.id == 7)
+    {
+        <iframe style="width:100%; height:100%" src="@Url.Content("~/Files/Policy/HR 7 - Leave Entitlements Policy.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+    }
+    @if (ViewBag.id == 8)
+    {
+        <iframe style="width:100%; height:100%" src="@Url.Content("~/Files/Policy/HR 8 - Performance Appraisal Policy.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+    }
+    @if (ViewBag.id == 9)
+    {
+        <iframe style="width:100%; height:100%" src="@Url.Content("~/Files/Policy/HR 9 - Employee Loans Policy.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+    }
+</div>
+@using (Html.BeginForm())
+{
+    if (Model.HRPolicy == null)
+    {
+        <div class="container">
+            <div class="row mg-b-20">
+                <div class="parsley-input col-md-6" id="fnWrapper">
+                    <label>Employee Name :</label>
+
+                    @Model.FIRSTNAME @Model.LASTNAME
+
+
+
+
+
+                </div>
+                <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                    @Html.LabelFor(model => model.EMPLOYEE_NO, htmlAttributes: new { @class = "" }):
+                    @Model.EMPLOYEE_NO
+
+                </div>
+            </div>
+
+            @Html.AntiForgeryToken()
+
+            <label>
+                <input type="checkbox" id="ck" onclick="agree()"> I read and accept the terms and conditions
+            </label>
+            <input type="submit" id="btn" value="I agree to the terms and conditions" class="btn btn-success" disabled>
+        </div>
+    }
+}
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script>
+    $('#ck').click(function () {
+        //check if checkbox is checked
+        if ($(this).is(':checked')) {
+
+            $('#btn').removeAttr('disabled'); //enable input
+
+        } else {
+            $('#btn').attr('disabled', true); //disable input
+        }
+    });
+</script>

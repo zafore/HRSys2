@@ -1,0 +1,412 @@
+﻿@model HRSys.Models.Pr_Search_Emp_Result
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@{
+    List<HRSys.Models.Employe> Employeslist = ViewData["Employeslist"] as List<HRSys.Models.Employe>;
+}
+
+
+@Html.AntiForgeryToken()
+
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+<div class="card">
+    @*<div class="card-headr">
+            <div class="main-content-label mg-b-5">
+                Add New Empoyee
+            </div>
+        </div>*@
+    <div class="card-body">
+
+
+
+
+        <div class="row ">
+            <div class="parsley-input col-md-6" id="fnWrapper">
+                <span>Name</span>
+
+                @*@Html.EditorFor(model =>  Employes.FIRSTNAME, new { htmlAttributes = new { @class = "form-control" } })*@
+                <input type="text" id="FIRSTNAME" name="FIRSTNAME" class="form-control" required />
+                @Html.ValidationMessageFor(model => model.FIRSTNAME, "", new { @class = "text-danger" })
+
+            </div>
+
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+                @Html.LabelFor(model => model.EMPLOYEE_NO, htmlAttributes: new { @class = "" })
+
+                @Html.EditorFor(model => model.EMPLOYEE_NO, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.EMPLOYEE_NO, "", new { @class = "text-danger" })
+
+
+
+
+            </div>
+
+        </div>
+        <div class="row mg-b-20">
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+                @Html.LabelFor(model => model.CompId, htmlAttributes: new { @class = "" })
+                @Html.DropDownList("COMPID", null, "--Select---", htmlAttributes: new { @class = "form-control", @onchange = "GetDivistionByCompany()" })
+                @Html.ValidationMessageFor(model => model.CompId, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+                <label>  Division</label>
+
+                @Html.DropDownList("DIVISIONID", null, "--Select---", htmlAttributes: new { @class = "form-control", @onchange = "GetDepartmentByDivision()" })
+            </div>
+        </div>
+        <div class="row mg-b-20">
+
+
+
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+
+                <span> Department</span>
+
+                @Html.DropDownList("DEPT_ID", null, "--Select Department--", htmlAttributes: new { @class = "form-control" })
+
+            </div>
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                Job Title
+                @Html.DropDownList("JOB_DESCRIPTION_ID", null, "--select--", htmlAttributes: new { @class = "form-control", @required = "required" })
+                @*<select class="form-control select2" id="JOB_DESCRIPTION_ID" name="JOB_DESCRIPTION_ID">
+                        <option label="Label"></option>
+                        @foreach (var item in ViewBag.kt_select2_11)
+                        {
+                            <option value="@item.JOB_DESCRIPTION_ID">@item.JOB_TITLE</option>
+                        }
+
+                    </select>*@
+            </div>
+
+
+
+
+
+        </div>
+        <div class="row mg-b-20">
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                <span> Joining Date From</span>
+
+                <input type="date" name="FEMPLOYMENT_DATE" id="FEMPLOYMENT_DATE" class="form-control" required />
+
+            </div>
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                <span> Joining Date To</span>
+
+                <input type="date" name="TEMPLOYMENT_DATE" id="TEMPLOYMENT_DATE" class="form-control" required />
+
+
+            </div>
+        </div>
+
+
+        <div class="row mg-b-20">
+
+
+
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+
+                @Html.LabelFor(model => model.GENDER_ID, htmlAttributes: new { @class = "" })
+
+                @Html.DropDownList("GENDER_ID", null, "--Select Gender--", htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.GENDER_ID, "", new { @class = "text-danger" })
+            </div>
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                @Html.LabelFor(model => model.Nationality_Id, htmlAttributes: new { @class = "" })
+
+                @Html.DropDownList("Nationality_Id", null, "--Select Nationality-- ", htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Nationality_Id, "", new { @class = "text-danger" })
+
+            </div>
+
+
+
+        </div>
+
+        <div class="row mg-b-20">
+
+
+
+
+
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+
+
+                @Html.LabelFor(model => model.MINISTRYCARDTYPE_Id, htmlAttributes: new { @class = "" })
+
+                @Html.DropDownList("MINISTRYCARDTYPE_Id", null, "--Select Id Type--", htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.MINISTRYCARDTYPE_Id, "", new { @class = "text-danger" })
+
+
+
+
+            </div>
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                @Html.LabelFor(model => model.MINISTRYCARDNO, htmlAttributes: new { @class = "" })
+
+                @Html.EditorFor(model => model.MINISTRYCARDNO, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.MINISTRYCARDNO, "", new { @class = "text-danger" })
+            </div>
+
+
+        </div>
+        <div class="row mg-b-20">
+
+
+
+
+
+
+
+
+
+        </div>
+        <div class="row mg-b-20">
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                @Html.LabelFor(model => model.MINISTRYCARDNO_Expire, htmlAttributes: new { @class = "" })
+
+                <input type="date" name="FMINISTRYCARDNO_Expire" id="FMINISTRYCARDNO_Expire" class="form-control" required />
+                @*@Html.EditorFor(model =>  model.MINISTRYCARDNO_Expire, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.MINISTRYCARDNO_Expire, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                @Html.LabelFor(model => model.MINISTRYCARDNO_Expire, htmlAttributes: new { @class = "" })
+
+                <input type="date" name="TMINISTRYCARDNO_Expire" id="TMINISTRYCARDNO_Expire" class="form-control" required />
+                @*@Html.EditorFor(model =>  model.MINISTRYCARDNO_Expire, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.MINISTRYCARDNO_Expire, "", new { @class = "text-danger" })
+            </div>
+
+
+
+        </div>
+
+        <div class="row mg-b-20">
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                <label>From Date</label>
+
+                <input type="date" name="Fdate" id="Fdate" class="form-control" required />
+    
+            </div>
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                <label>To Date</label>
+
+                <input type="date" name="Tdate" id="Tdate" class="form-control" required />
+              
+            </div>
+
+
+
+        </div>
+
+
+        <div class="row mg-b-20">
+
+            <div class="mg-t-30 pull-left">
+                <button class="btn btn-success pd-x-20" type="button" onclick="Search()">Search</button>
+
+                <input type="reset" value="Clear" class="btn btn-main-primary pd-x-20" id="btnClear" />
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+<br />
+<br />
+
+<div class="card">
+    <div class="card-body" style="width:100%">
+
+     <div id="DivMaster">   <div id="DivEmpList"></div>
+        
+
+            </div>
+        <div id="DivDetails"></div>
+        </div>
+</div>
+
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<script>
+
+    function Search()
+    {
+        try
+        {
+            var Url = '@Url.Action("AttendTotalJson")';
+            var Fdate = document.getElementById("Fdate").value;
+            var Tdate = document.getElementById("Tdate").value;
+            if (Fdate != '' || Tdate != '') {
+                var Name = document.getElementById("FIRSTNAME").value;
+                var MINISTRYCARDNO = document.getElementById("MINISTRYCARDNO").value;
+                var Employe_NO = document.getElementById("EMPLOYEE_NO").value;
+                var DEPT_ID = document.getElementById("DEPT_ID").value;
+                var JOB_DESCRIPTION_ID = document.getElementById("JOB_DESCRIPTION_ID").value;
+                var FMINISTRYCARDNO_Expire = document.getElementById("FMINISTRYCARDNO_Expire").value;
+                var TMINISTRYCARDNO_Expire = document.getElementById("TMINISTRYCARDNO_Expire").value;
+                var MINISTRYCARDTYPE_Id = document.getElementById("MINISTRYCARDTYPE_Id").value;
+                var GENDER_ID = document.getElementById("GENDER_ID").value;
+                var FEMPLOYMENT_DATE = document.getElementById("FEMPLOYMENT_DATE").value;
+                var TEMPLOYMENT_DATE = document.getElementById("TEMPLOYMENT_DATE").value;
+                var Nationality_Id = document.getElementById("Nationality_Id").value;
+
+                var Data = { Fdate: Fdate, Tdate: Tdate, Name: Name, MINISTRYCARDNO: MINISTRYCARDNO, Employe_NO: Employe_NO, DEPT_ID: DEPT_ID, JOB_DESCRIPTION_ID: JOB_DESCRIPTION_ID, FMINISTRYCARDNO_Expire: FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire: TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id: MINISTRYCARDTYPE_Id, GENDER_ID: GENDER_ID, FEMPLOYMENT_DATE: FEMPLOYMENT_DATE, TEMPLOYMENT_DATE: TEMPLOYMENT_DATE, Nationality_Id: Nationality_Id };
+                $.getJSON(Url, Data, function (Result) {
+                    DataList(Result);
+                }
+                );
+            }
+            else
+            {
+                alert('Please select date from and date to')
+            }
+        }
+        catch(ex)
+        {
+            alert(ex);
+            console.log(ex);
+        }
+
+
+    }
+
+    function DataList(data)
+    {
+        try
+        {
+ 
+            var html="";
+            html += "<table class='table ' id='example1' style='width:100%'> <thead> <tr>";
+
+            html +=  '<th>Name</th>';
+            html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEE_NO)  </th>';
+            html += '<th> Days</th>';
+            html += '<th>Absent days</th>';
+
+            html += '<th>Late days</th>';
+            html += '<th> Shift Hours  </th>';
+            html += '<th> Total  </th>';
+            html += '<th>  </th>';
+            html += " </tr> </thead>";
+            html += "<tbody>";
+            $.each(data,function(key, v)
+
+            {
+                
+                html += "<tr>";
+                html += "<td>" + v.Employee_Name + "</td>";
+          
+                html += "<td>" + v.Employee_Number + "</td>";
+  
+                html += "<td>" + v.CountDays + "</td>";
+                html += "<td>"+ v.CountAbsence+ "</td>";
+     
+                html += "<td>" + v.Morning_Delay + "</td>";
+                html += "<td>" + v.ShiftHours + "</td>";
+                html += "<td>" + v.Percent_Active + "</td>";
+
+                html += "<td> <button onclick=LoadEmp("+v.EmployeeID+") class='btn btn-info'>Details</buttom></td>";
+                html += "</tr>";
+            }
+            );
+
+
+            html += "</tbody></table>";
+            $("#DivEmpList").empty() ;
+            $("#DivEmpList").append( html);
+            $('#example1').DataTable({
+                scrollY: "600px",
+                scrollX: true,
+                scrollCollapse: true,
+                paging: false,
+                fixedColumns: {
+
+                    rightColumns: 1
+                },
+
+
+
+
+                dom: 'Bfrtip',
+                buttons: [
+           'copy',   'print'
+                ]
+            });
+
+
+
+
+
+        }
+        catch(ex)
+        {
+            alert(ex);
+            console.log(ex);
+        }
+    }
+
+    function LoadEmp(EmpId) {
+        try {
+
+            var Fdate = document.getElementById("Fdate").value;
+            var Tdate = document.getElementById("Tdate").value;
+
+            var url = '@Url.Action("EmpDetails", "Dashboard")';
+            StartLoader();
+            $.get(url, { EmpId, Fdate, Tdate }, function (data) {
+                $("#DivDetails").empty();
+                $("#DivDetails").append(data);
+   
+
+                EndLoader();
+                ShowHide('DivMaster', 'DivDetails');
+
+            });
+
+        }
+        catch (ex) {
+            EndLoader();
+        }
+
+
+
+    }
+</script>
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/assets/js/pages/crud/forms/widgets/select2.js"></script>
+@*<script src="~/assets/plugins/custom/datatables/datatables.bundle.js"></script>*@
+<!--end::Page Vendors-->
+<!--begin::Page Scripts(used by this page)-->
+<script src="~/assets/js/pages/crud/datatables/basic/scrollable.js"></script>
+
+<!--end::Page Scripts-->

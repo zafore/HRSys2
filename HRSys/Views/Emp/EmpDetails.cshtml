@@ -1,0 +1,1076 @@
+﻿@model HRSys.Models.Employe
+@{
+    ViewBag.Title = "EmpDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    HRSys.Models.FnEmpInfoEmpId_Result EmpInfo = ViewBag.EmpInfo as HRSys.Models.FnEmpInfoEmpId_Result;
+
+}
+<div style="display:none;" class="pull-right" id="divEmpHeader" dir="rtl">
+
+
+    <div style="text-align:right;text-align:right; ">
+        <div class="row ">
+            <div class="col-6">
+            
+                <table class="table-borderless mt-2" style="border-style:none;">
+                    <tr>
+                        <td style="text-align:left">Employee No:</td>
+                        <td style="text-align:left">@Model.EMPLOYEE_NO</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left">Employee Name:</td>
+                        <td style="text-align:left">@Model.FIRSTNAME @Model.MIDDLENAME  @Model.LASTNAME</td>
+                    </tr>
+                    <tr style="text-align:left">
+                        <td style="text-align:left">Title:</td>
+                        <td style="text-align:left">@EmpInfo.JOB_TITLE</td>
+                    </tr>
+                    <tr style="text-align:left">
+                        <td style="text-align:left">Department:</td>
+                        <td style="text-align:left">@EmpInfo.DEPT_NAME</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-6">
+                <div class="mt-0 h2 bold text-right ">
+
+                    @if (Model.PHOTO != null)
+            {
+                        <img src="@Url.Content("../" + Model.PHOTO)" width="100" height="100" onclick="openfile()" alt="" />
+                    }
+                    else
+                    {
+                        <img src="@Url.Content("~/Imgs/12.jpg")" width="100" height="100" onclick="openfile()" alt="" />
+
+                    }
+
+
+
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div style="display:none;" class="pull-right" id="divEmpHeaderNoimg" dir="rtl">
+
+
+    <div style="text-align:right;text-align:right; ">
+        <div class="row ">
+            <div class="col-6">
+
+                <table class="table-borderless mt-2" style="border-style:none;">
+                    <tr>
+                        <td style="text-align:left">Employee No:</td>
+                        <td style="text-align:left">@Model.EMPLOYEE_NO</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left">Employee Name:</td>
+                        <td style="text-align:left">@Model.FIRSTNAME @Model.MIDDLENAME  @Model.LASTNAME</td>
+                    </tr>
+                    <tr style="text-align:left">
+                        <td style="text-align:left">Title:</td>
+                        <td style="text-align:left">@EmpInfo.JOB_TITLE</td>
+                    </tr>
+                    <tr style="text-align:left">
+                        <td style="text-align:left">Department:</td>
+                        <td style="text-align:left">@EmpInfo.DEPT_NAME</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-6">
+                
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" id="EMPID" name="EMPID" value="@Model.Employe_Id" />
+<div class="" style="background-color:#2eaa6e">
+    <br />
+    <label style="color :white; font-size:x-large">Update Employee Info </label>
+    <div class="card card-custom ">
+        <div class="card-body">
+
+            <div class="mr-1"><a href="#" class="font-weight-bold font-size-h6 text-dark-75 text-hover-primary">@Model.FIRSTNAME &nbsp; @Model.LASTNAME   </a></div>
+
+
+
+            <div class="row ">
+                <div class="col-xl-2 ">
+                    @*symbol symbol-100 mr-5*@
+
+
+                    <div class="symbol-label mt-6 ">
+
+
+
+                        @*<div class="symbol symbol-md bg-light-primary mr-6 flex-shrink-2">
+
+                            </div>*@
+
+                        @if (Model.PHOTO != null)
+                        {
+                            <img src="@Url.Content("../" + Model.PHOTO)" width="100" height="100" onclick="openfile()" alt="" />
+                        }
+                        else
+                        {
+                            <img src="@Url.Content("~/Imgs/12.jpg")" width="100" height="100" onclick="openfile()" alt="" />
+
+                        }
+
+
+
+
+                    </div>
+                    <i class="symbol-badge bg-success"></i>
+                </div>
+                
+                <div class="col-xl-4">
+                    <div class="d-flex flex-column">
+
+                        <div class="navi ">
+                            <a href="#" class="navi-item">
+
+
+
+
+
+                                <span class="navi-link p-0 pb-2 ">
+                                    <span class="navi-icon mr-1">
+                                        @*<span class="svg-icon svg-icon-lg svg-icon">*@
+                                            <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
+
+                                            @*<i class="icon-2x text-dark-50 flaticon2-sheet"></i>*@
+
+                                            <i class="icon-xl la la-boxes"></i>
+
+                                            <!--end::Svg Icon-->
+                                        @*</span>*@
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary">  @EmpInfo.JOB_TITLE  </span>
+                                </span>
+
+                                <span class="navi-link p-0 pb-2 ">
+                                    <span class="navi-icon mr-1">
+                                        <i class="icon-xl fas fa-user-tie"></i>
+
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary text-dark" style="color:rgba(9, 1, 1, 0.55); !important;"> @Model.EMPLOYEE_NO </span>
+                                </span>
+                                <span class="navi-link p-0 pb-2 ">
+                                    <span class="navi-icon mr-1">
+                                        <i class="icon-xl fas fa-phone-square-alt "></i>
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary"> @Model.Mobile  </span>
+                                </span>
+                                @*style="color:rgba(9, 1, 1, 0.55); !important;"*@
+                                <span class="navi-link p-0 pb-2 ">
+                                    <span class="navi-icon mr-1">
+                                        <i class="icon-xl far fa-envelope "></i>
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary">  @Model.EMAILADDRESS  </span>
+                                </span>
+                                <span class="navi-link p-0 pb-2 ">
+                                    <span class="navi-icon mr-1">
+                                        <i class="icon-2x text-dark-50 flaticon-star"></i>
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary"> @if (Model.Grade != null)
+                                    { @Model.Grade.GradeName}   </span>
+                                </span>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+    <br />
+
+    <div class="card card-custom">
+        <div class="card-header  bold h4 card-header-tabs-line">
+            <div class="card-toolbar">
+                <ul class="nav nav-tabs nav-bold nav-tabs-line  ">
+            
+
+                    <li class="nav-item">
+                        <a class="nav-link active" data-toggle="tab" href="#Employe">
+                            <span class="nav-icon"><i class="flaticon2-user"></i></span>
+                            <span class="nav-text  h5">Employee Information</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#Payslips">
+                            <span class="nav-icon"><i class="icon-xl la la-clipboard-list"></i></span>
+                            <span class="nav-text h5">Payslips</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#Vacations">
+                            <span class="nav-icon"><i class="icon-xl la la-plane-departure"></i></span>
+                            <span class="nav-text h5">Leaves</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#Family">
+                            <span class="nav-icon"><i class="icon-xl la la-group"></i></span>
+                            <span class="nav-text h5">Dependents</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#Covenant">
+                            <span class="nav-icon"><i class="icon-xl la la-clipboard-list"></i></span>
+                            <span class="nav-text h5">Company Assets</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#Documents">
+                            <span class="nav-icon"><i class="icon-xl la la-folder-open"></i></span>
+                            <span class="nav-text h5">Documents Center</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " data-toggle="tab" href="#Employement">
+                            <span class="nav-icon"><i class="icon-xl la la-sitemap"></i></span>
+                            <span class="nav-text h5">Employment</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link " data-toggle="tab" href="#Privileges">
+                            <span class="nav-icon"><i class="icon-xl la la-money"></i></span>
+                            <span class="nav-text h5">Benefits</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#Deduction">
+                            <span class="nav-icon"><i class="icon-xl la la-money-bill"></i></span>
+                            <span class="nav-text h5">Deductions</span>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#Bank">
+                            <span class="nav-icon"><i class="icon-xl la la-bank"></i></span>
+                            <span class="nav-text h5">Bank Info</span>
+                        </a>
+                    </li>
+                  
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#Resignation">
+                            <span class="nav-icon"><i class="icon-xl la la-file"></i></span>
+                            <span class="nav-text h5">End of Service</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link  " data-toggle="tab" href="#EmpPrint">
+                            <span class="nav-icon"><i class="icon-xl la la-user"></i></span>
+                            <span class="nav-text h5">View All Info</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+        <div class="card-body">
+            <div class="tab-content">
+
+            
+                <div class="tab-pane fade show active" id="Employe" role="tabpanel" aria-labelledby="Employe">
+
+                    <div id="EmpEdit"></div>
+                </div>
+
+
+                <div class="tab-pane fade " id="Employement" role="tabpanel" aria-labelledby="Employement">
+                    <div class="card">
+                        <div class="card-body">
+
+
+
+                            <div class="form-horizontal">
+
+
+                                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+
+
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.EMPLOYEMENTs.First().JOB_DESCRIPTION.JOB_DESCRIPTION_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownList("JOB_DESCRIPTION_ID", null, htmlAttributes: new { @class = "form-control" ,id = "Employement_JOB_DESCRIPTION_ID" })
+                                        @Html.ValidationMessageFor(model => model.EMPLOYEMENTs.First().JOB_DESCRIPTION_ID, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.EMPLOYMENT_DATE, htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.EMPLOYMENT_DATE, new { htmlAttributes = new { @type = "date", @class = "form-control" ,id = "Employement_EMPLOYMENT_DATE" } })
+                                        @Html.ValidationMessageFor(model => model.EMPLOYMENT_DATE, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.EMPLOYEMENTs.First().DEPT_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownList("DEPT_ID", null, htmlAttributes: new { @class = "form-control", id = "Employement_DEPT_ID" })
+                                        @Html.ValidationMessageFor(model => model.EMPLOYEMENTs.First().DEPT_ID, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-offset-2 col-md-10">
+                                        <input type="button" value="Save" class="btn btn-success" onclick="AddEmployment()" />
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div id="DivEmploymentList"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="Privileges" role="tabpanel" aria-labelledby="Privileges">
+                    <div class="card-body">
+                        <div class="form-horizontal">
+
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            <div class="form-group">
+                                <span class="control-label col-md-2">Operation type</span>
+                                <div class="col-md-10">
+                                    <select class="form-control" id="privilegeopertaionType" onchange="PrivilegeType()" required>
+                                        <option value="0">Select</option>
+                                        <option value="1">Monthly</option>
+                                        <option value="2">specific month</option>
+                                    </select>
+
+                                </div>
+                            </div>
+                            <div class="form-group" id="divprivilegMonth">
+                                <span class="control-label col-md-2">For Month</span>
+                                <div class="col-md-10">
+
+                                    <input type="date" id="privilegForMonth" class="form-control" />
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Emp_Privilege_Master.First().PRIVILEGE_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.DropDownList("PRIVILEGE_ID", null, "Select", htmlAttributes: new { @class = "form-control", required = "required" })
+                                    @Html.ValidationMessageFor(model => model.Emp_Privilege_Master.First().PRIVILEGE_ID, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Emp_Privilege_Master.FirstOrDefault().Privilege_AMOUNT, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    <input id=Privilege_AMOUNT type="number" class="form-control" required />
+
+                                    @Html.ValidationMessageFor(model => model.Emp_Privilege_Master.First().Privilege_AMOUNT, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+
+                            <div class="form-group" id="divPrivilegeNote">
+                                <span class="control-label col-md-2">Note</span>
+                                <div class="col-md-10">
+                                    @*<textarea rows="4" id="PrivilegeNote"  class="form-control"  />*@
+                                    <textarea type="text" id="PrivilegeNote" name="PrivilegeNote" class="form-control"></textarea>
+                                </div>
+                            </div>
+
+
+
+                            <div class="form-group">
+                                <div class="col-md-offset-2 col-md-10">
+                                    <input type="button" value="Save" class="btn btn-success" onclick="AddPriveleges()" />
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <br />
+                    <div class="card-body">
+                        <div id="DivPrivilegesList"></div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="Deduction" role="tabpanel" aria-labelledby="Deduction">
+                    <div class="card">
+                        <div class="form-horizontal">
+
+                            <hr />
+
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                            <div class="form-group">
+                                <span class="control-label col-md-2">Operation type</span>
+                                <div class="col-md-10">
+                                    <select class="form-control" id="DEDUCTIONType" onchange="DEDUCTIONType()" required>
+                                        <option value="0">Select</option>
+                                        <option value="1">Monthly</option>
+                                        <option value="2">specific month</option>
+                                    </select>
+
+                                </div>
+                            </div>
+                            <div class="form-group" id="divDEDUCTIONMonth">
+                                <span class="control-label col-md-2">For Month</span>
+                                <div class="col-md-10">
+
+                                    <input type="date" id="DEDUCTIONForMonth" class="form-control" />
+
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Emp_DEDUCTION.FirstOrDefault().DEDUCTION_MAST_Id, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.DropDownList("DEDUCTION_MAST_Id", null, htmlAttributes: new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Emp_DEDUCTION.FirstOrDefault().DEDUCTION_MAST_Id, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+
+
+
+
+
+
+                            <div class="form-group">
+                                @Html.LabelFor(model =>model.Emp_DEDUCTION.FirstOrDefault().DED_AMOUNT, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    <input id=DED_AMOUNT type="number" class="form-control" required />
+
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="col-md-offset-2 col-md-10">
+                                    <input type="submit" value="Save" class="btn btn-success" onclick="Adddeduction()" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="card">
+                        <div id="DivDEDUCTIONList"></div>
+                    </div>
+                </div>
+
+
+                <div class="tab-pane fade " id="Vacations" role="tabpanel" aria-labelledby="Vacations">
+                   
+                        <div id="DivLEAVE_worthy"></div>
+
+                   
+                    <br />
+                    <div id="CrateVacations">
+                    </div>
+                    <br />
+                    <div id="VacationsList">
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="Bank" role="tabpanel" aria-labelledby="Bank">
+                    <div class="card">
+                        <div id="DivBank"></div>
+
+                    </div>
+                    <br />
+
+
+                    <div id="BankList">
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="Family" role="tabpanel" aria-labelledby="Family">
+                    <div id="DivFamily"></div>
+                </div>
+
+                <div class="tab-pane fade" id="Resignation" aria-labelledby="Resignation">
+                    <div id="DivResignation"></div>
+                </div>
+                <div class="tab-pane fade" id="Covenant" aria-labelledby="Covenant">
+                    <div id="DivCovenant"></div>
+                </div>
+                <div class="tab-pane fade" id="Payslips" aria-labelledby="Payslips">
+                    <div id="DivPayslips"></div>
+                </div>
+
+                <div class="tab-pane fade" id="Documents" aria-labelledby="Documents">
+                    <div id="DivAttach"></div>
+                </div>
+
+                <div class="tab-pane fade " id="EmpPrint"  aria-labelledby="EmpPrint">
+
+
+
+                    <div id="DivEmpPrint"></div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <br />
+</div>
+    <link rel="shortcut icon" href="~/assets/media/logos/favicon.ico" />
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/assets/js/pages/crud/forms/widgets/bootstrap-select.js"></script>
+
+
+    <script>
+        $(document).ready(function () {
+            try
+            {
+                GetEmpPrint();
+                Load_EmpEdit();
+                GetPayslip();
+                GetEmployment();
+         
+                GetPrivileges();
+                GetDeduction();
+                Get_LEAVE_worthy();
+                Get_Create_worthy();
+                GetVacationsList();
+                GetBankLCreate();
+                GetBankList();
+                LoadFamily();
+                GetResignation();
+                GetCovenant();
+                GetEmpAttach();
+             
+            }
+            catch(e)
+            {
+                alert(e);
+            }
+        })
+    
+    </script>
+<script>
+    function GetEmployment()
+    {
+        var EMPID = document.getElementById("EMPID").value;
+        var Url = '@Url.Action("GetEmployment", "EMPLOYEMENTs")';
+        $.getJSON(Url, { EMPID }, function (result) {
+
+            TbEmployment(result);
+
+        }
+
+        );
+
+    }
+
+
+    function GetPrivileges() {
+        var EMPID = document.getElementById("EMPID").value;
+        var Url = '@Url.Action("GetEmpPrivilege", "Emp_Privilege_Master")';
+        $.getJSON(Url, { EMPID }, function (result) {
+
+            TbPrivileges(result);
+
+        }
+
+        );
+
+    }
+
+    function GetDeduction() {
+        var EMPID = document.getElementById("EMPID").value;
+        var Url = '@Url.Action("GetEmpDEDUCTION", "Emp_DEDUCTION")';
+        $.getJSON(Url, { EMPID }, function (result) {
+
+            TbDeduction(result);
+
+        }
+
+        );
+
+    }
+    function Get_LEAVE_worthy() {
+        var EMPID = document.getElementById("EMPID").value;
+        var Url = '@Url.Action("Get_LEAVE_worthy", "LEAVE_PROCESS")';
+        $.getJSON(Url, { EMPID }, function (result) {
+
+            TbLEAVE_worthy(result);
+
+        }
+
+        );
+
+    }
+    function Get_Create_worthy() {
+        var EMPID = document.getElementById("EMPID").value;
+        var Url = '@Url.Action("Create", "LEAVE_PROCESS")';
+        $.get(Url, { EMPID }).done(function (result)
+        {
+
+            $("#CrateVacations").empty();
+            $("#CrateVacations").append(result);
+
+
+        }
+
+        );
+
+    }
+    function GetVacationsList() {
+        var EMPID = document.getElementById("EMPID").value;
+        var url = '@Url.Action("Index", "LEAVE_PROCESS")';
+        var Result = $.get(url, { EMPID });
+        Result.done(function (data) {
+            $("#VacationsList").empty();
+            $("#VacationsList").append(data);
+
+        });
+
+    }
+    function GetEmpAttach() {
+        var EMPID = document.getElementById("EMPID").value;
+        var url = '@Url.Action("Index", "Employe_Info_Attach")';
+        var Result = $.get(url, {id: EMPID });
+        Result.done(function (data) {
+            $("#DivAttach").empty();
+            $("#DivAttach").append(data);
+
+        });
+
+    }
+    function GetBankLCreate() {
+        var EMPID = document.getElementById("EMPID").value;
+        var url = '@Url.Action("Create", "EMP_BANK_ACCOUNT")';
+        var Result = $.get(url);
+        Result.done(function (data) {
+            $("#DivBank").empty();
+            $("#DivBank").append(data);
+
+        });
+
+    }
+    function GetBankList() {
+        var EMPID = document.getElementById("EMPID").value;
+        var url = '@Url.Action("Index", "EMP_BANK_ACCOUNT")';
+        var Result = $.get(url, { EmpId:EMPID });
+        Result.done(function (data) {
+            $("#BankList").empty();
+            $("#BankList").append(data);
+
+        });
+
+    }
+    function GetResignation() {
+        var EMPID = document.getElementById("EMPID").value;
+        var url = '@Url.Action("Index", "EMP_RESIGNATION")';
+        var Result = $.get(url, { EmpId: EMPID });
+        Result.done(function (data) {
+            $("#DivResignation").empty();
+            $("#DivResignation").append(data);
+
+        });
+
+    }
+
+
+    function GetCovenant() {
+        var EMPID = document.getElementById("EMPID").value;
+            var url = '@Url.Action("Index", "CovenantMasters")';
+            var Result = $.get(url, { EmpId: EMPID });
+            Result.done(function (data) {
+                $("#DivCovenant").empty();
+                $("#DivCovenant").append(data);
+
+            });
+
+        }
+
+    function GetEmpPrint() {
+        var EmpId = document.getElementById("EMPID").value;
+        var url = '@Url.Action("EmpPrint")';
+        var Result = $.get(url, { EmpId: EmpId });
+        Result.done(function (data) {
+            $("#DivEmpPrint").empty();
+            $("#DivEmpPrint").append(data);
+
+        });
+
+    }
+
+    function GetPayslip() {
+        var EmpId = document.getElementById("EMPID").value;
+        var url = '@Url.Action("Payslips")';
+        var Result = $.get(url, { EmpId: EmpId });
+        Result.done(function (data) {
+            $("#DivPayslips").empty();
+            $("#DivPayslips").append(data);
+
+        });
+
+    }
+
+</script>
+    <script>
+
+        function AddEmployment() {
+            try {
+
+                var JOB_DESCRIPTION_ID = document.getElementById("Employement_JOB_DESCRIPTION_ID").value;
+                var DEPT_ID = document.getElementById("Employement_DEPT_ID").value;
+                var EMPLOYMENT_DATE = document.getElementById("Employement_EMPLOYMENT_DATE").value;
+                var EMPID = document.getElementById("EMPID").value;
+                var Url = '@Url.Action("AddEmployment", "EMPLOYEMENTs")';
+                $.getJSON(Url, { JOB_DESCRIPTION_ID, DEPT_ID, EMPLOYMENT_DATE, EMPID }, function (result) {
+
+                    TbEmployment(result);
+
+                }
+
+                );
+
+            }
+            catch (e) {
+                alert(e);
+            }
+
+        }
+        
+        function TbEmployment(data) {
+            try {
+
+                var html = "";
+                html += "<table  class='table table-striped'> <thead> <tr>";
+
+                html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Employe.FIRSTNAME)  </th>';
+                html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Employe.EMPLOYEE_NO)  </th>';
+                html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().DEPT_ID) </th>';
+                html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().JOB_DESCRIPTION.JOB_TITLE)  </th>';
+                html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().EMPLOYMENT_DATE) </th>';
+                html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().IS_USED) </th>';
+                html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().EMPLOYMENT_STATUS_ID)  </th>';
+                html += '<th>  </th>';
+
+                html += " </tr> </thead>";
+                html += "<tbody>";
+                $.each(data, function (key, v) {
+
+                    html += "<tr>";
+                    html += "<td>" + v.FIRSTNAME + "</td>";
+                    html += "<td>" + v.EMPLOYEE_NO + "</td>";
+                    html += "<td>" + v.Department_Name_Eng + "</td>";
+                    html += "<td>" + v.JOB_TITLE + "</td>";
+                    html += "<td>" + moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD") + "</td>";
+                    html += "<td>" + v.IS_USED + "</td>";
+                    html += "<td>" + v.EMPSTATUSNAME + "</td>";
+                    html += "<td><button onclick=DeleteEmployment(" + v.EMPLOYEMENT_ID + ") class='btn btn-danger'>Delete</button></td>";
+                    html += "</tr>";
+                }
+                );
+
+
+                html += "</tbody></table>";
+                $("#DivEmploymentList").empty();
+                $("#DivEmploymentList").append(html);
+               // $('#tbEmploymentList').DataTable({
+               //     scrollY: "100%",
+               //     scrollX: true,
+               //     scrollCollapse: true,
+               //     paging: false,
+               //     fixedColumns: {
+
+               //         rightColumns: 1
+               //     },
+
+
+
+
+               //     dom: 'Bfrtip',
+               //     buttons: [
+               //'copy', 'print'
+               //     ]
+               // });
+
+
+
+
+            }
+            catch (e) {
+                alert('employment');
+            }
+        }
+
+    </script>
+
+@Html.Partial("_EmpJs")
+@*Privileges*@
+<script>
+   
+
+    function TbPrivileges(data) {
+        try {
+
+            var html = "";
+            html += "<table class='table table-striped'  id='tbPrivilegesList'> <thead> <tr>";
+
+            html += '<th> @Html.DisplayNameFor(model => model.Emp_Privilege_Master.FirstOrDefault().PRIVILEGE_ID)  </th>';
+            html += '<th> Privilege AMOUNT </th>';
+            html += '<th> Operation Type </th>';
+            html += '<th> For Month </th>';
+            html += '<th> For Year </th>';
+            html += '<th> Note </th>';
+       
+            html += " </tr> </thead>";
+            html += "<tbody>";
+            var Total = 0.0;
+            $.each(data, function (key, v) {
+
+                html += "<tr>";
+                html += "<td>" + v.PRIVILEGE_NAME + "</td>";
+                html += "<td>" + v.Privilege_AMOUNT.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
+                html += "<td>" + v.opertationType + "</td>";
+                html += "<td>" + v.ForMonth + "</td>";
+                html += "<td>" + v.ForYear + "</td>";
+                html += "<td>" + v.Emp_Privilege_Temp_Note + "</td>";
+                html += "</tr>";
+                Total += v.Privilege_AMOUNT;
+            }
+            );
+            html += " <tfoot>";
+            html += "<tr>";
+            html += "<td><span class='class=text-info h3 bold'>Total</span></td>";
+            html += "<td><span class='class=text-info h4 bold'>" + Total.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</span></td>";
+            html +="</tr></tfoot>";
+
+            html += "</tbody></table>";
+            $("#DivPrivilegesList").empty();
+            $("#DivPrivilegesList").append(html);
+           // $('#tbPrivilegesList').DataTable({
+           //     //scrollY: "600px",
+           //     //scrollX: true,
+           //     //scrollCollapse: true,
+           //     //paging: false,
+           //     //fixedColumns: {
+
+           //     //    rightColumns: 1
+           //     //},
+
+
+
+
+           //     dom: 'Bfrtip',
+           //     buttons: [
+           //'copy', 'print'
+           //     ]
+           // });
+
+
+
+
+        }
+        catch (e) {
+            alert('pre');
+        }
+    }
+
+
+
+    function TbLEAVE_worthy(data) {
+        try {
+
+            var html = "";
+            html += "<table class='table table-bordered text-center  ' id='tbLEAVEworthy' > <thead> <tr>";
+            html += '<th>Carry Forward Days</th>';
+            html += '<th>Annual Leave for Current Year</th>';
+            html += '<th>Total Days Available</th>';
+            html += '<th>Leave Taken to Date</th>';
+            html += '<th>Remaining Days</th>';
+
+
+            html += " </tr> </thead>";
+            html += "<tbody>";
+            $.each(data, function (key, v) {
+                
+                html += "<tr>";
+                html += "<td>" + v.ForwardDays + "</td>";
+                html += "<td>" + v.AnnualBalance + "</td>";
+                html += "<td>" + v.worthydays + "</td>";
+                html += "<td>" + v.Taken_Days + "</td>";
+                html += "<td>" + v.TotalRemainingDays + "</td>";
+             
+                html += "</tr>";
+            }
+            );
+
+
+            html += "</tbody></table>";
+            $("#DivLEAVE_worthy").empty();
+            $("#DivLEAVE_worthy").append(html);
+           // $('#tbLEAVEworthy').DataTable({
+           //     //scrollY: "600px",
+           //     //scrollX: true,
+           //     //scrollCollapse: true,
+           //     //paging: false,
+           //     //fixedColumns: {
+
+           //     //    rightColumns: 1
+           //     //},
+
+
+
+
+           //     dom: 'Bfrtip',
+           //     buttons: [
+           //'copy', 'print'
+           //     ]
+           // });
+
+
+
+
+        }
+        catch (e) {
+            alert(e);
+        }
+    }
+</script>
+
+
+@*Deductions*@
+<script>
+    function Adddeduction() {
+        try {
+
+            var DEDUCTION_MAST_Id = document.getElementById("DEDUCTION_MAST_Id").value;
+            var DED_AMOUNT = document.getElementById("DED_AMOUNT").value;
+            var EMPID = document.getElementById("EMPID").value;
+            var DEDUCTIONType = document.getElementById("DEDUCTIONType").value;
+            var DEDUCTIONForMonth = document.getElementById("DEDUCTIONForMonth").value
+            var Url = '@Url.Action("AddEmpDEDUCTION", "Emp_DEDUCTION")';
+            $.getJSON(Url, { DEDUCTION_MAST_Id, DED_AMOUNT, EMPID, DEDUCTIONType, DEDUCTIONForMonth }, function (result) {
+
+                TbDeduction(result);
+
+            }
+
+            );
+
+        }
+        catch (e) {
+            alert(e);
+        }
+
+    }
+
+    function TbDeduction(data) {
+        try {
+
+            var html = "";
+            html += "<table class='table table-striped' id='tbDEDUCTIONList'> <thead> <tr>";
+
+            html += '<th> @Html.DisplayNameFor(model => model.Emp_DEDUCTION.FirstOrDefault().DEDUCTION_MAST_Id)  </th>';
+            html += '<th> Deduction AMOUNT </th>';
+            html += '<th>  For Month </th>';
+            html += '<th>  For Year </th>';
+
+            html += " </tr> </thead>";
+            html += "<tbody>";
+            var Total = 0.0;
+            $.each(data, function (key, v) {
+
+                html += "<tr>";
+                html += "<td>" + v.DEDUCTION_MAST_NAME + "</td>";
+            
+                html += "<td>" + v.DED_AMOUNT.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
+                html += "<td>" + v.For_Month + "</td>";
+                html += "<td>" + v.For_year + "</td>";
+
+                html += "</tr>";
+                Total += v.DED_AMOUNT;
+            }
+            );
+            html += " <tfoot>";
+            html += "<tr>";
+            html += "<td><span class='class=text-info h3 bold'>Total</span></td>";
+            html += "<td><span class='class=text-info h4 bold'>" + Total.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</span></td>";
+            html += "</tr></tfoot>";
+
+            html += "</tbody></table>";
+            $("#DivDEDUCTIONList").empty();
+            $("#DivDEDUCTIONList").append(html);
+           // $('#tbDEDUCTIONList').DataTable({
+           //     //scrollY: "600px",
+           //     //scrollX: true,
+           //     //scrollCollapse: true,
+           //     //paging: false,
+           //     //fixedColumns: {
+
+           //     //    rightColumns: 1
+           //     //},
+
+
+
+
+           //     dom: 'Bfrtip',
+           //     buttons: [
+           //'copy', 'print'
+           //     ]
+           // });
+
+
+
+
+        }
+        catch (e) {
+            alert('deduc');
+        }
+    }
+
+
+    function DeleteEmployment(EMPLOYEMENT_ID)
+    {
+        try
+        {
+            var EmpId = document.getElementById("EMPID").value;
+            var r = confirm("Are you sure to delete !");
+            if (r == true) {
+                StartLoader();
+                var Url = '@Url.Action("DeleteConfirmed", "EMPLOYEMENTs")';
+                $.getJSON(Url, { id: EMPLOYEMENT_ID, EMPID: EmpId }, function (result) {
+
+                    TbEmployment(result);
+                    EndLoader();
+                }
+
+                );
+            }
+        }
+        catch(ex)
+        {
+            EndLoader();
+        }
+    }
+   
+</script>

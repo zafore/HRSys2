@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="33040cbc79f74b8eba66d6ef700a4f73" Name="Diagram1" ZoomLevel="100">
+        <EntityTypeShape EntityType="saudicor_HRModel.LeaveOpenBalance" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.UserLog" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.C__MigrationHistory" Width="1.5" PointX="0.75" PointY="3.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Application_Level_Assigned" Width="1.5" PointX="7.5" PointY="91.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Application_Levels" Width="1.5" PointX="12.75" PointY="110.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Application_Requirement" Width="1.5" PointX="15" PointY="108.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Application_Requirement_Details" Width="1.5" PointX="17.25" PointY="113.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.ApplicationProcuderDetail" Width="1.5" PointX="17.25" PointY="109.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Application" Width="1.5" PointX="7.5" PointY="111.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Archives_master" Width="1.5" PointX="10.5" PointY="108" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AspNetRole" Width="1.5" PointX="8.25" PointY="108.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AspNetUserClaim" Width="1.5" PointX="7.5" PointY="117.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AspNetUserLogin" Width="1.5" PointX="7.5" PointY="132.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AspNetUserRole" Width="1.5" PointX="10.5" PointY="112.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AspNetUser" Width="1.5" PointX="5.25" PointY="110.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AttachmentDetail" Width="1.5" PointX="7.5" PointY="99.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AttachmentMaster" Width="1.5" PointX="5.25" PointY="128.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AttachmentsType" Width="1.5" PointX="6" PointY="87.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.BANK_ACCOUNT" Width="1.5" PointX="5.25" PointY="82.25" />
+        <EntityTypeShape EntityType="saudicor_HRModel.BANK_ACCOUNT_TYPES" Width="1.5" PointX="3" PointY="94.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.BANK_BRANCHS" Width="1.5" PointX="3" PointY="92.125" />
+        <EntityTypeShape EntityType="saudicor_HRModel.BANK" Width="1.5" PointX="3" PointY="67.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.BLOODTYPE" Width="1.5" PointX="2.75" PointY="3.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.CERTIFICATE_TYPE" Width="1.5" PointX="8.25" PointY="62.125" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Check_List_Details" Width="1.5" PointX="4.75" PointY="0.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.City" Width="1.5" PointX="4.75" PointY="3.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.COMPANYPROFILE" Width="1.5" PointX="6" PointY="53.125" />
+        <EntityTypeShape EntityType="saudicor_HRModel.CONFIRMED_SALARIES" Width="1.5" PointX="17.75" PointY="85.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.COURSE_DETAILS" Width="1.5" PointX="8.25" PointY="56.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.COURSE_NAME" Width="1.5" PointX="6" PointY="65.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.CovenantMaster" Width="1.5" PointX="19" PointY="78.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.CovenantType" Width="1.5" PointX="16.75" PointY="96.25" />
+        <EntityTypeShape EntityType="saudicor_HRModel.CURRENCY" Width="1.5" PointX="16.75" PointY="67.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.DEDUCTION_MAST" Width="1.5" PointX="8.25" PointY="88.125" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Department" Width="1.5" PointX="6" PointY="60.25" />
+        <EntityTypeShape EntityType="saudicor_HRModel.DepManager" Width="1.5" PointX="5.25" PointY="74.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.DisplayLink" Width="1.5" PointX="12.75" PointY="123" />
+        <EntityTypeShape EntityType="saudicor_HRModel.DIVISION" Width="1.5" PointX="3.75" PointY="60.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_BANK_ACCOUNT" Width="1.5" PointX="5.25" PointY="69.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_CERTIFICATE" Width="1.5" PointX="14.25" PointY="77.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_COURSE" Width="1.5" PointX="10.5" PointY="84.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Emp_DEDUCTION" Width="1.5" PointX="10.5" PointY="93.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Emp_DEDUCTION_Temp" Width="1.5" PointX="10.5" PointY="102.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Emp_Dep_Section" Width="1.5" PointX="6.75" PointY="0.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_LOANS" Width="1.5" PointX="15.5" PointY="82.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Emp_Policy" Width="1.5" PointX="0.75" PointY="6.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Emp_Privilege_Master" Width="1.5" PointX="10.5" PointY="88.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Emp_Privilege_Temp" Width="1.5" PointX="7.5" PointY="135" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_RESIGNATION" Width="1.5" PointX="15" PointY="100.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_SALARY_PROCESS" Width="1.5" PointX="13.5" PointY="73" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Employe" Width="1.5" PointX="3" PointY="70.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Employe_Info_Attach" Width="1.5" PointX="8.25" PointY="83.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMPLOYEMENT" Width="1.5" PointX="8.25" PointY="76.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMPLOYMENT_HISTORY" Width="1.5" PointX="16.5" PointY="71.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EmpManager" Width="1.5" PointX="5.25" PointY="140" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMPSTATU" Width="1.5" PointX="2.75" PointY="6.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Error_message" Width="1.5" PointX="6.75" PointY="4.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Family_Members" Width="1.5" PointX="6" PointY="77.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.GENDER" Width="1.5" PointX="0.75" PointY="78.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Grade" Width="1.5" PointX="0.75" PointY="86.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.GRADE_LEVEL" Width="1.5" PointX="6" PointY="47.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Installment" Width="1.5" PointX="12.75" PointY="99.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Insurance" Width="1.5" PointX="9" PointY="65.25" />
+        <EntityTypeShape EntityType="saudicor_HRModel.InsuranceDetail" Width="1.5" PointX="11.25" PointY="77.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.JOB_DESCRIPTION" Width="1.5" PointX="6" PointY="103.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.JOB_TITLE" Width="1.5" PointX="4.75" PointY="7.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.JobTitle" Width="1.5" PointX="6.75" PointY="7.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.LEAVE_PROCESS" Width="1.5" PointX="13.25" PointY="83" />
+        <EntityTypeShape EntityType="saudicor_HRModel.LEAVE_TYPE" Width="1.5" PointX="11" PointY="61.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.LEVEL_PRIVILEGES" Width="1.5" PointX="6" PointY="44.25" />
+        <EntityTypeShape EntityType="saudicor_HRModel.LOANS_TYPE" Width="1.5" PointX="13.25" PointY="66.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Manager_Types" Width="1.5" PointX="8.75" PointY="0.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Marital_status" Width="1.5" PointX="8.75" PointY="3.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.MINISTRYCARDTYPE" Width="1.5" PointX="0.75" PointY="71.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Nationality" Width="1.5" PointX="0.75" PointY="81.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Notification" Width="1.5" PointX="11.25" PointY="72.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.NotificationApp" Width="1.5" PointX="9" PointY="68.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Notifier" Width="1.5" PointX="16.5" PointY="76.25" />
+        <EntityTypeShape EntityType="saudicor_HRModel.office" Width="1.5" PointX="1.5" PointY="64.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.PRIVILEGE_AMOUNT" Width="1.5" PointX="8.25" PointY="51.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.PROCESSSTATU" Width="1.5" PointX="8.75" PointY="6.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.RelativeType" Width="1.5" PointX="3.75" PointY="89.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Religion" Width="1.5" PointX="0.75" PointY="84" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Request" Width="1.5" PointX="12.75" PointY="94" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Request_Details" Width="1.5" PointX="19.5" PointY="101.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Request_Details_Attach" Width="1.5" PointX="21.75" PointY="101.25" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Request_Details_Status" Width="1.5" PointX="12.75" PointY="90.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Request_Level" Width="1.5" PointX="15" PointY="90.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Request_Level_Assigned" Width="1.5" PointX="20.25" PointY="85.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Request_Status" Width="1.5" PointX="10.5" PointY="98" />
+        <EntityTypeShape EntityType="saudicor_HRModel.SALARY_PROCESS" Width="1.5" PointX="11.25" PointY="69.125" />
+        <EntityTypeShape EntityType="saudicor_HRModel.SALARY_PROCESS_TYPE" Width="1.5" PointX="8.75" PointY="9.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.SalaryProcessDetail" Width="1.5" PointX="12.75" PointY="103.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Section" Width="1.5" PointX="5.25" PointY="118.25" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Shared_Table" Width="1.5" PointX="12.75" PointY="119.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Social_status" Width="1.5" PointX="0.75" PointY="74" />
+        <EntityTypeShape EntityType="saudicor_HRModel.StructureManager" Width="1.5" PointX="8.25" PointY="71.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.SubstitutionalEmp" Width="1.5" PointX="5.25" PointY="92.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.sysdiagram" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.TbExpense" Width="1.5" PointX="15" PointY="105.125" />
+        <EntityTypeShape EntityType="saudicor_HRModel.TbExpenseDetail" Width="1.5" PointX="17.25" PointY="104.125" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Tool" Width="1.5" PointX="12.75" PointY="116.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.TRAINER" Width="1.5" PointX="3.75" PointY="55.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.UNIT" Width="1.5" PointX="3.75" PointY="104.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.USERACCOUNT" Width="1.5" PointX="1.5" PointY="58.25" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Vat" Width="1.5" PointX="15" PointY="116" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Level_Assigned_Application_Level_Assigned" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Level_Assigned_Application_Levels" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Level_Assigned_AspNetUsers" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Level_Assigned_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Levels_Applications1" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Levels_Archives_master" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Requirement_Application_Levels" />
+        <AssociationConnector Association="saudicor_HRModel.FK_ApplicationProcuderDetail_Application_Levels" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Level_Application_Levels" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Requirement_Applications1" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Requirement_Archives_master" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Requirement_Details_Application_Requirement" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Requirement_DisplayLink" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Requirement_Shared_Table" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Application_Requirement_Tools" />
+        <AssociationConnector Association="saudicor_HRModel.FK_ApplicationProcuderDetail_Application_Requirement" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Details_Application_Requirement" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Details_Attach_Application_Requirement" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Details_Application_Requirement_Details" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Applications_AspNetUsers" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Applications_Department" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Applications_Section" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Applications" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Archives_master_AspNetUsers" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Archives_master_Department" />
+        <AssociationConnector Association="saudicor_HRModel.FK_AspNetUserRoles_AspNetRoles" />
+        <AssociationConnector Association="saudicor_HRModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="saudicor_HRModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="saudicor_HRModel.FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="saudicor_HRModel.FK_AspNetUsers_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Emp_DEDUCTION_AspNetUsers" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Emp_Privilege_Master_AspNetUsers" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Emp_Privilege_Temp_AspNetUsers" />
+        <AssociationConnector Association="saudicor_HRModel.FK_AttachmentDetail_AttachmentMaster" />
+        <AssociationConnector Association="saudicor_HRModel.FK_AttachmentDetail_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_AttachmentMaster_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_RESIGNATION_AttachmentMaster" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Employe_Info_Attach_AttachmentsType" />
+        <AssociationConnector Association="saudicor_HRModel.FK_BANK_ACCOUNT_BANK_ACCOUNT_TYPES" />
+        <AssociationConnector Association="saudicor_HRModel.FK_BANK_ACCOUNT_BANK_BRANCHS" />
+        <AssociationConnector Association="saudicor_HRModel.FK_BANK_ACCOUNT_BANKS" />
+        <AssociationConnector Association="saudicor_HRModel.FK_BANK_ACCOUNT_COMPANYPROFILE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_BANK_ACCOUNT_EMPINFO" />
+        <AssociationConnector Association="saudicor_HRModel.FK_BANK_ACCOUNT_USERACCOUNT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_BANK_ACCOUNT_TYPES_COMPANYPROFILE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_BANK_BRANCHS_BANKS" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_BANKS" />
+        <AssociationConnector Association="saudicor_HRModel.FK_CERTIFICATE_TYPE_COMPANYPROFILE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_COURSE_DETAILS_COMPANYPROFILE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_CURRENCY_COMPANYPROFILE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_DIVISION_COMPANYPROFILE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_CERTIFICATE_COMPANYPROFILE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_GRADE_LEVEL_COMPANYPROFILE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_PRIVILEGE_AMOUNT_COMPANYPROFILE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_COMPANYPROFILE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_CONFIRMED_SALARIES_Emp_DEDUCTION" />
+        <AssociationConnector Association="saudicor_HRModel.FK_CONFIRMED_SALARIES_Emp_Privilege_Master" />
+        <AssociationConnector Association="saudicor_HRModel.FK_CONFIRMED_SALARIES_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_CONFIRMED_SALARIES_SALARY_PROCESS" />
+        <AssociationConnector Association="saudicor_HRModel.FK_COURSE_DETAILS_COURSE_NAME" />
+        <AssociationConnector Association="saudicor_HRModel.FK_COURSE_DETAILS_TRAINERS" />
+        <AssociationConnector Association="saudicor_HRModel.FK_COURSE_DETAILS_USERACCOUNT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_COURSE_DETAILS_USERACCOUNT1" />
+        <AssociationConnector Association="saudicor_HRModel.FK_CovenantMaster_CovenantType" />
+        <AssociationConnector Association="saudicor_HRModel.FK_CovenantMaster_Currency" />
+        <AssociationConnector Association="saudicor_HRModel.FK_CovenantMaster_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_CovenantMaster_Employe1" />
+        <AssociationConnector Association="saudicor_HRModel.FK_CovenantMaster_Request" />
+        <AssociationConnector Association="saudicor_HRModel.FK_TbExpenseDetails_CURRENCY" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Emp_DEDUCTION_DEDUCTION_MAST" />
+        <AssociationConnector Association="saudicor_HRModel.FK_SalaryProcessDetails_DEDUCTION_MAST" />
+        <AssociationConnector Association="saudicor_HRModel.FK_DEPARTMENT_DIVISION" />
+        <AssociationConnector Association="saudicor_HRModel.FK_DepManager_Department" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYEMENT_DEPARTMENT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_JOB_DESCRIPTION_DEPARTMENT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Section_DEPARTMENT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_Department" />
+        <AssociationConnector Association="saudicor_HRModel.FK_UNITS_DEPARTMENT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_DepManager_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_DIVISION_office" />
+        <AssociationConnector Association="saudicor_HRModel.FK_DIVISION_USERACCOUNT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_JOB_DESCRIPTION_DIVISION" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_DIVISION" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_CERTIFICATE_EMPINFO" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_COURSE_EMPLOYEMENT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Emp_DEDUCTION_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Installment_Emp_DEDUCTION" />
+        <AssociationConnector Association="saudicor_HRModel.FK_SalaryProcessDetails_Emp_DEDUCTION" />
+        <AssociationConnector Association="saudicor_HRModel.FK_SalaryProcessDetails_Emp_DEDUCTION_Temp" />
+        <AssociationConnector Association="saudicor_HRModel.FK_SalaryProcessDetails_SalaryProcessDetails" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_LOANS_EMPLOYEMENT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_LOANS_EMPLOYEMENT1" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_LOANS_LOANS_TYPE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Emp_Privilege_Master_Emp_Privilege_Master" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Emp_Privilege_Master_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_SalaryProcessDetails_Emp_Privilege_Master" />
+        <AssociationConnector Association="saudicor_HRModel.FK_SalaryProcessDetails_Emp_Privilege_Temp" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_RESIGNATION_EMPLOYEMENT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_RESIGNATION_Request" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_SALARY_PROCESS_EMPLOYEMENT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMP_SALARY_PROCESS_SALARY_PROCESS" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPINFO_GENDER" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPINFO_MINISTRYCARDTYPE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPINFO_Religion" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPINFO_Social_status" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Employe_Grade" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Employe_Info_Attach_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Employe_Nationality" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYEMENT_EMPINFO" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_EMPINFO" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EmpManager_1" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EmpManager_2" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EmpManager_3" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EmpManager_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_InsuranceDetails_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_LEAVE_PROCESS_EMPINFO" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Notification_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Notifier_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Emp" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_EMPINFO" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Level_EMPINFO" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Level_EMPINFO1" />
+        <AssociationConnector Association="saudicor_HRModel.FK_SalaryProcessDetails_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_CrUserId" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_ManagerId" />
+        <AssociationConnector Association="saudicor_HRModel.FK_SubstitutionalEmp_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_SubstitutionalEmp_EmployeTo" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYEMENT_GRADE_LEVEL" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYEMENT_GRADE_LEVEL1" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYEMENT_JOB_DESCRIPTION" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_EMPLOYEMENT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_GRADE_LEVEL" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_JOB_DESCRIPTION" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_USERACCOUNT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Family_Members_GENDER" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Family_Members_RelativeType" />
+        <AssociationConnector Association="saudicor_HRModel.FK_InsuranceDetails_Family_Members" />
+        <AssociationConnector Association="saudicor_HRModel.FK_GRADE_LEVEL_USERACCOUNT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_GRADE_LEVEL_USERACCOUNT1" />
+        <AssociationConnector Association="saudicor_HRModel.FK_PRIVILEGE_AMOUNT_GRADE_LEVEL" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Installment_Installment" />
+        <AssociationConnector Association="saudicor_HRModel.FK_InsuranceDetails_Insurance" />
+        <AssociationConnector Association="saudicor_HRModel.FK_JOB_DESCRIPTION_UNITS" />
+        <AssociationConnector Association="saudicor_HRModel.FK_JOB_DESCRIPTION_USERACCOUNT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_LEAVE_PROCESS_LEAVE_PROCESS" />
+        <AssociationConnector Association="saudicor_HRModel.FK_LEAVE_PROCESS_LEAVE_TYPE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_PRIVILEGE_AMOUNT_LEVEL_PRIVILEGES" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Notification_NotificationApp" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Notifier_Notification" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Details_Request" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Level_Request" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Request_Status" />
+        <AssociationConnector Association="saudicor_HRModel.FK_TbExpense_Request" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Details_Attach_Request_Details" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Details_Request_Details" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Details_Request_Level" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Details_Shared_Table" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Details_Attach_Request_Level" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Level_Request_Details_Status" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Request_Level_Assigned_Request_Level" />
+        <AssociationConnector Association="saudicor_HRModel.FK_SalaryProcessDetails_SALARY_PROCESS" />
+        <AssociationConnector Association="saudicor_HRModel.FK_TbExpenseDetails_TbExpense" />
+        <AssociationConnector Association="saudicor_HRModel.FK_TbExpenseDetails_Vat" />
+        <AssociationConnector Association="saudicor_HRModel.FK_TRAINERS_USERACCOUNT" />
+        <AssociationConnector Association="saudicor_HRModel.FK_TRAINERS_USERACCOUNT1" />
+        <EntityTypeShape EntityType="saudicor_HRModel.VacationType" Width="1.5" PointX="0.75" PointY="10.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

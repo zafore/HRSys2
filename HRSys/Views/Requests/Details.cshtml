@@ -1,0 +1,115 @@
+﻿@model HRSys.Models.Request
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Request</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.EmployeID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EmployeID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Request_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Request_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.From_Time)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.From_Time)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.To_Time)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.To_Time)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Request_Note)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Request_Note)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Is_Request_New)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Is_Request_New)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.From_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.From_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.To_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.To_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Is_Request_End)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Is_Request_End)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Request_Process_End_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Request_Process_End_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Attachment.Attachment_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Attachment.Attachment_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Request_Type.Request_Type_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Request_Type.Request_Type_Name)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Request_Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

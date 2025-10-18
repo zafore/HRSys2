@@ -1,0 +1,222 @@
+﻿
+@{ 
+    Layout = null;
+    HRSys.Models.FnEmpInfoEmpId_Result EmpInfo = ViewBag.EmpInfo as HRSys.Models.FnEmpInfoEmpId_Result;
+}
+<div style="text-align:right">
+    
+    <button style="text-align:right" class="btn btn-primary h4" id="btnPrint">Print <i class="flaticon2-print"></i></button></div>
+<div class="col-md-12" id="divEmpPrint">
+    <h3>Personal Information</h3>
+
+    <table class="table table-striped dataTable no-footer" id="tableWithExportOptions" role="grid" aria-describedby="tableWithExportOptions_info">
+        <tbody>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Employee No</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.EMPLOYEE_NO
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Full Name</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+        @EmpInfo.FIRSTNAME @EmpInfo.MIDDLENAME  @EmpInfo.LASTNAME 
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Gender</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.GENDER_Name
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Department</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                  @EmpInfo.DEPT_NAME 
+                </td>
+            </tr>
+
+
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Contact Info</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.Mobile  @EmpInfo.TELEPHONE
+                </td>
+            </tr>
+  
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">ID / Iqama No</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.MINISTRYCARDNO
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">ID / Iqama Expire Date</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.MINISTRYCARDNO_Expire
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Passport No</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.Passport_No
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Passport Expire Date</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.Passport_End_Date
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Nationality</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.Nationality_Name
+                </td>
+            </tr>
+ 
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Insurance</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.POLICY_NO
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Leave Balance</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                @EmpInfo.worthydays
+                </td>
+            </tr>
+            
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Join Date</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.EMPLOYMENT_DATE
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Visa Profession</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.Identity_Profession
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">GOSI No.</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.GOSINo
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">No. of Dependents</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.membersCount
+                </td>
+            </tr>
+
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Bank Account</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                @EmpInfo.Emp_IBAN
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Direct Manager</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                @EmpInfo.Manager_L1
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">2nd Manager</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    @EmpInfo.Manager_L2
+                </td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">3rd Manager</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">@EmpInfo.Manager_L3</td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Work Location</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left"></td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Emergency Contact Name</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left"></td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Emergency Contact Number</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left"></td>
+            </tr>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%">Address</td>
+                <td style="width: 5%">|</td>
+                <td style="width: 70%; text-align: left">
+                    ----
+                </td>
+            </tr>
+        </tbody>
+    </table>
+  </div>
+
+<script type="text/javascript">
+    $(function () {
+        try
+        {
+            $("#btnPrint").click(function () {
+                var EmpInfo = $("#divEmpHeader").html()
+                var contents = $("#divEmpPrint").html();
+                var frame1 = $('<iframe />');
+                frame1[0].name = "frame1";
+                frame1.css({ "position": "absolute", "top": "0" });
+                $("body").append(frame1);
+                var frameDoc = frame1[0].contentWindow ? frame1[0].contentWindow : frame1[0].contentDocument.document ? frame1[0].contentDocument.document : frame1[0].contentDocument;
+                frameDoc.document.open();
+                //Create a new HTML document.
+                frameDoc.document.write('<html><head><title> </title>');
+                frameDoc.document.write('</head><body> <div style="top:0"> <img src="../Imgs/logoNew.png" style="width:20%; " /></div>');
+                //Append the external CSS file.
+               
+           
+                frameDoc.document.write('<link href="../assets/css/style.bundle.css" rel="stylesheet" type="text/css" /><link href="../Content/bootstrap.css" rel="stylesheet" type="text/css" /><link href="../assets/css/themes/layout/brand/dark.css" rel="stylesheet" type="text/css" /> ');
+                //Append the DIV contents.
+                
+                frameDoc.document.write(EmpInfo);
+                frameDoc.document.write(contents);
+                frameDoc.document.write('</body></html>');
+                frameDoc.document.close();
+                setTimeout(function () {
+                    window.frames["frame1"].focus();
+                    window.frames["frame1"].print();
+                    frame1.remove();
+                }, 500);
+            });
+        }
+        catch(ex)
+        {
+            alert(ex);
+        }
+});
+</script>

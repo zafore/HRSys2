@@ -1,0 +1,98 @@
+﻿@model IEnumerable<HRSys.Models.Request>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card">
+ 
+
+    <div class="card-body">
+     
+     
+                <div class="card-body">
+                    <div class="main-content-label mg-b-5">
+                        MY Request
+                    </div>
+
+
+                    <div class="stripe row-border order-column" style="width:100%">
+
+                        <table id="example" class="stripe row-border order-column" style="width:100%">
+                            <thead>
+                                <tr>
+
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Request_Type.Request_Type_Name)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Request_Date)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.From_Time)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.To_Time)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Request_Note)
+                                    </th>
+
+
+
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Is_Request_End)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Request_Process_End_Date)
+                                    </th>
+
+
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Request_Type.Request_Type_Name)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Request_Date)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.From_Time)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.To_Time)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Request_Note)
+                                        </td>
+
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Is_Request_End)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Request_Process_End_Date)
+                                        </td>
+
+
+                                        <td>
+
+                                            @Html.ActionLink("Delete", "Delete", new { id = item.Request_Id })
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+   

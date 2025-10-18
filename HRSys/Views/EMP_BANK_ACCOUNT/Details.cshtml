@@ -1,0 +1,83 @@
+﻿@model HRSys.Models.EMP_BANK_ACCOUNT
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>EMP_BANK_ACCOUNT</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.IS_VALID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IS_VALID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CR_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CR_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CR_USERID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CR_USERID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UP_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UP_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EMP_ACCOUNT_NO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EMP_ACCOUNT_NO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BANK.BANK_NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BANK.BANK_NAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Employe.FIRSTNAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Employe.FIRSTNAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.USERACCOUNT.USERNAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.USERACCOUNT.USERNAME)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.EMP_BANK_ACCOUNT_ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,307 @@
+﻿@model HRSys.Models.SearchTotalReport
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    //IEnumerable<HRSys.Models.Pr_Report_Total_Result> Employee = ViewData["Employee"] as IEnumerable<HRSys.Models.Pr_Report_Total_Result>;
+    IEnumerable<HRSys.BLL.NastedBranch> Branches = ViewData["Branches"] as IEnumerable<HRSys.BLL.NastedBranch>;
+}
+
+@using (Ajax.BeginForm("TotalReport", "Reports", new AjaxOptions { HttpMethod = "POST", InsertionMode = InsertionMode.Replace, UpdateTargetId = "DivEmpList", OnBegin = "Start_Loader()", OnSuccess = "OnSuccess(FN='EmpForm');End_Loader()", OnFailure = "not8();End_Loader()" }, new { id = "EmpForm" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div id="loading" style="display: none;">
+        <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="main-content-label mg-b-5">
+                بحث موظف
+            </div>
+            @*<p class="mg-b-20">It is Very Easy to Customize and it uses in your website apllication.</p>*@
+            <form action="form-validation.html" class="parsley-style-1" id="selectForm2" name="selectForm2" novalidate="" data-select2-id="selectForm2">
+                <div class="">
+                    <div class="row mg-b-20">
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+                            @Html.LabelFor(model => model.EmpNumber, htmlAttributes: new { @class = "" })
+
+                            @Html.EditorFor(model => model.EmpNumber, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.EmpNumber, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            @Html.LabelFor(model => model.EmpName, htmlAttributes: new { @class = "" })
+
+                            @Html.EditorFor(model => model.EmpName, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.EmpName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row mg-b-20">
+
+
+
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+                            <div class="form-group row mb-lg-0">
+                                <label class="col-xl-12 form-label mg-b-5">الاداراة</label>
+                                <div class="col-xl-12">
+                                    <select class="search_test" name="Department_Id" id="Department_Id" required="required">
+                                        <option selected value="0">
+                                            الكل
+                                        </option>
+                                        @if (Branches != null)
+                                        {
+                                            foreach (var item in Branches)
+                                            {
+                                                <optgroup label="@item.Area_Name - @item.Governorate_Name -@item.Branch_Name">
+                                                    @foreach (var Dep in item.DeparmentList)
+                                                    {
+                                                        <option class="hemant" value="@Dep.Department_Id">@Dep.Department_Name</option>
+
+                                                    }
+
+                                                </optgroup>
+
+                                            }
+                                        }
+
+                                    </select>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            @*@Html.LabelFor(model => model.EmpName, htmlAttributes: new { @class = "" })*@
+                            القسم
+                            <div class="col-xl-12" id="SelectSction">
+
+                                <select multiple="multiple" class="group-filter" id="Section_Id" name="Section_Id"></select>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mg-b-20">
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+                            @Html.LabelFor(model => model.Fdate, htmlAttributes: new { @class = "" })
+                         
+                            <div class="input-group ">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="typcn typcn-calendar-outline tx-24 lh--9 op-6"></i>
+                                    </div>
+                                </div><input class="form-control fc-datepicker"  name="Fdate" id="Fdate" placeholder="MM/DD/YYYY" type="text" required="">
+                            </div>
+                            @*@Html.EditorFor(model => model.Fdate, new { htmlAttributes = new { @class = "form-control" } })*@
+                            @Html.ValidationMessageFor(model => model.Fdate, "", new { @class = "text-danger" })
+
+                        </div>
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            @Html.LabelFor(model => model.Tdate, htmlAttributes: new { @class = "" })
+                          
+                            <div class="input-group ">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="typcn typcn-calendar-outline tx-24 lh--9 op-6"></i>
+                                    </div>
+                                </div><input class="form-control fc-datepicker"   name="Tdate" id="Tdate"  placeholder="MM/DD/YYYY" type="text" required="">
+                            </div>
+                            @*@Html.EditorFor(model => model.Tdate, new { htmlAttributes = new { @class = "form-control" } })*@
+                            @Html.ValidationMessageFor(model => model.Tdate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+         
+
+                    <div class="mg-t-30 pull-left">
+                        <button class="btn btn-success pd-x-20" type="button" onclick="GetTotal();Start_Loader()">بحث</button>
+
+                        <input type="reset" value="تنظيف" class="btn btn-main-primary pd-x-20" id="btnClear" />
+
+                
+                    </div>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+
+}
+<br />
+<hr />
+<div id="DivEmpList">
+    @*@Html.Partial("TotalReport", Employee)*@
+</div>
+<div class="col-12">
+    <div class="card mg-b-20">
+        <div class="card-body">
+            <div class="main-content-label mg-b-5">
+                <div id="m_datatable_latest_orders"></div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+                <div id="DivEmpDetails"></div>
+                <script src="~/Scripts/jquery-1.10.2.js"></script>
+<script type="text/javascript">
+
+
+
+
+                    function GetTotal() {
+
+
+
+
+
+                        var FDate = document.getElementById("Fdate").value;
+                        var TDate = document.getElementById("Tdate").value;
+                        var Department_Id = document.getElementById("Department_Id").value;
+                        var EmpName = document.getElementById("EmpName").value;
+                        //var GName = document.getElementById("GName").value;
+                        //var Nationality = document.getElementById("Nationality").value;
+                        //var Super = document.getElementById("<%=ddlSuper.ClientID%>");
+                        //var SuperVal = Super.options[Super.selectedIndex].value;
+
+                        //var Aria = document.getElementById("<%=ddlAriaManager.ClientID%>");
+                        //var AriaVal = Aria.options[Aria.selectedIndex].value;
+
+
+                        //   var Region = document.getElementById("<%=ddlRegion.ClientID%>");
+                        //var RegionVal = Region.options[Region.selectedIndex].value;
+
+
+                        var Detailurl = '@Url.Action("DetailReportBySelect")';
+                        //waitingDialog.show();
+
+                        var EmpId = EmpId;
+                        var act = '@Url.Action("TotalReportJson")';
+                        var Url = act + '?FDate=' + FDate + '&TDate=' + TDate + '&Department_Id=' + Department_Id + '&EmpName=' + EmpName
+                        $.getJSON(Url, function (data) {
+                            var items = [];
+                            var html = '';
+
+                            html += ' <table   class="table text-md-nowrap" id="example1" style="width:100%" >';
+                            html += ' <thead> <tr>  <th>  رقم وظيفي   </th>  <th> الاسم </th>  <th>  مسمي وظيفي   </th>   <th>   الرتبة  </th> <th>   الادارة  </th> <th> الدوام المفترض</th> <th> مجموع الفعلي</th> <th> الرسمي</th> <th> تاخير صباحي</th>   <th> صافي الساعات</th> <th> عدد الايام</th> <th> غياب الايام</th>     </tr> </thead> ';
+                            html += '<tbody>';
+                            $.each(data, function (key, val) {
+
+
+                                html += '<tr>';
+
+                                html += "<td>" + val.Employee_Number + "</td>";
+
+                                html += "<td> <a href='"+Detailurl+"?EmployeeID=" + val.EmployeeID + "&FDate=" + FDate + "&TDate=" + TDate + " ' class='' target='_blank'>" + val.Employee_Name + " </a>  </td>";
+                                html += "<td>" + val.EmpTypeName + "</td>";
+                                html += "<td>" + val.Military_Rank_Name + "</td>";
+                                html += "<td>" + val.Department_Name + "</td>";
+                                html += "<td>" + val.ShiftHours + "</td>";
+                                html += "<td>" + val.Percent_Active + "</td>";
+                                html += "<td>" + val.Percent_OnShift + "</td>";
+                                html += "<td>" + val.Morning_Delay + "</td>";
+                                html += "<td>" + val.Percent_Total + "</td>";
+                                html += "<td>" + val.CountDays + "</td>";
+                                html += "<td>" + val.CountAbsence + "</td>";
+                                html += "</tr>";
+                            });
+                            html += '</tbody>';
+                            html += "</table> ";
+                            $("#m_datatable_latest_orders").empty();
+                            $("#m_datatable_latest_orders").append(html);
+
+                            // waitingDialog.hide();
+                            $('#example1').DataTable({
+                                scrollY: "600px",
+                                scrollX: true,
+                                scrollCollapse: true,
+                                paging: false,
+                                fixedColumns: {
+
+                                    rightColumns: 1
+                                },
+
+
+
+
+                                dom: 'Bfrtip',
+                                buttons: [
+                           //'copy', 'PDF',  'print'
+                                ]
+                            });
+                            End_Loader();
+                        });
+
+
+
+
+                        //}
+                        //    else
+                        //        alert("الرجاء الاختيار بين تاريخين للبحث");
+
+                    }
+</script>
+
+                <script type="text/javascript">
+
+                    $(document).ready(function () {
+                        //Dropdownlist Selectedchange event
+                        $("#Department_Id").change(function () {
+                            $("#Section_Id").remove();
+                            $.ajax({
+
+                                url: '@Url.Action("GetDepartmentWithSections", "Departments")', // we are calling json method
+
+                                dataType: 'json',
+
+                                data: { id: $("#Department_Id").val() },
+                                // here we are get value of selected country and passing same value
+
+
+                                success: function (optgroups) {
+
+
+                                    var $NewSele = $("<select id='Section_Id' name='Section_Id' required></select>");
+                                    $("#SelectSction").html($NewSele);
+                                    var $select = document.getElementById('Section_Id');
+
+                                    $.each(optgroups, function (x, optgroups) {
+                                        var $optgroup = $("<optgroup>", { label: optgroups.Department_Name, id: optgroups.Department_Id });
+                                        $optgroup.appendTo($select);
+
+
+                                        $.each(optgroups.SectionList, function (j, SectionList) {
+                                            if (SectionList.length == 0) {
+                                            }
+                                            else {
+
+
+                                                var $option = $("<option>", { name: Section_Id + j, text: SectionList.Section_Name, value: SectionList.Section_Id });
+                                                $option.appendTo($optgroup);
+                                            }
+                                        });
+
+                                    });
+                                    $("#Section_Id").addClass("group-filter");
+                                    $('.group-filter').multipleSelect({
+                                        filter: true,
+                                        multiple: true
+                                    });
+
+                                },
+                                error: function (ex) {
+                                    //alert('Failed to retrieve states.' + ex);
+                                }
+                            });
+                            return false;
+                        })
+                    });
+                </script>
+
+             

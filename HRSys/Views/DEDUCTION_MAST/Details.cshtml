@@ -1,0 +1,59 @@
+﻿@model HRSys.Models.DEDUCTION_MAST
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>DEDUCTION_MAST</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.DEDUCTION_MAST_NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DEDUCTION_MAST_NAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DEDUCTION_MAST_DESC)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DEDUCTION_MAST_DESC)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DEDUCTION_MAST_STATUS_ID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DEDUCTION_MAST_STATUS_ID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Cr_UserId)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Cr_UserId)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Cr_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Cr_Date)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.DEDUCTION_MAST_Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

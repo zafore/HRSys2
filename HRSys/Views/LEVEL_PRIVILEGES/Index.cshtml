@@ -1,0 +1,52 @@
+﻿@model IEnumerable<HRSys.Models.LEVEL_PRIVILEGES>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+<div class="card">
+    <div class="card-headr">
+            <div class="main-content-label mg-b-5">
+                @Html.ActionLink("Create New", "Create")
+            </div>
+        </div>
+    <div class="card-body">
+
+
+
+
+
+       
+        <table class="table">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.PRIVILEGE_NAME)
+                </th>
+              
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PRIVILEGE_NAME)
+                    </td>
+                    
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { id = item.PRIVILEGE_ID }) |
+           
+                        @Html.ActionLink("Delete", "Delete", new { id = item.PRIVILEGE_ID })
+                    </td>
+                </tr>
+            }
+
+        </table>
+
+        </div>
+    </div>
+

@@ -1,0 +1,237 @@
+﻿@model HRSys.Models.Archives_master
+@using MVCEncrypt;
+@{
+    
+    Layout = null;
+}
+
+<script src="~/BLL/ApplicationRequerment.js"></script>
+<script src="~/BLL/TableRowIndex.js"></script>
+
+
+
+
+<div class="card">
+
+
+    <div class="card-body">
+
+
+        <table class="table table-bordered">
+            <tr class="label-success">
+                <th>
+                    @Html.DisplayNameFor(model => model.Archives_master_Name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Archives_master_Note)
+                </th>
+
+
+                <th>
+                    @Html.DisplayName("Department")
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Cr_Date)
+                </th>
+                <th></th>
+            </tr>
+
+            <tbody>
+                <tr>
+
+                    <td>
+                        @Model.Archives_master_Name
+                    </td>
+                    <td>
+                        @Model.Archives_master_Note
+                    </td>
+                    <td>
+                        @Model.Department.Department_Name_Eng
+                    </td>
+
+                    <td>
+                        @Model.Cr_Date
+                    </td>
+                </tr>
+            </tbody>
+
+
+        </table>
+
+
+
+
+
+      
+            @using (Ajax.BeginForm("Add_AppReq", "Archive_master", new AjaxOptions()
+            {
+                HttpMethod = "POST",
+
+                InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+                UpdateTargetId = "DivmainArchive",
+                OnBegin = "StartLoader();",
+                OnComplete = "EndLoader();"
+                ,
+                OnSuccess = "Done();"
+            }, new { enctype = "multipart/form-data" }))
+            {
+            <input type="hidden" name="Application_Level_Id" value="@ViewBag.Application_Level_Id" />
+                            <!-- Form Name -->
+            <center><h2><b>Archive Requirement To Submit</b></h2></center><br>
+
+                            <!-- Text input-->
+
+            <input type="hidden" name="Archives_master_Id" id="Archives_master_Id" value="@Model.Archives_master_Id" />
+
+            <div class="row ">
+
+
+
+                <!-- Text input-->
+
+                <div class="parsley-input col-md-6" id="fnWrapper">
+                    <label>Tools</label>
+
+                    @*@Html.DropDownList("Nationalities", new SelectList(ViewBag.Nationality_Id, "Nationality_Name_Eng", "Nationality_Name_Eng"))*@
+
+                    @Html.DropDownList("Tools_Id", null, "--Seleect Tool--", new { onchange = "GetDropDownTable();", @class = "form-control" })
+
+                </div>
+                <div class="parsley-input col-md-6" id="fnWrapper">
+
+                    <label>Column Name</label>
+
+                    <input name="Column_Name_Value" placeholder="Column Name" class="form-control" type="text" required>
+                </div>
+            </div>
+
+
+            <div class="row ">
+                <div class="parsley-input col-md-6" id="fnWrapper">
+
+                    <label>Is Required</label>
+
+                    <select id="Is_Required" name="Is_Required" class="form-control">
+                        <option value="True">True</option>
+                        <option value="False">False</option>
+
+                    </select>
+                </div>
+
+                <div class="parsley-input col-md-6" id="fnWrapper">
+                    <label>Select Tables</label>
+
+
+
+                    @Html.DropDownList("Shared_Table_Id", null, "--Select Table--", htmlAttributes: new { @class = "form-control" })
+
+                </div>
+            </div>
+
+
+
+            <div class="row ">
+                <div class="form-group">
+                    <label class="col-md-4 control-label"></label>
+                    <div class="col-md-4">
+                        <br>
+                        <button type="submit" class="btn btn-warning">SUBMIT </button>
+                    </div>
+                </div>
+            </div>
+
+        }
+        <div id="DivRequirment">
+            <table class="table">
+                <tr class="label-primary">
+                    <th>
+                        @Html.DisplayName("Column Name")
+                    </th>
+                    <th>
+                        @Html.DisplayName("Tool")
+                    </th>
+
+
+                    <th>
+                        @Html.DisplayName("Is Required")
+                    </th>
+
+                    <th>
+                        @Html.DisplayName("In Use")
+                    </th>
+                    <th>
+                        Table
+                    </th>
+
+                </tr>
+
+                @foreach (var itemS in Model.Application_Requirement.Where(x => x.In_Start == true))
+            {
+                //Application_Requirement
+                <tr>
+
+                    <td>
+                        @itemS.Column_Name_Value
+                    </td>
+                    <td>
+                        @itemS.Tool.Tool_Name
+                    </td>
+                    <td>
+                        @itemS.Is_Required
+                    </td>
+                    <td>
+                        @if (itemS.Application_Requirement_In_Use)
+                        {
+                            <button id="2" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(@itemS.Application_Requirement_Id);">Disable</button>
+                        }
+                        else
+                        {
+                            <button id="2" class="btn btn-success" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(@itemS.Application_Requirement_Id);">Enable</button>
+
+                        }
+                    </td>
+                    <td>
+
+                        @if (@itemS.Tools_Id == 4 || @itemS.Tools_Id == 6)
+                        {
+                            @*<button type="button" class="btn btn-danger" onclick="AddDropData(@item.Application_Level_Id)" value="@item.Application_Level_Id"  data-assigned-id="@item.Application_Level_Id" >Add Data</button>*@
+                            <button id="1" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="AddDropData(@itemS.Application_Requirement_Id);">Add Data</button>
+
+                        }
+                        @if (@itemS.Tools_Id == 5 || @itemS.Tools_Id == 7)
+                        {
+                            <button id="1" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="AddRequirementData(@itemS.Application_Requirement_Id)">Add Data</button>
+                        }
+
+                    </td>
+                </tr>
+            }
+
+
+            </table>
+        </div>
+        <div id="DivRequirmentDetail"></div>
+    </div>
+</div>
+
+
+<br />
+<br />
+<hr />
+
+
+
+
+
+<script>
+
+    $('#DivSTable :input').attr('disabled', true);
+</script>
+
+@*@section Scripts {
+
+
+
+    }*@
+

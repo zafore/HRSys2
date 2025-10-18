@@ -1,0 +1,121 @@
+﻿@using MVCEncrypt;
+@{
+    ViewBag.Title = "New Request";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="DivNewRequest">
+    <div class="card">
+        <div class="card-header"></div>
+
+        <div class="card-body">
+            @using (Ajax.BeginForm("GetRequestForm", "Requests", new AjaxOptions()
+            {
+                HttpMethod = "Post",
+
+                InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+                UpdateTargetId = "DivNewRequest",
+                OnBegin = "StartLoader();",
+                OnComplete = "EndLoader();"
+            }, new { enctype = "multipart/form-data" }))
+            {
+                <div class="panel panel-primary">
+                   
+                    @*<div class="panel-heading text-center h3">New Request</div>*@
+      
+                    <div class="panel-body">
+                        <div class="form-horizontal">
+                            <div class="form-group" >
+                                <div class="col-md-4 control-label">
+                                    <lable style="text-align:left;font-size:18px;color:red"> New Request</lable>
+                            </div>
+                        </div>
+                                @*<div class="form-group" id="SelectDepList">
+                                    <label class="col-md-4 control-label">Select Department</label>
+                                    <div class="col-md-4 selectContainer">
+                                        <div class="input-group">
+                                            <span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>
+
+
+                                            @Html.DropDownList("Department_Id", null, "Select Department", new { onchange = "GetRequestList();", @class = "form-control" })
+
+                                        </div>
+                                    </div>
+                                </div>*@
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Select Request</label>
+                                    <div class="col-md-4 selectContainer">
+                                        <div class="input-group">
+                                            <span class="input-group-addon"><i class="glyphicon glyphicon-file"></i></span>
+
+
+
+                                            <select class="form-control "  id="ApplicationId" name="ApplicationId" required>
+                                                <option value="">Select Request</option>
+                                            </select>
+                                           
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label"></label>
+                                    <div class="col-md-4 selectContainer">
+                                        <div class="input-group">
+                                            <button type="submit" class="btn btn-warning">Next<span class="glyphicon glyphicon-send"></span></button>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+        }
+            <div class="form-horizontal" id="dvApplication">
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@Html.Partial("_Request")
+<script>
+    $(document).ready(function () {
+        $('#Department_Id').select2({
+            placeholder: "Select",
+            allowClear: true
+        });
+        $('#ApplicationId').select2({
+            placeholder: "Select ",
+            allowClear: true
+        });
+        
+        //$('#Department_Id').select2({
+        //    placeholder: "Select a value",
+        //    data: data
+        //});
+        GetRequestListNew();
+    });
+    function GetRequestListNew() {
+        //var Dep = document.getElementById("Department_Id");
+        //var DepId = Dep.value;
+        var url = '@Url.Action("GetApplicationByDepId", "Requests")';
+        var ApplicationList = $.getJSON(url);
+        ApplicationList.done(function (data) {
+
+            var html = ' ';
+
+            $.each(data, function (id, items) {
+                html += '<option  value="' + items.ApplicationId + ' " >' + items.ApplicationName + '</option>'
+            });
+
+            html += '</select>';
+            $("#ApplicationId").empty();
+            $("#ApplicationId").append(html);
+        });
+
+
+    }
+</script>

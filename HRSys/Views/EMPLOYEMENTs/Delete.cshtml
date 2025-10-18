@@ -1,0 +1,121 @@
+﻿@model HRSys.Models.EMPLOYEMENT
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>EMPLOYEMENT</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.CR_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CR_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CR_USERID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CR_USERID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UPDATE_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UPDATE_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UPDATE_USER)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UPDATE_USER)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IS_USED)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IS_USED)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EMPLOYMENT_STATUS_ID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EMPLOYMENT_STATUS_ID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EMPLOYMENT_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EMPLOYMENT_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DEPARTMENT.DEPT_NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DEPARTMENT.DEPT_NAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Employe.FIRSTNAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Employe.FIRSTNAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GRADE_LEVEL.ACOUNT_NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GRADE_LEVEL.ACOUNT_NAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GRADE_LEVEL1.ACOUNT_NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GRADE_LEVEL1.ACOUNT_NAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.JOB_DESCRIPTION.JOB_TITLE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.JOB_DESCRIPTION.JOB_TITLE)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

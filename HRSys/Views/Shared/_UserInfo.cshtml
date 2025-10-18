@@ -1,0 +1,167 @@
+﻿@{
+
+    Layout = null;
+}
+
+
+<div class="dropdown-menu p-0 m-0 dropdown-menu-right dropdown-menu-anim-up dropdown-menu-lg p-0">
+    <!--begin::Header-->
+    <div class="d-flex align-items-center p-8 rounded-top">
+        <!--begin::Symbol-->
+   
+            @using (Ajax.BeginForm("UpdatePhoto", "Emp", new AjaxOptions()
+            {
+
+
+                InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+
+
+                OnComplete = " GetUserInfo();",
+                OnSuccess = "Done();"
+            }, new { enctype = "multipart/form-data" }))
+            {
+        <input type="file" id="imgupload" name="imgupload" style="display:none"  />
+        <div class="symbol symbol-md bg-light-primary mr-3 flex-shrink-0">
+            <img id="OpenImgUpload"  onclick="openfile()"  alt="" />
+        </div>
+        <button type="submit" name="Submitdata" id="Submitdata" style="display:none"></button>
+        }
+        <script>
+                                                function openfile() {
+                                                    //$('#imgupload').show();
+                                                    $('#imgupload').trigger('click');
+
+                                                }
+                                                document.getElementById("imgupload").onchange = function () {
+                                               
+                                                    $('#Submitdata').trigger('click');
+                                                   
+
+                                                };
+        </script>
+        <!--end::Symbol-->
+        <!--begin::Text-->
+        <div class="text-dark m-0 flex-grow-1 mr-3 font-size-h5"><span id="UserName"></span></div>
+
+        <!--end::Text-->
+    </div>
+    <div class="separator separator-solid"></div>
+    <!--end::Header-->
+    <!--begin::Nav-->
+    <div class="navi navi-spacer-x-0 pt-5">
+        <!--begin::Item-->
+        
+        @*<a href="@Url.Action("Contact", "Emp")" class="navi-item px-8">
+            <div class="navi-link">
+                <div class="navi-icon mr-2">
+                    <i class="flaticon2-calendar-3 text-success"></i>
+                </div>
+                <div class="navi-text">
+                    <div class="font-weight-bold">My Profile</div>
+                    <div class="text-muted">
+                        Contact info
+                        <span class="label label-light-danger label-inline font-weight-bold">update</span>
+                    </div>
+                </div>
+            </div>
+        </a>*@
+
+        <a href="@Url.Action("ResetPassword", "Account")" class="navi-item px-8">
+            <div class="navi-link">
+                <div class="navi-icon mr-2">
+                    <i class="flaticon2-calendar-3 text-success"></i>
+                </div>
+                <div class="navi-text">
+                    <div class="font-weight-bold">Reset Password</div>
+               
+                </div>
+            </div>
+        </a>
+        
+
+        @*<!--end::Item-->
+        <!--begin::Item-->
+        <a href="custom/apps/user/profile-3.html" class="navi-item px-8">
+            <div class="navi-link">
+                <div class="navi-icon mr-2">
+                    <i class="flaticon2-mail text-warning"></i>
+                </div>
+                <div class="navi-text">
+                    <div class="font-weight-bold">My Messages</div>
+                    <div class="text-muted">Inbox and tasks</div>
+                </div>
+            </div>
+        </a>
+        <!--end::Item-->
+        <!--begin::Item-->
+        <a href="custom/apps/user/profile-2.html" class="navi-item px-8">
+            <div class="navi-link">
+                <div class="navi-icon mr-2">
+                    <i class="flaticon2-rocket-1 text-danger"></i>
+                </div>
+                <div class="navi-text">
+                    <div class="font-weight-bold">My Activities</div>
+                    <div class="text-muted">Logs and notifications</div>
+                </div>
+            </div>
+        </a>
+        <!--end::Item-->
+        <!--begin::Item-->
+        <a href="custom/apps/userprofile-1/overview.html" class="navi-item px-8">
+            <div class="navi-link">
+                <div class="navi-icon mr-2">
+                    <i class="flaticon2-hourglass text-primary"></i>
+                </div>
+                <div class="navi-text">
+                    <div class="font-weight-bold">My Tasks</div>
+                    <div class="text-muted">latest tasks and projects</div>
+                </div>
+            </div>
+        </a>
+        <!--end::Item-->
+        <!--begin::Footer-->*@
+        <div class="navi-separator mt-3"></div>
+        <div class="navi-footer px-8 py-5">
+ 
+            <ul class="nav navbar-nav navbar-right">
+                
+                <li>@Html.ActionLink("Logout", "LogOff", "Account", routeValues: null, htmlAttributes: new { id = "loginLink",@class="btn btn-light-primary font-weight-bold" })</li>
+            </ul>
+            @*<a href="custom/user/login-v2.html" target="_blank" class="btn btn-clean font-weight-bold">Upgrade Plan</a>*@
+        </div>
+        <!--end::Footer-->
+    </div>
+    <!--end::Nav-->
+    <input type='hidden' value='@Url.Content("~/images/loader.gif")' id='loaderUrl' />
+</div>
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script>
+
+
+    $(document).ready(function () {
+        try {
+            GetUserInfo();
+        }
+        catch (e) {
+            alert(e);
+
+        }
+    });
+    function GetUserInfo() {
+
+        var Url = '@Url.Action("GetEmpJson", "Emp")';
+        var ResultData = $.getJSON(Url);
+        ResultData.done(function (e) {
+            $("#UserName").empty();
+            $("#UserName").append(e.FullName);
+            if (e.PHOTO != "") {
+                var photo = e.PHOTO;
+              
+                document.getElementById("OpenImgUpload").src = photo ;
+                    }
+
+                });
+
+    }
+
+</script>

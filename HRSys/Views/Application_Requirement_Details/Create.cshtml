@@ -1,0 +1,86 @@
+﻿@model HRSys.Models.Application_Requirement_Details
+@{ Layout = null;
+
+    List<HRSys.Models.Application_Requirement_Details> Application_Requirement_Details = ViewBag.Application_Requirement_Details as List<HRSys.Models.Application_Requirement_Details>;
+
+    }
+
+<div id="DivLevelData">
+    <div class="card">
+        
+        <div class="card-header"><span class="pull-right clickable close-icon" onclick="ShowHide('DivLevelRequermintData', 'divLevelRequerment');" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
+        <div class="card-body">
+
+            @using (Ajax.BeginForm("Create", "Application_Requirement_Details", new AjaxOptions()
+            {
+                HttpMethod = "POST",
+
+                InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+                UpdateTargetId = "DivLevelRequermintData",
+                OnBegin = "StartLoader();",
+                OnComplete = "EndLoader();"
+                ,
+                OnSuccess = "Done();"
+            }, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+
+                    <hr />
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <input type="hidden" name="Application_Requirement_Id" id="Application_Requirement_Id" value="@ViewBag.Application_Requirement.Application_Requirement_Id" />
+
+
+                    <div class="form-group">
+
+                        <label class="control-label col-md-2"> @ViewBag.Application_Requirement.Column_Name_Value </label>
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.App_Req_D_Value, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.App_Req_D_Value, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10">
+                            <button class="btn btn-success pd-x-20" type="submit">Save</button>
+
+                            <input type="reset" value="Clear" class="btn btn-primary  pd-x-20" id="btnClear" />
+                        </div>
+                    </div>
+                </div>
+        }
+
+
+        </div>
+        <br />
+        <br />
+        <div class="card">
+            <table class="table table-bordered">
+                <tr>
+                    <td>@ViewBag.Application_Requirement.Column_Name_Value</td>
+                    <td></td>
+                </tr>
+                @foreach(var item in Application_Requirement_Details)
+            {
+                    <tr>
+                        <td>@item.App_Req_D_Value</td>
+                        <td><button class="btn btn-danger" onclick="DeleteRequirement_Details(@item.Application_Req_Details_Id,'DivLevelRequermintData')">Delete</button></td>
+                    </tr>
+
+            }
+
+            </table>
+        </div>
+    </div>
+</div>

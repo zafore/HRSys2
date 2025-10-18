@@ -1,0 +1,99 @@
+﻿@model HRSys.Models.Application
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Application</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Application_Name_Eng)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Application_Name_Eng)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Application_Name_Ar)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Application_Name_Ar)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Cr_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Cr_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Cr_Emp_Id)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Cr_Emp_Id)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Up_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Up_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Up_Emp_Id)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Up_Emp_Id)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Application_In_Use)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Application_In_Use)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Is_Active)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Is_Active)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Department.Department_Name_Eng)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Department.Department_Name_Eng)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Section.Section_Name_Eng)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Section.Section_Name_Eng)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Application_Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

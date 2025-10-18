@@ -1,0 +1,193 @@
+﻿@model HRSys.Models.TbExpense
+@{ 
+    Layout = null;
+    var itemsCount = 10;
+    var i = 0;
+ }
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Expense Type</th>
+            <th>Date</th>
+            <th>Amount excluding VAT</th>
+            <th>VAT</th>
+            <th>Amount Including VAT</th>
+            <th>Invoice No</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="tbdody">
+@for (int N = 0; N < itemsCount; N++)
+{
+        <tr>
+            
+            <td><input type="text" class="form-control" name="TbExpenseDetails[@i].ExpenseType" style="width:300px;" /></td>
+            <td><input type="date" class="form-control" name="TbExpenseDetails[@i].ExpenseDate" /></td>
+            <td ><input type="number" step=any class="form-control Amount " name="TbExpenseDetails[@i].Amount" id="[@i]Amount" onkeyup="FnSum('[@i]Amount','[@i]VAT','[@i]AmountIncludingVAT')" /></td>
+            <td class="VAT"><input type="number" step=any class="form-control VAT"  name="TbExpenseDetails[@i].VAT" id="[@i]VAT" onkeyup="FnSum('[@i]Amount','[@i]VAT','[@i]AmountIncludingVAT')"  /></td>
+            <td ><input type="number" step=any class="form-control AmountTotal" name="TbExpenseDetails[@i].AmountIncludingVAT" id="[@i]AmountIncludingVAT" readonly /></td>
+
+            <td><input type="text" class="form-control" name="TbExpenseDetails[@i].InvoiceNo" /></td>
+            @{ i = N + 1;}
+            @if (i == itemsCount)
+            {
+            <td><button class="btn btn-bg-success" onclick="addRow()"><span class="fa fa-plus"></span></button></td>
+            }
+    
+        </tr>
+       
+}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td><label class="h3 label-info ">Total:</label> </td>
+            <td></td>
+            <td> <input id="Total" class="h5" disabled style="width:150px;" /></td>
+            <td> <input id="VAT" class="h5" disabled  style="width:150px;"/></td>
+            <td> <input id="AmountIncludingVAT" class="h5" style="width:150px;" disabled /></td>
+            <td></td>
+           
+        </tr>
+    </tfoot>
+</table>
+<script>
+    try
+    {
+        $(".Amount").change(function () {
+            SumAmountTotal();
+            SumVatTotal();
+            SumAmountIncludingVATTotal();
+        });
+
+        $(".VAT").change(function () {
+            SumAmountTotal();
+            SumVatTotal();
+            SumAmountIncludingVATTotal();
+        });
+    }
+    catch (ex) {
+        alert(ex);
+    }
+    function SumAmountTotal()
+    {
+        try
+        {
+            var sum = 0;
+            $('.Amount').each(function (i, obj) {
+
+
+                if ($.isNumeric(this.value)) {
+                    sum += parseFloat(this.value);
+                }
+
+            })
+            $('#Total').val(sum.toFixed(2));
+        }
+        catch(e)
+        {
+            console.log(e);
+        }
+    }
+
+    function SumVatTotal() {
+        try {
+            var sum = 0;
+            $('.VAT').each(function (i, obj) {
+
+
+                if ($.isNumeric(this.value)) {
+                    sum += parseFloat(this.value);
+                }
+
+            })
+            $('#VAT').val(sum.toFixed(2));
+        }
+        catch (e) {
+            console.log(e);
+        }
+    }
+    function SumAmountIncludingVATTotal() {
+        try {
+            var sum = 0;
+            $('.AmountTotal').each(function (i, obj) {
+
+
+                if ($.isNumeric(this.value)) {
+                    sum += parseFloat(this.value);
+                }
+
+            })
+            $('#AmountIncludingVAT').val(sum.toFixed(2));
+        }
+        catch (e) {
+            console.log(e);
+        }
+    }
+        function FnSum(AmountId,VatID,AmountIncludingVATId)
+        {
+            try{
+                console.log(AmountId);
+                var Amount = document.getElementById(AmountId).value;
+                var Vat = document.getElementById(VatID).value;
+                console.log(Vat);
+                if (Vat == '')
+                {
+                    Vat = 0;
+
+                }
+
+                var Total = parseFloat( Amount) +parseFloat( Vat);
+                document.getElementById(AmountIncludingVATId).value = Total;
+                console.log(Amount);
+            }
+            catch(e)
+            {
+                console.log(e);
+            }
+        }
+        function  addRow()
+        {
+            try {
+
+                var RowCount = $("#tbdody tr").length;
+                console.log(RowCount);
+                var Amount = "'" + "[" + RowCount + "]Amount" + "'";
+                console.log(Amount);
+                var Vat = "'" + "[" + RowCount + "]VAT" + "'";
+                var AmountIncludingVAT =  "'" + "[" + RowCount + "]AmountIncludingVAT"+"'";
+                //var Funca = "FnSum(['" + RowCount + "']Amount' + ',' + '[' "+ RowCount + "']VAT' + ',' + '['"+RowCount+"']AmountIncludingVAT' + ')";
+                //console.log(Funca);
+
+                var html = '<tr>';
+
+                html += '<td><input type="text" class="form-control" name="TbExpenseDetails['+RowCount+'].ExpenseType" style="width:300px;"></td>';
+                html += ' <td><input type="date" class="form-control" name="TbExpenseDetails['+RowCount+'].ExpenseDate"></td>';
+                html += ' <td><input type="number" step="any" class="form-control Amount " name="TbExpenseDetails['+RowCount+'].Amount" id="['+RowCount+']Amount" onkeyup=FnSum(' + Amount + ',' + Vat + ',' + AmountIncludingVAT + ')></td>';
+                html += ' <td class="VAT"><input type="number" step="any" class="form-control VAT" name="TbExpenseDetails['+RowCount+'].VAT" id="['+RowCount+']VAT" onkeyup=FnSum(' + Amount + ',' + Vat + ',' + AmountIncludingVAT + ')></td>';
+                html += ' <td><input type="number" step="any" class="form-control AmountTotal" name="TbExpenseDetails['+RowCount+'].AmountIncludingVAT" id="['+RowCount+']AmountIncludingVAT" readonly=""></td>';
+
+                html += ' <td><input type="text" class="form-control" name="TbExpenseDetails['+RowCount+'].InvoiceNo"></td>';
+
+                html += ' <td><button class="btn btn-bg-success" onclick="addRow()"><span class="fa fa-plus"></span></button></td>';
+
+                html += '  </tr>';
+                $("#tbdody").append(html);
+            }
+            catch(e)
+            {
+                console.log(e);
+
+            }
+        }
+        //$('table input').on('input', function () {
+        //    var $tr = $(this).closest('tr'); // get tr which contains the input
+        //    var tot = 0; // variable to sore sum
+        //    $('#Amount').each(function () { // iterate over inputs
+        //        tot += Number($(this).val()) || 0; // parse and add value, if NaN then add 0
+        //    });
+        //    $('#Total', $tr).text(tot); // update last column value
+        //    alert(tot);
+        //}).trigger('input'); // trigger input to set initial value in column
+
+</script>

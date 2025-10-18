@@ -1,0 +1,140 @@
+﻿@{ Layout = null;}
+@model HRSys.Models.Application_Level_Assigned
+@{
+    List<HRSys.Models.Application_Level_Assigned> Application_Level_Assigned = ViewBag.Application_Level_Assigned as List<HRSys.Models.Application_Level_Assigned>;
+    HRSys.Models.Application_Levels LevelInfo = ViewBag.LevelInfo as HRSys.Models.Application_Levels;
+    List<HRSys.Models.Employe> LisEmp= ViewBag.Assigned_To_Emp_Id as List<HRSys.Models.Employe>;
+      }
+
+
+<div id="DivLevelAssig">
+
+    @using (Ajax.BeginForm("create", "Application_Level_Assigned", new AjaxOptions()
+    {
+        HttpMethod = "POST",
+
+        InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+        UpdateTargetId = "DivLevelAssig",
+        OnBegin = "StartLoader();",
+        OnComplete = "EndLoader();"
+                ,
+        OnSuccess = "Done();"
+    }, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Application_Level_Id" value="@LevelInfo.Application_Level_Id" />
+        <input type="hidden" name="Application_Id" value="@LevelInfo.Application_Id" />
+        <div class="card">
+            <div class="card-header"><span class="pull-right clickable close-icon" onclick="ShowHide('DivLevelDetails', 'DivmainApp')" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
+
+            <div class="card-body">
+
+
+
+
+                <div class="form-horizontal">
+
+                    <input type="hidden" id="Application_Level_Id" name="Application_Level_Id" />
+
+                    <div class="form-group">
+                        <label class="col-md-4 control-label">Select Type</label>
+                        <div class="col-md-4 selectContainer">
+                            <div class="input-group">
+
+                                
+                                @Html.DropDownList("Assigned_To_Manager_Type_Id", null, "--Select Manager--", htmlAttributes: new { @class = "form-control" })
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-4 control-label">Select Employee</label>
+                        <div class="col-md-4 selectContainer">
+                            <div class="input-group">
+
+
+                                @*<select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control">
+                                    @foreach(var item in @)
+                                    {
+                                        <option id="@item.Employe_Id">@item.FIRSTNAME</option>
+
+                                    }
+
+
+                                </select>*@
+                                @Html.DropDownList("Assigned_To_Emp_Id", null, "--Select Employee--", htmlAttributes: new { @class = "form-control" })
+                            </div>
+
+
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+                            <br />
+                            <div class="form-group">
+                                <label class="col-md-4 control-label"></label>
+                                <div class="col-md-4 selectContainer">
+                                    <div class="input-group">
+                                        <button type="submit" class="btn btn-warning">SUBMIT<span class="glyphicon glyphicon-send"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+
+
+                            <table class="table table-bordered" id="TableLeveass">
+                                <thead>
+                                    <tr>
+                                        <td>First Name</td>
+                                        <td>Last Name</td>
+                                        <td>Employe No.</td>
+                                        <td>Type</td>
+                                        <td></td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Application_Level_Assigned)
+                                    {
+                                        <tr>
+@if (item.Employe != null)
+{ 
+                                            <td> @item.Employe.FIRSTNAME</td>
+                                            <td>@item.Employe.LASTNAME</td>
+                                            <td>@item.Employe.EMPLOYEE_NO</td>
+                                            <td></td>
+}
+else
+{
+
+    <td></td>
+    <td></td>
+                                            <td></td>
+                                            <td>Direct Manager</td>
+}
+                                            <td><button type="button" class="btn btn-danger" onclick="DeleteLevelRequermentAssign(@item.Application_Level_Assigned_Id)">Delete</button></td>
+                                        </tr>
+                                    }
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                    </div>
+                    }
+                    <script src="~/Scripts/jquery-1.10.2.js"></script>
+                    @*@Html.Partial("_AppLevel")*@
+                    <script>
+
+                        $(document).ready(function () {
+
+
+
+                           // GetEmpByDep();
+                        });
+                    </script>
+                </div>

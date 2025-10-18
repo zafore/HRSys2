@@ -1,0 +1,311 @@
+﻿
+@model HRSys.Models.Pr_Search_Emp_Result
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@{
+    List<HRSys.Models.Employe> Employeslist = ViewData["Employeslist"] as List<HRSys.Models.Employe>;
+}
+
+
+@Html.AntiForgeryToken()
+
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+<div class="card">
+    @*<div class="card-headr">
+            <div class="main-content-label mg-b-5">
+                Add New Empoyee
+            </div>
+        </div>*@
+    <div class="card-body">
+
+
+
+
+        <div class="row ">
+            <div class="parsley-input col-md-6" id="fnWrapper">
+                <span>Name</span>
+
+                @*@Html.EditorFor(model =>  Employes.FIRSTNAME, new { htmlAttributes = new { @class = "form-control" } })*@
+                <input type="text" id="FIRSTNAME" name="FIRSTNAME" class="form-control" required />
+                @Html.ValidationMessageFor(model => model.FIRSTNAME, "", new { @class = "text-danger" })
+
+            </div>
+
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+                @Html.LabelFor(model => model.EMPLOYEE_NO, htmlAttributes: new { @class = "" })
+
+                @Html.EditorFor(model => model.EMPLOYEE_NO, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.EMPLOYEE_NO, "", new { @class = "text-danger" })
+
+
+
+
+            </div>
+
+        </div>
+        <div class="row mg-b-20">
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+                @Html.LabelFor(model => model.CompId, htmlAttributes: new { @class = "" })
+                @Html.DropDownList("COMPID", null, "--Select---", htmlAttributes: new { @class = "form-control", @onchange = "GetDivistionByCompany()" })
+                @Html.ValidationMessageFor(model => model.CompId, "", new { @class = "text-danger" })
+
+            </div>
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+                <label>  Division</label>
+
+                @Html.DropDownList("DIVISIONID", null, "--Select---", htmlAttributes: new { @class = "form-control", @onchange = "GetDepartmentByDivision()" })
+            </div>
+        </div>
+        <div class="row mg-b-20">
+
+
+
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+
+                <span> Department</span>
+
+                @Html.DropDownList("DEPT_ID", null, "--Select Department--", htmlAttributes: new { @class = "form-control" })
+
+            </div>
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                Job Title
+                @Html.DropDownList("JOB_DESCRIPTION_ID", null, "--select--", htmlAttributes: new { @class = "form-control", @required = "required" })
+                @*<select class="form-control select2" id="JOB_DESCRIPTION_ID" name="JOB_DESCRIPTION_ID">
+                        <option label="Label"></option>
+                        @foreach (var item in ViewBag.kt_select2_11)
+                        {
+                            <option value="@item.JOB_DESCRIPTION_ID">@item.JOB_TITLE</option>
+                        }
+
+                    </select>*@
+            </div>
+
+
+
+
+
+        </div>
+        
+
+
+        <div class="row mg-b-20">
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+             <label>Project Name</label>
+         <input type="text" name="ProjectName" id="ProjectName" class = "form-control" />
+   
+
+            </div>
+
+            <div class="parsley-input col-md-6" id="fnWrapper">
+                <label>Project Code</label>
+                <input type="text" name="ProjectCode" id="ProjectCode" class="form-control" />
+            </div>
+        </div> 
+
+        
+        
+
+        <div class="row mg-b-20">
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+         <label>From Date </label>
+
+                <input type="date" name="Fdate" id="Fdate" class="form-control" required />
+            
+            </div>
+
+            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                <label>To Date </label>
+
+                <input type="date" name="Tdate" id="Tdate" class="form-control" required />
+
+            </div>
+
+
+
+        </div>
+
+
+
+        <br />
+
+
+        <div class="mg-t-10 pull-left">
+            <button class="btn btn-success pd-x-20" type="button" onclick="Search()">Search</button>
+
+            <input type="reset" value="Clear" class="btn btn-main-primary pd-x-20" id="btnClear" />
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<br />
+<br />
+
+<div class="card">
+    <div class="card-body" style="width:100%">
+
+        <div id="DivEmpList">
+        
+
+        </div>
+    </div>
+</div>
+
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<script>
+
+    function Search()
+    {
+        try
+        {
+            $("#DivEmpList").empty();
+            var Url='@Url.Action("SearchExp")';
+            var Name = document.getElementById("FIRSTNAME").value;
+           
+            var Employe_NO = document.getElementById("EMPLOYEE_NO").value;
+            var DEPT_ID = document.getElementById("DEPT_ID").value;
+            var JOB_DESCRIPTION_ID = document.getElementById("JOB_DESCRIPTION_ID").value;
+         
+            var Fdate = document.getElementById("Fdate").value;
+            var Tdate = document.getElementById("Tdate").value;
+            var ProjectName = document.getElementById("ProjectName").value;
+            var ProjectCode = document.getElementById("ProjectCode").value;
+            //var EMPSTATUSID = document.getElementById("EMPLOYMENT_STATUS_ID").value;
+
+            var Data = { Fdate: Fdate, Tdate: Tdate, ProjectName: ProjectName, ProjectCode: ProjectCode, Name: Name, Employe_NO: Employe_NO, DEPT_ID: DEPT_ID, JOB_DESCRIPTION_ID:JOB_DESCRIPTION_ID };
+            $.getJSON(Url, Data, function (Result) {
+                DataList(Result);
+            }
+            );
+        }
+        catch(ex)
+        {
+            alert(ex);
+            console.log(ex);
+        }
+
+
+    }
+
+    function DataList(data)
+    {
+        try
+        {
+            var UrlEdit = '@Url.Action("EmpDetails")';
+            var html="";
+            html += "<table  id='example1' class='table table-bordered' style='width:100%'> <thead> <tr>";
+
+            html += '<th> Date  </th>';
+            html += '<th> Request No  </th>';
+            html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEE_NO)  </th>';
+            html += '<th>Employee Name </th>';
+            html += '<th>Project Name</th>';
+            html += '<th>Project Code</th>';
+
+            html += '<th>Amount excluding VAT</th>';
+            html += '<th>VAT</th>';
+            html += '<th>Amount Including VAT</th>';
+  
+            html += '<th>  </th>';
+            html += '<th> Status </th>';
+            html += " </tr> </thead>";
+            html += "<tbody>";
+            $.each(data,function(key, v)
+
+            {
+
+                var Url = UrlEdit + "?id=" + v.EMPID;
+                var pathU = '@Url.Content("~/Files/Request/")' + v.Upload;
+                var Request = '@Url.Action("My_Request_DetailsView", "Requests")';
+              
+                html += "<tr>";
+                
+                html += "<td>" + moment(v.ExpenseDate).format("YYYY-MM-DD") + "</td>";
+                html += "<td><a href=" + Request + "?AppId=" + v.Request_ID + "  style='display: flex;' target='_blank'>" + v.Request_ID + "</a> </td>";
+                html += "<td>" + v.EMPLOYEE_NO + "</td>";
+                
+                html += "<td>" + v.FullName + "</td>";
+                html += "<td>" + v.ProjectName + "</td>";
+                html += "<td>" + v.ProjectCode + "</td>";
+               
+
+                html += "<td>" + v.Amount + "</td>";
+                html += "<td>" + v.VAT + "</td>";
+          
+                html += "<td>" + v.AmountIcludingVat + "</td>";
+
+                html += "<td> <a href="+pathU+"  style='display: flex;' target='_blank'>Invoices</a> </td>";
+                html += "<td></td>";
+
+
+                //html += "<td> <a href=" + Url + " class='btn btn-info'>Details</a></td>";
+                html += "</tr>";
+            }
+            );
+
+
+            html += "</tbody></table>";
+            $("#DivEmpList").empty() ;
+            $("#DivEmpList").append( html);
+            $('#example1').DataTable({
+                scrollY: "600px",
+                scrollX: true,
+                scrollCollapse: true,
+                paging: false,
+                fixedColumns: {
+
+                    rightColumns: 1
+                },
+
+
+
+
+                dom: 'Bfrtip',
+                buttons: [
+           'copy',   'print'
+                ]
+            });
+
+
+
+
+
+        }
+        catch(ex)
+        {
+            alert(ex);
+            console.log(ex);
+        }
+    }
+</script>
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/assets/js/pages/crud/forms/widgets/select2.js"></script>
+@*<script src="~/assets/plugins/custom/datatables/datatables.bundle.js"></script>*@
+<!--end::Page Vendors-->
+<!--begin::Page Scripts(used by this page)-->
+<script src="~/assets/js/pages/crud/datatables/basic/scrollable.js"></script>
+
+<!--end::Page Scripts-->

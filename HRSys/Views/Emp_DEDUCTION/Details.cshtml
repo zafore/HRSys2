@@ -1,0 +1,67 @@
+﻿@model HRSys.Models.Emp_DEDUCTION
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Emp_DEDUCTION</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.IS_USED)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IS_USED)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CR_DATE)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CR_DATE)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DED_AMOUNT)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DED_AMOUNT)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.AspNetUser.Email)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AspNetUser.Email)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DEDUCTION_MAST.DEDUCTION_MAST_NAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DEDUCTION_MAST.DEDUCTION_MAST_NAME)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Employe.FIRSTNAME)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Employe.FIRSTNAME)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.DEDUCTION_AMOUNT_ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

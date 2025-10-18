@@ -1,0 +1,479 @@
+﻿
+@{
+    ViewBag.Title = "Home Page"; Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+
+    HRSys.Models.Pr_Report_Header_Result Header = ViewData["Header"] as HRSys.Models.Pr_Report_Header_Result;
+    List<HRSys.Models.Pr_Report_Department_Result> Departments = ViewData["Department"] as List<HRSys.Models.Pr_Report_Department_Result>;
+
+}
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+<div  id="DivAll">
+
+    <!--Main Content Header-->
+    <div class="main-content-header pt-4 pb-4">
+
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Attendance Indicators</li>
+        </ol>
+    </div>
+    <!--Main Content Header-->
+    <!--Row-->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mg-b-20">
+                <div class="row mr-0 ml-0">
+                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1 h4">Attendance Rate </p>
+                            <h2 class="mb-0">  @Header.AttendPercentage%</h2>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-info progress-bar-striped" role="progressbar"
+                                     aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AttendPercentage%">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                        <div class="card-body text-center" onclick="LoadAbsence()">
+                            <p class="mb-1 h4">Absent days</p>
+                            <h2 class="mb-0">@Header.AbsenceDays</h2>
+                            <div class="progress">
+                                <div class="progress-bar bg-danger " role="progressbar"
+                                     aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AbsencePercentage%">
+                                    @Header.AbsencePercentage%
+                                    @*@Header.AbsencePercentage% Complete (danger)*@
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                        <div class="card-body text-center" onclick="LoadLate()">
+                            <p class="mb-1 h4">Late Days</p>
+                            <h2 class="mb-0">@Header.LateDays </h2>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" role="progressbar"
+                                     aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width:@Header.MorningPercentage%">
+                                    @Header.MorningPercentage%
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1 h4">Leaves </p>
+                            <h2 class="mb-0">@Header.VACATIONS</h2>
+                        
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1 h4">Departments Percentage </p>
+                            <h2 class="mb-0">@Header.departmentCount</h2>
+
+                        </div>
+                    </div>
+
+                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                        <div class="card-body text-center">
+                            <p class="mb-1 h4">Registered</p>
+                            <h2 class="mb-0">@Header.EmpCount</h2>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--/Row-->
+
+    <div class="row row-sm">
+        <div class="col-xl-6">
+            <div class="card mg-b-20">
+                <div class="card-body">
+
+                    <div id="GreadChart" style="height: 500px;"></div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card mg-b-20">
+
+                <div class="card-body">
+                    <div id="DivActiveContainer" style="height: 500px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <!--Row-->
+    <div class="row row-sm">
+        <div class="col-md-12" id="DivDep">
+
+        </div>
+</div>
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script src="~/Scripts/highcharts.js"></script>
+
+<script src="~/Scripts/highcharts-more.js"></script>
+
+
+<script src="~/Scripts/exporting.js"></script>
+<script src="~/Scripts/export-data.js"></script>
+
+<script src="~/Scripts/accessibility.js"></script>
+<script src="~/BLL/D1.js"></script>
+<script>
+
+
+
+    $(document).ready(function () {
+        BasicLineChart();
+        ContainerChart();
+        GreadChart();
+
+    });
+    function ContainerChart() {
+        // Build the chart
+        var CHContainerData = [];
+        $.ajax({
+            url: '@Url.Action("ReportMonth", "Dashboard")',
+            type: 'post',
+            cache: false,
+            async: true,
+
+            success: function (result) {
+
+                $.each(result, function (k, v) {
+                    CHContainerData.push(v);
+                });
+
+
+
+                Highcharts.chart('DivActiveContainer', {
+                    chart: {
+                        type: 'line'
+                    },
+                    title: {
+                        text: ' Attend Percentage '
+                    },
+                    subtitle: {
+                        //text: 'Click the columns to view versions. Source: <a href="http://statcounter.com" target="_blank">statcounter.com</a>'
+                    },
+                    accessibility: {
+                        announceNewData: {
+                            enabled: true
+                        }
+                    },
+                    xAxis: {
+                        type: 'category'
+                    },
+                    yAxis: {
+                        title: {
+                            text: 'Attend Percentage'
+                        }
+
+                    },
+                    credits: {
+                        enabled: false
+                    },
+                    legend: {
+                        enabled: false
+                    },
+                    plotOptions: {
+
+
+                        pie: {
+                            allowPointSelect: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %'
+                            }
+                        },
+                        series: {
+                            point: {
+                                events: {
+                                    click: function () {
+
+                                        LoadAllDep(this.year, this.monthint, 0);
+                                    }
+                                }
+                            }
+                        }
+                    },
+
+                    tooltip: {
+                        headerFormat: '<span style="font-size:11px">{series.name}</span><br>',
+                        pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y:.2f}%</b> of total<br/>'
+                    },
+
+
+                    series: [{
+
+                        data: CHContainerData,
+                        colorByPoint: true
+                    }],
+
+                });
+            }
+        });
+    }
+
+
+    function GreadChart() {
+        // Build the chart
+        var CHProductionData = [];
+        $.ajax({
+            url: '@Url.Action("ReportArea", "Dashboard")',
+            type: 'post',
+            cache: false,
+            async: true,
+
+            success: function (result) {
+
+                $.each(result, function (k, v) {
+                    CHProductionData.push(v);
+                });
+                Highcharts.chart('GreadChart', {
+
+                    chart: {
+                        plotBackgroundColor: null,
+                        plotBorderWidth: null,
+                        plotShadow: false,
+                        type: 'pie'
+                    },
+                    credits: {
+                        enabled: false
+                    },
+                    title: {
+                        text: 'Departments Percentage'
+                    },
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+                    accessibility: {
+                        point: {
+                            valueSuffix: '%'
+                        }
+                    },
+                    plotOptions: {
+
+
+                        pie: {
+                            allowPointSelect: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %'
+                            }
+                        },
+                        series: {
+                            point: {
+                                events: {
+                                    click: function () {
+                                        LoadDep(this.year, this.monthint, this.DepId);
+                                    }
+                                }
+                            }
+                        }
+                    },
+
+                    series: [{
+
+                        data: CHProductionData
+                    }]
+
+
+                });
+             //  $('#GreadChart').highcharts(ChProduction);
+            }
+        });
+    }
+
+
+    function BasicLineChart() {
+
+        var CHLineData = [];
+        var categoriesData = [];
+        $.ajax({
+            url: '@Url.Action("ReportMonthDep", "Reports")',
+            type: 'post',
+            cache: false,
+            async: true,
+            success: function (result) {
+
+                categoriesData = result.Y;
+                $.each(result.Datalists, function (k, v) {
+
+                    CHLineData.push({ name: v.Name, data: v.data }
+
+                        );
+                });
+
+                Highcharts.chart('DivProductionByDate', {
+                    chart: {
+                        type: 'column'
+                    },
+                    title: {
+                        text: 'الإدارة '
+                    },
+
+                    subtitle: {
+                        //  text: 'Source: thesolarfoundation.com'
+                    },
+
+                    xAxis: {
+                        categories: categoriesData,
+
+                    },
+                    credits: {
+                        enabled: false
+                    },
+                    legend: {
+                        layout: 'vertical',
+                        align: 'right',
+                        verticalAlign: 'middle'
+                    },
+                    plotOptions: {
+                        pie: {
+                            //allowPointSelect: true,
+
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %'
+                            }
+                        ,
+                            showInLegend: true
+                        },
+                        series: {
+                            point: {
+                                events: {
+                                    click: function () {
+                                        alert('ddd');
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    series: CHLineData,
+
+
+                    responsive: {
+                        rules: [{
+                            condition: {
+                                maxWidth: 500
+                            },
+                            chartOptions: {
+                                legend: {
+                                    layout: 'horizontal',
+                                    align: 'center',
+                                    verticalAlign: 'bottom'
+                                }
+                            }
+                        }]
+                    }
+
+                });
+            }
+        });
+    }
+
+    function LoadAllDep(year, Month, DepId) {
+        try {
+            var url = '@Url.Action("ReportForAllDeps", "Dashboard")';
+            StartLoader();
+            $.get(url, { year, Month, DepId}, function (data) {
+                $("#DivDep").empty();
+                $("#DivDep").append(data);
+                EndLoader();
+                ShowHide('DivAll', 'DivDep');
+            });
+
+        }
+        catch (ex) {
+            EndLoader();
+        }
+
+
+
+    }
+
+
+
+
+    function LoadDep(year, Month, DepId)
+    {
+        try
+        {
+            var url = '@Url.Action("ReportMonthForDeps", "Dashboard")';
+            StartLoader();
+            $.get(url, { year, Month, DepId}, function (data) {
+                $("#DivDep").empty();
+                $("#DivDep").append(data);
+                EndLoader();
+                ShowHide('DivAll', 'DivDep');
+            });
+
+        }
+        catch(ex)
+        {
+            EndLoader();
+        }
+
+
+
+    }
+    function LoadAbsence() {
+        try {
+            var url = '@Url.Action("_EmployeesAbsantDays", "Dashboard")';
+            StartLoader();
+            $.get(url, function (data) {
+                $("#DivDep").empty();
+                $("#DivDep").append(data);
+                EndLoader();
+                ShowHide('DivAll', 'DivDep');
+            });
+
+        }
+        catch (ex) {
+            EndLoader();
+        }
+
+
+
+    }
+    function LoadLate() {
+        try {
+            var url = '@Url.Action("_EmployeesLate", "Dashboard")';
+            StartLoader();
+            $.get(url, function (data) {
+                $("#DivDep").empty();
+                $("#DivDep").append(data);
+                EndLoader();
+                ShowHide('DivAll', 'DivDep');
+            });
+
+        }
+        catch (ex) {
+            EndLoader();
+        }
+
+
+
+    }
+
+</script>

@@ -1,0 +1,75 @@
+﻿@model HRSys.Models.Application
+
+@{
+    ViewBag.Title = "Create";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@*<h2>Create</h2>*@
+@*<script src="~/Scripts/jquery-1.10.2.js"></script>*@
+<div class="card">
+    
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <h4>Application</h4>
+                <hr />
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Application_Name_Eng, "Application Name Eng", htmlAttributes: new { @class = "control-label col-md-2", required = "required" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Application_Name_Eng, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                        @Html.ValidationMessageFor(model => model.Application_Name_Eng, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Application_Name_Ar, "Application Name Ar", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Application_Name_Ar, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                        @Html.ValidationMessageFor(model => model.Application_Name_Ar, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Department_Id, "Department", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownList("Department_Id", null, "--Select Department--", htmlAttributes: new { @class = "form-control", required = "required" })
+                        @*@Html.DropDownList("Departments", dept, "--Select Department--", new { @required = "required" })*@
+                        @Html.ValidationMessageFor(model => model.Department_Id, "", new { @class = "text-danger", required = "required" })
+                    </div>
+                </div>
+
+                @*<div class="form-group">
+                    @Html.LabelFor(model => model.Section_Id, "Section", htmlAttributes: new { @class = "control-label col-md-2", required = "required" })
+                    <div class="col-md-10">
+                        @Html.DropDownList("Section_Id", null, "--Select Section--", htmlAttributes: new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Section_Id, "", new { @class = "text-danger", required = "required" })
+                    </div>
+                </div>*@
+
+
+
+
+
+
+
+
+
+
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Create" class="btn btn-success" />
+                        <input type="reset" value="Clear" class="btn btn-primary " id="btnClear" />
+                    </div>
+                </div>
+            </div>
+        }
+
+</div>
+    </div>
+

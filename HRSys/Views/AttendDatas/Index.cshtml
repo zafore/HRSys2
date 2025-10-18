@@ -1,0 +1,66 @@
+﻿@model IEnumerable<Present.Models.AttendData>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/bootstrap-datepicker.css" rel="stylesheet" />
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+<div class="col-12">
+    <div class="card mg-b-20">
+        <div class="card-body">
+            <div class="main-content-label mg-b-5">
+                جدول الحركات
+            </div>
+
+            <div class="table-responsive">
+                <table class="table text-md-nowrap" id="example1">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AttendDate)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AttendTime)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Employee.Employee_Name)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Machine.MachineName)
+                            </th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.AttendDate)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.AttendTime)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Employee.Employee_Name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Machine.MachineName)
+                                </td>
+                                <td>
+                                    @Html.ActionLink("Edit", "Edit", new { id = item.AttendID }) |
+                                    @Html.ActionLink("Details", "Details", new { id = item.AttendID }) |
+                                    @Html.ActionLink("Delete", "Delete", new { id = item.AttendID })
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>

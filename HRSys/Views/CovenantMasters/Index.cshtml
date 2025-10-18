@@ -1,0 +1,207 @@
+﻿<div id="DivCovenantMasters">
+    <div class="card">
+        <div class="card-body">
+
+
+            @model HRSys.Models.CovenantMaster
+            @{ 
+                List<HRSys.Models.CovenantMaster> covenantMasterList = ViewBag.covenantMasterList as List<HRSys.Models.CovenantMaster>;
+                Layout = null;
+                }
+
+            @using (Ajax.BeginForm("Create", "CovenantMasters", new AjaxOptions()
+            {
+
+
+                InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+                UpdateTargetId = "DivCovenantMasters"
+                ,
+                OnSuccess = "Done();"
+        
+            }, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+
+                    <hr />
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CovenantToEmp, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.DropDownList("CovenantToEmp", null, htmlAttributes: new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.CovenantToEmp, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CovenantTypeId, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.DropDownList("CovenantTypeId", null, htmlAttributes: new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.CovenantTypeId, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CovenantName, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.CovenantName, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.CovenantName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CovenantMasterCode, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.CovenantMasterCode, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.CovenantMasterCode, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ReceivedDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.ReceivedDate, new { htmlAttributes = new { type = "date", @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.ReceivedDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+
+
+
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Cashvalue, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Cashvalue, new { htmlAttributes = new { type= "number", @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Cashvalue, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CURRENCY_ID,  htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.DropDownList("CurrencyId", null, htmlAttributes: new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.CURRENCY_ID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ItemCount, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.ItemCount, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.ItemCount, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+
+
+
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CovenantNote, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.CovenantNote, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.CovenantNote, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ItemSerialNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.ItemSerialNo, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.ItemSerialNo, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10">
+                            <input type="submit" value="Create" class="btn btn-success" />
+                        </div>
+                    </div>
+                </div>
+        }
+            <table class="table ">
+                <thead>
+                    <tr>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.CovenantTypeId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CovenantName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ItemSerialNo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CovenantMasterCode)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ReceivedDate)
+                        </th>
+
+
+
+
+                        @*<th>
+                            @Html.DisplayNameFor(model => model.ReturnDate)
+                        </th>*@
+
+
+
+
+
+
+                        @*<th></th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in covenantMasterList)
+            {
+                        <tr>
+
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CovenantType.CovenantTypeName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CovenantName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ItemSerialNo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CovenantMasterCode)
+                            </td>
+                            <td>
+                                @if (item.ReceivedDate != null)
+                                {
+                                    @item.ReceivedDate.ToString("yyyy-MM-dd")
+                                }
+                            </td>
+
+                            @*<td>
+                                @if (item.ReturnDate != null)
+                                {
+                                    @item.ReturnDate.Value.ToString("yyyy-MM-dd")
+                                }
+                            </td>*@
+
+
+
+
+
+
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

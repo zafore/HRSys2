@@ -1,0 +1,66 @@
+﻿@model IEnumerable<HRSys.Models.Request>
+@using MVCEncrypt; 
+@{
+    ViewBag.Title = "My_Request";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>My Requests</h2>
+
+<div class="card">
+    <table class="table table-bordered ">
+        <tr class="label-success">
+            <th> Request #</th>
+
+
+            <th>
+                <span> Request Type </span>
+            </th>
+
+            <th>
+
+                Status
+            </th>
+       
+            <th>
+                Request Date & Time
+            </th>
+            <th>Decision</th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model.OrderByDescending(x => x.Request_ID))
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Request_ID)
+                </td>
+
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Application.Application_Name_Eng)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Request_Status.Request_Status_Eng)
+                </td>
+              
+                <td>
+                    @Html.DisplayFor(modelItem => item.Request_Date)
+                </td>
+                <td>
+                    @if (item.Request_Level.Last() != null)
+                    {
+                        @item.Request_Level.Last().Request_Details_Status.Request_Details_Status_Eng;
+                    }
+                </td>
+                <td>
+
+                    <a href='@Url.ActionEnc("mySecret","My_Request_Details", new {AppId=item.Request_ID  })'>View</a>
+                </td>
+
+            </tr>
+        }
+
+    </table>
+    </div>

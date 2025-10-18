@@ -1,0 +1,100 @@
+﻿@model IEnumerable<HRSys.Models.EMPLOYEMENT>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.CR_DATE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CR_USERID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UPDATE_DATE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UPDATE_USER)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IS_USED)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EMPLOYMENT_STATUS_ID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EMPLOYMENT_DATE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DEPARTMENT.DEPT_NAME)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Employe.FIRSTNAME)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.GRADE_LEVEL.ACOUNT_NAME)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.GRADE_LEVEL1.ACOUNT_NAME)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.JOB_DESCRIPTION.JOB_TITLE)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.CR_DATE)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CR_USERID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UPDATE_DATE)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UPDATE_USER)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IS_USED)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EMPLOYMENT_STATUS_ID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EMPLOYMENT_DATE)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DEPARTMENT.DEPT_NAME)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Employe.FIRSTNAME)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.GRADE_LEVEL.ACOUNT_NAME)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.GRADE_LEVEL1.ACOUNT_NAME)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.JOB_DESCRIPTION.JOB_TITLE)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.EMPLOYEMENT_ID }) |
+            @Html.ActionLink("Details", "Details", new { id=item.EMPLOYEMENT_ID }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.EMPLOYEMENT_ID })
+        </td>
+    </tr>
+}
+
+</table>

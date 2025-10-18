@@ -1,0 +1,97 @@
+﻿@model Present.Models.Shift
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+@{
+    IEnumerable<Present.Models.Shift> Shift = ViewData["Shift"] as IEnumerable<Present.Models.Shift>;
+}
+
+
+@using (Ajax.BeginForm("Create", "Shift", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "DivShiftList", OnSuccess = "OnSuccess(FN='ShiftForm')", OnFailure = "not8()" }, new { id = "ShiftForm" }))
+{
+    @Html.AntiForgeryToken()
+
+
+
+
+
+
+    <div id="loading" style="display: none;">
+        <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+    </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="main-content-label mg-b-5">
+                    اضافة دوام 
+                </div>
+
+                <form action="form-validation.html" class="parsley-style-1" id="selectForm2" name="selectForm2" novalidate="" data-select2-id="selectForm2">
+                    <div class="">
+                        <div class="row mg-b-20">
+                            <div class="parsley-input col-md-6" id="fnWrapper">
+                                @Html.LabelFor(model => model.Shift_Name, htmlAttributes: new { @class = "" })
+
+                                @Html.EditorFor(model => model.Shift_Name, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Shift_Name, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                                @Html.LabelFor(model => model.Shift_InUse, htmlAttributes: new { @class = "" })
+                                <div class="checkbox">
+                                    @*@Html.EditorFor(model => model.Shift_InUse)*@
+                                    <label class="ckbox"><input type="checkbox" name="Shift_InUse" id="Shift_InUse"><span></span></label>
+                                    @Html.ValidationMessageFor(model => model.Shift_InUse, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        
+
+                        <div class="row mg-b-20">
+                            <div class="parsley-input col-md-6" id="fnWrapper">
+                                @Html.LabelFor(model => model.Shift_Note, htmlAttributes: new { @class = "" })
+
+                                @Html.EditorFor(model => model.Shift_Note, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Shift_Note, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                                @Html.LabelFor(model => model.NextDayLogout, htmlAttributes: new { @class = "" })
+
+                                <div class="checkbox">
+                                    @*@Html.EditorFor(model => model.NextDayLogout)*@
+                                    <label class="ckbox"><input type="checkbox" name="NextDayLogout" id="NextDayLogout"><span></span></label>
+                                    @Html.ValidationMessageFor(model => model.NextDayLogout, "", new { @class = "text-danger" })
+                               
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mg-t-30 pull-left">
+                            <button class="btn btn-success pd-x-20" type="submit">حفظ</button>
+
+                            <input type="reset" value="اخلاء" class="btn btn-main-primary pd-x-20" id="btnClear" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+
+
+
+}
+
+<br />
+<hr />
+<div id="DivShiftList">
+    @Html.Partial("Index", Shift)
+</div>
+<div id="DivShiftDetails">
+  
+</div>

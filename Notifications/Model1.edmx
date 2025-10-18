@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="dtappsc1_HRModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Notifier">
+          <Key>
+            <PropertyRef Name="NotifierId" />
+          </Key>
+          <Property Name="NotifierId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NotificationId" Type="int" Nullable="false" />
+          <Property Name="EmpId" Type="int" Nullable="false" />
+          <Property Name="IsRead" Type="bit" Nullable="false" />
+          <Property Name="ReadDate" Type="datetime" />
+          <Property Name="IsSend" Type="bit" />
+        </EntityType>
+        <Function Name="PrAllGetNotification" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
+        <EntityContainer Name="dtappsc1_HRModelStoreContainer">
+          <EntitySet Name="Notifier" EntityType="Self.Notifier" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="dtappsc1_HRModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Notifier">
+          <Key>
+            <PropertyRef Name="NotifierId" />
+          </Key>
+          <Property Name="NotifierId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NotificationId" Type="Int32" Nullable="false" />
+          <Property Name="EmpId" Type="Int32" Nullable="false" />
+          <Property Name="IsRead" Type="Boolean" Nullable="false" />
+          <Property Name="ReadDate" Type="DateTime" Precision="3" />
+          <Property Name="IsSend" Type="Boolean" />
+        </EntityType>
+        <EntityContainer Name="dtappsc1_HREntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Notifiers" EntityType="Self.Notifier" />
+          <FunctionImport Name="PrAllGetNotification" ReturnType="Collection(dtappsc1_HRModel.PrAllGetNotification_Result)" />
+        </EntityContainer>
+        <ComplexType Name="PrAllGetNotification_Result">
+          <Property Type="Int32" Name="NotifierId" Nullable="false" />
+          <Property Type="Int32" Name="NotificationId" Nullable="false" />
+          <Property Type="Int32" Name="EmpId" Nullable="false" />
+          <Property Type="Boolean" Name="IsRead" Nullable="false" />
+          <Property Type="DateTime" Name="ReadDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="NotificationAppId" Nullable="true" />
+          <Property Type="String" Name="NotificationSubject" Nullable="true" />
+          <Property Type="String" Name="NotificationBody" Nullable="true" />
+          <Property Type="Boolean" Name="SendEmail" Nullable="true" />
+          <Property Type="DateTime" Name="CrDate" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="CrEmpID" Nullable="true" />
+          <Property Type="String" Name="ControllerName" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="PageName" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="InUse" Nullable="true" />
+          <Property Type="String" Name="FromAb" Nullable="true" MaxLength="152" />
+          <Property Type="String" Name="ToEmployee" Nullable="true" MaxLength="101" />
+          <Property Type="String" Name="ToEmpNo" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="IsSend" Nullable="true" />
+          <Property Type="String" Name="EMAILADDRESS" Nullable="true" MaxLength="50" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="dtappsc1_HRModelStoreContainer" CdmEntityContainer="dtappsc1_HREntities">
+          <EntitySetMapping Name="Notifiers">
+            <EntityTypeMapping TypeName="dtappsc1_HRModel.Notifier">
+              <MappingFragment StoreEntitySet="Notifier">
+                <ScalarProperty Name="NotifierId" ColumnName="NotifierId" />
+                <ScalarProperty Name="NotificationId" ColumnName="NotificationId" />
+                <ScalarProperty Name="EmpId" ColumnName="EmpId" />
+                <ScalarProperty Name="IsRead" ColumnName="IsRead" />
+                <ScalarProperty Name="ReadDate" ColumnName="ReadDate" />
+                <ScalarProperty Name="IsSend" ColumnName="IsSend" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="PrAllGetNotification" FunctionName="dtappsc1_HRModel.Store.PrAllGetNotification">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_HRModel.PrAllGetNotification_Result">
+                <ScalarProperty Name="NotifierId" ColumnName="NotifierId" />
+                <ScalarProperty Name="NotificationId" ColumnName="NotificationId" />
+                <ScalarProperty Name="EmpId" ColumnName="EmpId" />
+                <ScalarProperty Name="IsRead" ColumnName="IsRead" />
+                <ScalarProperty Name="ReadDate" ColumnName="ReadDate" />
+                <ScalarProperty Name="NotificationAppId" ColumnName="NotificationAppId" />
+                <ScalarProperty Name="NotificationSubject" ColumnName="NotificationSubject" />
+                <ScalarProperty Name="NotificationBody" ColumnName="NotificationBody" />
+                <ScalarProperty Name="SendEmail" ColumnName="SendEmail" />
+                <ScalarProperty Name="CrDate" ColumnName="CrDate" />
+                <ScalarProperty Name="CrEmpID" ColumnName="CrEmpID" />
+                <ScalarProperty Name="ControllerName" ColumnName="ControllerName" />
+                <ScalarProperty Name="PageName" ColumnName="PageName" />
+                <ScalarProperty Name="InUse" ColumnName="InUse" />
+                <ScalarProperty Name="FromAb" ColumnName="FromAb" />
+                <ScalarProperty Name="ToEmployee" ColumnName="ToEmployee" />
+                <ScalarProperty Name="ToEmpNo" ColumnName="ToEmpNo" />
+                <ScalarProperty Name="IsSend" ColumnName="IsSend" />
+                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,1862 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5B1FC7EB-14E9-4A8F-A0EC-119B2969FC0F}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HRSys</RootNamespace>
+    <AssemblyName>HRSys</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.AI.Agent.Intercept, Version=1.2.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.1.2.1\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.DependencyCollector, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.0.0\lib\net45\Microsoft.AI.DependencyCollector.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.PerfCounterCollector, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.0.0\lib\net45\Microsoft.AI.PerfCounterCollector.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.ServerTelemetryChannel, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.0.0\lib\net45\Microsoft.AI.ServerTelemetryChannel.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.Web, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Web.2.0.0\lib\net45\Microsoft.AI.Web.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.WindowsServer, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.2.0.0\lib\net45\Microsoft.AI.WindowsServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ApplicationInsights, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.2.0.0\lib\net46\Microsoft.ApplicationInsights.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Mvc.Core, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.Core.6.0.0-rc1-final\lib\net451\Microsoft.AspNet.Mvc.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=4.2.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.4.2.1\lib\net45\Microsoft.Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Cors, Version=4.2.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Cors.4.2.1\lib\net45\Microsoft.Owin.Cors.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="MVCEncrypt">
+      <HintPath>..\..\..\WorkFlow\WorkFlow\Project\WorkFlow\bin\MVCEncrypt.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcSiteMapProvider, Version=4.6.26.0, Culture=neutral, PublicKeyToken=1923abe4657913cc, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvcSiteMapProvider.MVC5.Core.4.6.26\lib\net45\MvcSiteMapProvider.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="MvcSiteMapProvider.WebActivator, Version=4.6.26.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvcSiteMapProvider.MVC5.4.6.26\lib\net45\MvcSiteMapProvider.WebActivator.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.Cors, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.0.0\lib\net45\System.Web.Cors.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="WebActivatorEx, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebActivatorEx.2.0.1\lib\net40\WebActivatorEx.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.3\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.3\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.1\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.1\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.1\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.0.1\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security">
+      <HintPath>..\packages\Microsoft.Owin.Security.3.0.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.3.0.1\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.0.1\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.3.0.1\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter">
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.3.0.1\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount">
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.3.0.1\lib\net45\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="BLL\DataTablecs.cs" />
+    <Compile Include="BLL\MachineClass.cs" />
+    <Compile Include="BLL\Reports.cs" />
+    <Compile Include="BLL\Settings.cs" />
+    <Compile Include="BLL\share.cs" />
+    <Compile Include="BLL\shift.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\ApplicationsController.cs" />
+    <Compile Include="Controllers\Application_LevelsController.cs" />
+    <Compile Include="Controllers\Application_Level_AssignedController.cs" />
+    <Compile Include="Controllers\Application_RequirementController.cs" />
+    <Compile Include="Controllers\Application_Requirement_DetailsController.cs" />
+    <Compile Include="Controllers\Archives_masterController.cs" />
+    <Compile Include="Controllers\AttendController.cs" />
+    <Compile Include="Controllers\BANKsController.cs" />
+    <Compile Include="Controllers\CitiesController.cs" />
+    <Compile Include="Controllers\CovenantMastersController.cs" />
+    <Compile Include="Controllers\DashboardController.cs" />
+    <Compile Include="Controllers\DEDUCTION_MASTController.cs" />
+    <Compile Include="Controllers\EmpController.cs" />
+    <Compile Include="Controllers\EMPLOYEMENTsController.cs" />
+    <Compile Include="Controllers\Employe_Info_AttachController.cs" />
+    <Compile Include="Controllers\EMP_BANK_ACCOUNTController.cs" />
+    <Compile Include="Controllers\Emp_DEDUCTIONController.cs" />
+    <Compile Include="Controllers\Emp_Privilege_MasterController.cs" />
+    <Compile Include="Controllers\EMP_RESIGNATIONController.cs" />
+    <Compile Include="Controllers\Family_MembersController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\LEAVE_PROCESSController.cs" />
+    <Compile Include="Controllers\LEVEL_PRIVILEGESController.cs" />
+    <Compile Include="Controllers\ManageController.cs" />
+    <Compile Include="Controllers\RequestsController.cs" />
+    <Compile Include="Controllers\Request_LevelController.cs" />
+    <Compile Include="Controllers\SalaryController.cs" />
+    <Compile Include="Controllers\StructureManagerController.cs" />
+    <Compile Include="Controllers\TbExpensesController.cs" />
+    <Compile Include="Controllers\VacationsController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\Application.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ApplicationProcuderDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Application_Levels.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Application_Level_Assigned.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Application_Requirement.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Application_Requirement_Details.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Archives_master.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AspNetRole.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AspNetUser.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AspNetUserClaim.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AspNetUserLogin.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AspNetUserRole.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttachmentDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttachmentMaster.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttachmentsType.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttendModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AttendModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttendModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttendModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AttendModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BANK.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BANK_ACCOUNT.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BANK_ACCOUNT_TYPES.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BANK_BRANCHS.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BLOODTYPE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CERTIFICATE_TYPE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Check_List_Details.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\City.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\COMPANYPROFILE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CONFIRMED_SALARIES.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\COURSE_DETAILS.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\COURSE_NAME.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CovenantMaster.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CovenantType.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CURRENCY.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\C__MigrationHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DEDUCTION_MAST.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Department.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DepManager.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DisplayLink.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DIVISION.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Employe.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EMPLOYEMENT.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Employe_Info_Attach.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EMPLOYMENT_HISTORY.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EmpManager.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EMPSTATU.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EMP_BANK_ACCOUNT.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EMP_CERTIFICATE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EMP_COURSE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Emp_DEDUCTION.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Emp_DEDUCTION_Temp.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Emp_Dep_Section.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EMP_LOANS.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Emp_Policy.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Emp_Privilege_Master.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Emp_Privilege_Temp.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EMP_RESIGNATION.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EMP_SALARY_PROCESS.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Error_message.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Family_Members.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FnEmpInfoEmpId_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FnEmpInfoUserId_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FnEmpInfoWithoutParameter_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FnEmpMasterSalary_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FnEmpNotRigisterdUser_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FnGetUserByEmpId_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FnRequest_Details_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Emp_Info_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Emp_Loc_Shift_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_All_Employees_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_Branches_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_Company_Employees_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_Department_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_Division_Employees_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_Employees_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_Groups_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_leave_Requests_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_Section_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_User_Roles_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Hierarchy_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_User_Info_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_Application_Requirement_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_Employee_Managers_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_Get_Applications_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_Get_Application_Level_Assigned_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_Get_Assigned_Emp_And_Application_Level_Id_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_level_Not_Assigned_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_Next_Level_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GENDER.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Get_All_Request_Not_End_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Grade.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GRADE_LEVEL.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HtmlHelper.cs" />
+    <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\Installment.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Insurance.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\InsuranceDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\JobTitle.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\JOB_DESCRIPTION.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\JOB_TITLE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LeaveOpenBalance.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LEAVE_PROCESS.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LEAVE_TYPE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LEVEL_PRIVILEGES.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LOANS_TYPE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Manager_Types.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\Marital_status.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Metadata\MetaClass.cs" />
+    <Compile Include="Models\MINISTRYCARDTYPE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Nationality.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Notification.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NotificationApp.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Notifier.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\office.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrAgePer_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrAllGetNotification_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrAllRequest_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrDashboardHeader_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrDirectManagerEmps_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrExpenseReportTotal_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrExpenseReport_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrGetDeparmentDashboard_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrgetDepartmentinWorkFlow_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrGetEmpNationaleDetail_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrGetEmpNationalities_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrGetEmpNumber_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrGetIdAlert_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrGetNotification_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrGetRequirementOrderDetail_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrGetSalaryProcessDetails_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PRIVILEGE_AMOUNT.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrLoginInfo_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSSTATU.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrReportAbsantDays_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrReportAttendTotal_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrReportDays_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrReportEmpAbsence_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrReportEmpLate_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrReportLateDays_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrRequestArchive_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrTodayAttend_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrTotalSalaryByDepDetails_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrTotalSalaryByDep_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Add_EMPLOYEMENT_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Add_Emp_DEDUCTION_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Add_Leave_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Add_Level_Assign_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Add_Privilege_Master_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Add_Request_Details_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_GetcurrentSalarysumaryTotal_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Get_current__Salary_Details_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Get_current__Salary_sumary_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Get_Department_Count_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Get_Employement_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Get_Emp_DEDUCTION_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Get_Emp_Privilege_Master_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Get_LEAVE_worthy_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_LoginSheet_By_Date_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_ReportManagerMonthForEmp_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Areas_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_ComplementStatus_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Department_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Dep_Header_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Details_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Emp_Header_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Header_Emp_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Header_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_MonthForDeps_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_MonthForEmp_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Month_Department_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Month_Emp_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Month_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Total_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Search_Emp_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Shared_Tabel_Data_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_User_Inbox_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_User_Roles_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RelativeType.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Religion.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request_Details.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request_Details_Attach.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request_Details_Status.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request_Level.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request_Level_Assigned.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request_Status.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SalaryProcessDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SALARY_PROCESS.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SALARY_PROCESS_TYPE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Section.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Shared_Table.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Social_status.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\StructureManager.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SubstitutionalEmp.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagram.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TbExpense.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TbExpenseDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tool.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TRAINER.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\UNIT.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\USERACCOUNT.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\UserInfo.cs" />
+    <Compile Include="Models\UserLog.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\VacationType.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Vat.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="assets\css\pages\error\error-3.css" />
+    <Content Include="assets\css\pages\error\error-3.min.css" />
+    <Content Include="assets\css\pages\error\error-4.css" />
+    <Content Include="assets\css\pages\error\error-4.min.css" />
+    <Content Include="assets\css\pages\error\error-5.css" />
+    <Content Include="assets\css\pages\error\error-5.min.css" />
+    <Content Include="assets\css\pages\error\error-6.css" />
+    <Content Include="assets\css\pages\error\error-6.min.css" />
+    <Content Include="assets\css\pages\invoice\invoice-6.css" />
+    <Content Include="assets\css\pages\invoice\invoice-6.min.css" />
+    <Content Include="assets\css\pages\login\classic\login-1.css" />
+    <Content Include="assets\css\pages\login\classic\login-1.min.css" />
+    <Content Include="assets\css\pages\login\classic\login-2.css" />
+    <Content Include="assets\css\pages\login\classic\login-2.min.css" />
+    <Content Include="assets\css\pages\login\classic\login-3.css" />
+    <Content Include="assets\css\pages\login\classic\login-3.min.css" />
+    <Content Include="assets\css\pages\login\classic\login-4.css" />
+    <Content Include="assets\css\pages\login\classic\login-4.min.css" />
+    <Content Include="assets\css\pages\login\classic\login-5.css" />
+    <Content Include="assets\css\pages\login\classic\login-5.min.css" />
+    <Content Include="assets\css\pages\login\classic\login-6.css" />
+    <Content Include="assets\css\pages\login\classic\login-6.min.css" />
+    <Content Include="assets\css\pages\login\login-1.css" />
+    <Content Include="assets\css\pages\login\login-1.min.css" />
+    <Content Include="assets\css\pages\login\login-2.css" />
+    <Content Include="assets\css\pages\login\login-2.min.css" />
+    <Content Include="assets\css\pages\login\login-3.css" />
+    <Content Include="assets\css\pages\login\login-3.min.css" />
+    <Content Include="assets\css\pages\login\login-4.css" />
+    <Content Include="assets\css\pages\login\login-4.min.css" />
+    <Content Include="assets\css\pages\login\login-5.css" />
+    <Content Include="assets\css\pages\login\login-5.min.css" />
+    <Content Include="assets\css\pages\login\login-6.css" />
+    <Content Include="assets\css\pages\login\login-6.min.css" />
+    <Content Include="assets\css\pages\users\login-1.css" />
+    <Content Include="assets\css\pages\users\login-1.min.css" />
+    <Content Include="assets\css\pages\users\login-2.css" />
+    <Content Include="assets\css\pages\users\login-2.min.css" />
+    <Content Include="assets\css\pages\users\login-3.css" />
+    <Content Include="assets\css\pages\users\login-3.min.css" />
+    <Content Include="assets\css\pages\users\login-4.css" />
+    <Content Include="assets\css\pages\users\login-4.min.css" />
+    <Content Include="assets\css\pages\users\login-5.css" />
+    <Content Include="assets\css\pages\users\login-5.min.css" />
+    <Content Include="assets\css\pages\users\login-6.css" />
+    <Content Include="assets\css\pages\users\login-6.min.css" />
+    <Content Include="assets\css\pages\wizard\wizard-1.css" />
+    <Content Include="assets\css\pages\wizard\wizard-1.min.css" />
+    <Content Include="assets\css\pages\wizard\wizard-2.css" />
+    <Content Include="assets\css\pages\wizard\wizard-2.min.css" />
+    <Content Include="assets\css\pages\wizard\wizard-3.css" />
+    <Content Include="assets\css\pages\wizard\wizard-3.min.css" />
+    <Content Include="assets\css\pages\wizard\wizard-4.css" />
+    <Content Include="assets\css\pages\wizard\wizard-4.min.css" />
+    <Content Include="assets\css\pages\wizard\wizard-5.css" />
+    <Content Include="assets\css\pages\wizard\wizard-5.min.css" />
+    <Content Include="assets\css\pages\wizard\wizard-6.css" />
+    <Content Include="assets\css\pages\wizard\wizard-6.min.css" />
+    <Content Include="assets\css\style.bundle.css" />
+    <Content Include="assets\css\style.bundle.min.css" />
+    <Content Include="assets\plugins\multipleselect\multi-select.js" />
+    <Content Include="assets\plugins\multipleselect\multiple-select-dark.css" />
+    <Content Include="assets\plugins\multipleselect\multiple-select.css" />
+    <Content Include="assets\plugins\multipleselect\multiple-select.js" />
+    <Content Include="assets\plugins\multipleselect\multiple-select.png" />
+    <Content Include="bin\Antlr3.Runtime.dll" />
+    <Content Include="bin\EntityFramework.dll" />
+    <Content Include="bin\EntityFramework.SqlServer.dll" />
+    <Content Include="bin\HRSys.dll" />
+    <Content Include="bin\HRSys.pdb" />
+    <Content Include="bin\Microsoft.AI.Agent.Intercept.dll" />
+    <Content Include="bin\Microsoft.AI.DependencyCollector.dll" />
+    <Content Include="bin\Microsoft.AI.PerfCounterCollector.dll" />
+    <Content Include="bin\Microsoft.AI.ServerTelemetryChannel.dll" />
+    <Content Include="bin\Microsoft.AI.Web.dll" />
+    <Content Include="bin\Microsoft.AI.WindowsServer.dll" />
+    <Content Include="bin\Microsoft.ApplicationInsights.dll" />
+    <Content Include="bin\Microsoft.AspNet.Identity.Core.dll" />
+    <Content Include="bin\Microsoft.AspNet.Identity.EntityFramework.dll" />
+    <Content Include="bin\Microsoft.AspNet.Identity.Owin.dll" />
+    <Content Include="bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll" />
+    <Content Include="bin\Microsoft.Owin.dll" />
+    <Content Include="bin\Microsoft.Owin.Host.SystemWeb.dll" />
+    <Content Include="bin\Microsoft.Owin.Security.Cookies.dll" />
+    <Content Include="bin\Microsoft.Owin.Security.dll" />
+    <Content Include="bin\Microsoft.Owin.Security.Facebook.dll" />
+    <Content Include="bin\Microsoft.Owin.Security.Google.dll" />
+    <Content Include="bin\Microsoft.Owin.Security.MicrosoftAccount.dll" />
+    <Content Include="bin\Microsoft.Owin.Security.OAuth.dll" />
+    <Content Include="bin\Microsoft.Owin.Security.Twitter.dll" />
+    <Content Include="bin\Microsoft.Web.Infrastructure.dll" />
+    <Content Include="bin\Newtonsoft.Json.dll" />
+    <Content Include="bin\Owin.dll" />
+    <Content Include="bin\roslyn\csc.exe" />
+    <Content Include="bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.dll" />
+    <Content Include="bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll" />
+    <Content Include="bin\roslyn\System.Collections.Immutable.dll" />
+    <Content Include="bin\roslyn\System.Reflection.Metadata.dll" />
+    <Content Include="bin\roslyn\vbc.exe" />
+    <Content Include="bin\roslyn\VBCSCompiler.exe" />
+    <Content Include="bin\System.Net.Http.Formatting.dll" />
+    <Content Include="bin\System.Web.Helpers.dll" />
+    <Content Include="bin\System.Web.Http.dll" />
+    <Content Include="bin\System.Web.Http.WebHost.dll" />
+    <Content Include="bin\System.Web.Mvc.dll" />
+    <Content Include="bin\System.Web.Optimization.dll" />
+    <Content Include="bin\System.Web.Razor.dll" />
+    <Content Include="bin\System.Web.WebPages.Deployment.dll" />
+    <Content Include="bin\System.Web.WebPages.dll" />
+    <Content Include="bin\System.Web.WebPages.Razor.dll" />
+    <Content Include="bin\WebGrease.dll" />
+    <Content Include="BLL\ApplicationRequerment.js" />
+    <Content Include="BLL\D1.js" />
+    <Content Include="BLL\jquery-ui.js" />
+    <Content Include="BLL\jquery.tabletojson.js" />
+    <Content Include="BLL\jquery.tabletojson.min.js" />
+    <Content Include="BLL\JSHome.js" />
+    <Content Include="BLL\JSRequest.js" />
+    <Content Include="BLL\jsTableSort.js" />
+    <Content Include="BLL\Loader.js" />
+    <Content Include="BLL\TableRowIndex.js" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-calendar.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-chat.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-chat2.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-contacts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-cookie.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-dragabble.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-gallery.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-image-compare.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-mail-information.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-mail-read.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-mail-settings.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-mail.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-notification.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-rangeslider.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-rating.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-search.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-sweetalerts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-toast.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\app-treeview.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\basic-background.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\basic-border.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\basic-display.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\basic-extras.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\basic-flex.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\basic-height.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\basic-margin.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\basic-padding.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\basic-position.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\basic-typography.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\basic-width.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\blog.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\chart-chartjs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\chart-echart.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\chart-flot.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\chart-morris.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\chart-peity.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\chart-sparkline.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\form-advanced.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\form-editor.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\form-elements.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\form-layouts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\form-validation.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\form-wizards.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\index.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\map-leaflet.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\map-vector.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-404.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-construction.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-create.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-createpassword.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-ecommerce-cart.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-ecommerce-description.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-ecommerce.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-editprofile.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-error.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-faqs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-forgotpassword.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-invoice.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-lockscreen.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-pricing.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-profile.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-sessionout.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-signin.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-signup.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-subheader.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-subheader2.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-subheader3.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-subheader4.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-termsconditions.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-timeline.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-todotask.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\page-widget-notification.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\table-basic.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\table-data.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-accordion.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-alerts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-avatar.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-badge.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-breadcrumbs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-buttons.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-cards.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-carousel.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-collapse.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-dropdown.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-icons-eight.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-icons-five.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-icons-four.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-icons-one.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-icons-seven.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-icons-six.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-icons-three.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-icons-two.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-images.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-list-group.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-loaders.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-media-object.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-modals.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-navigation.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-pagination.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-panels.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-popover.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-progress.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-spinners.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-tabs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-tags.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\ui-tooltip.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal-dark\widgets.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-calendar.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-chat.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-chat2.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-contacts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-cookie.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-dragabble.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-gallery.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-image-compare.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-mail-information.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-mail-read.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-mail-settings.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-mail.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-notification.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-rangeslider.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-rating.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-search.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-sweetalerts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-toast.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\app-treeview.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\basic-background.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\basic-border.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\basic-display.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\basic-extras.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\basic-flex.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\basic-height.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\basic-margin.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\basic-padding.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\basic-position.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\basic-typography.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\basic-width.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\blog.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\chart-chartjs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\chart-echart.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\chart-flot.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\chart-morris.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\chart-peity.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\chart-sparkline.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\form-advanced.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\form-editor.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\form-elements.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\form-layouts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\form-validation.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\form-wizards.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\index.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\map-leaflet.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\map-vector.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-404.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-construction.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-create.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-createpassword.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-ecommerce-cart.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-ecommerce-description.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-ecommerce.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-editprofile.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-error.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-faqs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-forgotpassword.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-invoice.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-lockscreen.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-pricing.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-profile.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-sessionout.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-signin.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-signup.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-subheader.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-subheader2.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-subheader3.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-subheader4.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-termsconditions.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-timeline.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-todotask.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\page-widget-notification.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\table-basic.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\table-data.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-accordion.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-alerts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-avatar.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-badge.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-breadcrumbs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-buttons.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-cards.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-carousel.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-collapse.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-dropdown.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-icons-eight.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-icons-five.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-icons-four.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-icons-one.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-icons-seven.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-icons-six.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-icons-three.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-icons-two.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-images.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-list-group.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-loaders.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-media-object.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-modals.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-navigation.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-pagination.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-panels.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-popover.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-progress.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-spinners.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-tabs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-tags.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\ui-tooltip.html" />
+    <Content Include="Cryptocurrency-Dashboard\Horizontal\widgets.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-calendar.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-chat.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-chat2.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-contacts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-cookie.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-dragabble.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-gallery.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-image-compare.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-mail-information.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-mail-read.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-mail-settings.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-mail.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-notification.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-rangeslider.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-rating.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-search.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-sweetalerts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-toast.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\app-treeview.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\basic-background.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\basic-border.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\basic-display.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\basic-extras.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\basic-flex.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\basic-height.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\basic-margin.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\basic-padding.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\basic-position.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\basic-typography.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\basic-width.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\blog.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\chart-chartjs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\chart-echart.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\chart-flot.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\chart-morris.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\chart-peity.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\chart-sparkline.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\form-advanced.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\form-editor.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\form-elements.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\form-layouts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\form-validation.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\form-wizards.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\index.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\map-leaflet.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\map-vector.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-404.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-construction.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-create.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-createpassword.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-ecommerce-cart.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-ecommerce-description.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-ecommerce.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-editprofile.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-error.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-faqs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-forgotpassword.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-invoice.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-lockscreen.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-pricing.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-profile.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-sessionout.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-signin.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-signup.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-subheader.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-subheader2.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-subheader3.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-subheader4.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-termsconditions.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-timeline.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-todotask.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\page-widget-notification.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\table-basic.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\table-data.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-accordion.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-alerts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-avatar.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-badge.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-breadcrumbs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-buttons.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-cards.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-carousel.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-collapse.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-dropdown.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-icons-eight.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-icons-five.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-icons-four.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-icons-one.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-icons-seven.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-icons-six.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-icons-three.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-icons-two.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-images.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-list-group.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-loaders.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-media-object.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-modals.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-navigation.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-pagination.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-panels.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-popover.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-progress.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-spinners.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-tabs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-tags.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\ui-tooltip.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu-dark\widgets.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-calendar.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-chat.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-chat2.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-contacts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-cookie.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-dragabble.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-gallery.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-image-compare.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-mail-information.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-mail-read.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-mail-settings.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-mail.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-notification.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-rangeslider.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-rating.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-search.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-sweetalerts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-toast.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\app-treeview.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\basic-background.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\basic-border.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\basic-display.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\basic-extras.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\basic-flex.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\basic-height.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\basic-margin.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\basic-padding.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\basic-position.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\basic-typography.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\basic-width.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\blog.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\chart-chartjs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\chart-echart.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\chart-flot.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\chart-morris.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\chart-peity.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\chart-sparkline.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\form-advanced.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\form-editor.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\form-elements.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\form-layouts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\form-validation.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\form-wizards.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\index.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\map-leaflet.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\map-vector.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-404.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-construction.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-create.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-createpassword.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-ecommerce-cart.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-ecommerce-description.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-ecommerce.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-editprofile.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-error.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-faqs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-forgotpassword.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-invoice.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-lockscreen.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-pricing.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-profile.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-sessionout.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-signin.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-signup.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-subheader.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-subheader2.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-subheader3.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-subheader4.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-termsconditions.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-timeline.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-todotask.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\page-widget-notification.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\table-basic.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\table-data.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-accordion.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-alerts.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-avatar.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-badge.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-breadcrumbs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-buttons.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-cards.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-carousel.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-collapse.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-dropdown.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-icons-eight.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-icons-five.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-icons-four.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-icons-one.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-icons-seven.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-icons-six.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-icons-three.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-icons-two.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-images.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-list-group.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-loaders.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-media-object.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-modals.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-navigation.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-pagination.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-panels.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-popover.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-progress.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-spinners.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-tabs.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-tags.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\ui-tooltip.html" />
+    <Content Include="Cryptocurrency-Dashboard\Leftmenu\widgets.html" />
+    <Content Include="css\gijgo.css" />
+    <Content Include="css\gijgo.min.css" />
+    <Content Include="css\Payslip.css" />
+    <Content Include="css\style.css" />
+    <Content Include="DB\HR18-10-2025.sql" />
+    <Content Include="favicon.ico" />
+    <Content Include="Files\127202121153711512212_10151844582076016_1019561435_o.jpg" />
+    <Content Include="Files\127202121159771512212_10151844582076016_1019561435_o.jpg" />
+    <Content Include="Files\12720212116452moz.jpg" />
+    <Content Include="Files\127202121252741516640833224.jfif" />
+    <Content Include="Files\12720212164231516640833224.jfif" />
+    <Content Include="Files\1516640833224.jfif" />
+    <Content Include="Files\20201001_002508.jpg" />
+    <Content Include="Files\40.jpg" />
+    <Content Include="Files\moz.jpg" />
+    <Content Include="Files\الاقامة.jpeg" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Imgs\1026943.png" />
+    <Content Include="Imgs\12.jpg" />
+    <Content Include="Imgs\dt.jpeg" />
+    <Content Include="Imgs\dt.png" />
+    <Content Include="Imgs\Employees.png" />
+    <Content Include="Imgs\Logo.png" />
+    <Content Include="Imgs\logoNew.ico" />
+    <Content Include="Imgs\logoNew.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Imgs\NewLogo.jpeg" />
+    <Content Include="Imgs\salaries.png" />
+    <Content Include="Imgs\saudi-48-789522.png" />
+    <Content Include="Imgs\User.jpg" />
+    <Content Include="Imgs\vacations.jpg" />
+    <Content Include="Imgs\vacations.png" />
+    <Content Include="Imgs\waiting.gif" />
+    <Content Include="Models\AttendModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>AttendModel.edmx</DependentUpon>
+      <LastGenOutput>AttendModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\AttendModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>AttendModel.edmx</DependentUpon>
+      <LastGenOutput>AttendModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\accessibility.js" />
+    <Content Include="Scripts\ai.0.22.9-build00167.js" />
+    <Content Include="Scripts\ai.0.22.9-build00167.min.js" />
+    <Content Include="Scripts\bootstrap-datepicker.js" />
+    <Content Include="Scripts\bootstrap-datepicker.min.js" />
+    <Content Include="Scripts\bootstrap-datetimepicker.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="ApplicationInsights.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <EntityDeploy Include="Models\Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <Content Include="bin\ApplicationInsights.config" />
+    <Content Include="bin\HRSys.dll.config" />
+    <Content Include="bin\roslyn\Microsoft.CSharp.Core.targets" />
+    <Content Include="bin\roslyn\Microsoft.VisualBasic.Core.targets" />
+    <Content Include="bin\roslyn\VBCSCompiler.exe.config" />
+    <Content Include="Mvc.sitemap">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Files\Mouzffer CV.docx" />
+    <EntityDeploy Include="Models\AttendModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>AttendModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\AttendModel.edmx.diagram">
+      <DependentUpon>AttendModel.edmx</DependentUpon>
+    </Content>
+    <Content Include="Files\Policy\HRPolicy.pdf" />
+    <Content Include="Files\Policy\HR 1 - Conflict of Interest Policy.pdf" />
+    <Content Include="Files\Policy\HR 2 - Code of Conduct Manual.pdf" />
+    <Content Include="Files\Policy\HR 3 - Hiring Policy.pdf" />
+    <Content Include="Files\Policy\HR 4 -Harassment Policy.pdf" />
+    <Content Include="Files\Policy\HR 5 - Air Ticket Entitlement Policy.pdf" />
+    <Content Include="Files\Policy\HR 6 - Travel for Business Policy.pdf" />
+    <Content Include="Files\Policy\HR 7 - Leave Entitlements Policy.pdf" />
+    <Content Include="Files\Policy\HR 8 - Performance Appraisal Policy.pdf" />
+    <Content Include="Files\Policy\HR 9 - Employee Loans Policy.pdf" />
+    <None Include="MvcSiteMapSchema.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\PublishProfiles\HRSys.pubxml" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\date-eu.js" />
+    <Content Include="Scripts\export-data.js" />
+    <Content Include="Scripts\exporting.js" />
+    <Content Include="Scripts\highcharts-more.js" />
+    <Content Include="Scripts\highcharts.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.dataTables.min.js" />
+    <Content Include="Scripts\jquery.highchartTable-min.js" />
+    <Content Include="Scripts\jquery.highchartTable.js" />
+    <Content Include="Scripts\jquery.mask.js" />
+    <Content Include="Scripts\jquery.signalR-1.1.4.js" />
+    <Content Include="Scripts\jquery.signalR-1.1.4.min.js" />
+    <Content Include="Scripts\jquery.table2excel.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.bootstrap.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.bootstrap.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\moment.min.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Scripts\_references.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_LayoutVi.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
+    <Content Include="Views\Account\ConfirmEmail.cshtml" />
+    <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
+    <Content Include="Views\Account\ExternalLoginFailure.cshtml" />
+    <Content Include="Views\Account\ForgotPassword.cshtml" />
+    <Content Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Account\ResetPassword.cshtml" />
+    <Content Include="Views\Account\ResetPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\SendCode.cshtml" />
+    <Content Include="Views\Account\VerifyCode.cshtml" />
+    <Content Include="Views\Manage\AddPhoneNumber.cshtml" />
+    <Content Include="Views\Manage\ChangePassword.cshtml" />
+    <Content Include="Views\Manage\Index.cshtml" />
+    <Content Include="Views\Manage\ManageLogins.cshtml" />
+    <Content Include="Views\Manage\SetPassword.cshtml" />
+    <Content Include="Views\Manage\VerifyPhoneNumber.cshtml" />
+    <Content Include="Views\Shared\Lockout.cshtml" />
+    <Content Include="Views\Shared\_LoginPartial.cshtml" />
+    <Content Include="Views\Emp\Create.cshtml" />
+    <Content Include="Views\Emp\Delete.cshtml" />
+    <Content Include="Views\Emp\Details.cshtml" />
+    <Content Include="Views\Emp\Edit.cshtml" />
+    <Content Include="Views\Emp\Index.cshtml" />
+    <Content Include="Views\Shared\_LayoutNew.cshtml" />
+    <Content Include="Views\Emp\SearhEmp.cshtml" />
+    <Content Include="Views\Emp\EmpDetails.cshtml" />
+    <Content Include="Views\EMPLOYEMENTs\Create.cshtml" />
+    <Content Include="Views\EMPLOYEMENTs\Delete.cshtml" />
+    <Content Include="Views\EMPLOYEMENTs\Details.cshtml" />
+    <Content Include="Views\EMPLOYEMENTs\Edit.cshtml" />
+    <Content Include="Views\EMPLOYEMENTs\Index.cshtml" />
+    <Content Include="Views\LEVEL_PRIVILEGES\Create.cshtml" />
+    <Content Include="Views\LEVEL_PRIVILEGES\Delete.cshtml" />
+    <Content Include="Views\LEVEL_PRIVILEGES\Details.cshtml" />
+    <Content Include="Views\LEVEL_PRIVILEGES\Edit.cshtml" />
+    <Content Include="Views\LEVEL_PRIVILEGES\Index.cshtml" />
+    <Content Include="Views\Emp_Privilege_Master\Create.cshtml" />
+    <Content Include="Views\Emp_Privilege_Master\Delete.cshtml" />
+    <Content Include="Views\Emp_Privilege_Master\Details.cshtml" />
+    <Content Include="Views\Emp_Privilege_Master\Edit.cshtml" />
+    <Content Include="Views\Emp_Privilege_Master\Index.cshtml" />
+    <Content Include="Views\DEDUCTION_MAST\Create.cshtml" />
+    <Content Include="Views\DEDUCTION_MAST\Delete.cshtml" />
+    <Content Include="Views\DEDUCTION_MAST\Details.cshtml" />
+    <Content Include="Views\DEDUCTION_MAST\Edit.cshtml" />
+    <Content Include="Views\DEDUCTION_MAST\Index.cshtml" />
+    <Content Include="Views\Emp_DEDUCTION\Create.cshtml" />
+    <Content Include="Views\Emp_DEDUCTION\Delete.cshtml" />
+    <Content Include="Views\Emp_DEDUCTION\Details.cshtml" />
+    <Content Include="Views\Emp_DEDUCTION\Edit.cshtml" />
+    <Content Include="Views\Emp_DEDUCTION\Index.cshtml" />
+    <Content Include="Views\Shared\_Layoutold.cshtml" />
+    <Content Include="Views\LEAVE_PROCESS\Create.cshtml" />
+    <Content Include="Views\LEAVE_PROCESS\Delete.cshtml" />
+    <Content Include="Views\LEAVE_PROCESS\Details.cshtml" />
+    <Content Include="Views\LEAVE_PROCESS\Edit.cshtml" />
+    <Content Include="Views\LEAVE_PROCESS\Index.cshtml" />
+    <Content Include="Views\LEAVE_PROCESS\Add_Return.cshtml" />
+    <Content Include="Views\LEAVE_PROCESS\Get_Return.cshtml" />
+    <Content Include="Views\BANKs\Create.cshtml" />
+    <Content Include="Views\BANKs\Delete.cshtml" />
+    <Content Include="Views\BANKs\Details.cshtml" />
+    <Content Include="Views\BANKs\Edit.cshtml" />
+    <Content Include="Views\BANKs\Index.cshtml" />
+    <Content Include="Views\EMP_BANK_ACCOUNT\Create.cshtml" />
+    <Content Include="Views\EMP_BANK_ACCOUNT\Delete.cshtml" />
+    <Content Include="Views\EMP_BANK_ACCOUNT\Details.cshtml" />
+    <Content Include="Views\EMP_BANK_ACCOUNT\Edit.cshtml" />
+    <Content Include="Views\EMP_BANK_ACCOUNT\Index.cshtml" />
+    <Content Include="Views\Shared\_Horizontal-main1.cshtml" />
+    <Content Include="Views\Shared\_EmpJs.cshtml" />
+    <Content Include="Views\Shared\_MainJs.cshtml" />
+    <Content Include="Views\Family_Members\Create.cshtml" />
+    <Content Include="Views\Family_Members\Delete.cshtml" />
+    <Content Include="Views\Family_Members\Details.cshtml" />
+    <Content Include="Views\Family_Members\Edit.cshtml" />
+    <Content Include="Views\Family_Members\Index.cshtml" />
+    <Content Include="Views\Salary\Create.cshtml" />
+    <Content Include="Views\Salary\Delete.cshtml" />
+    <Content Include="Views\Salary\Details.cshtml" />
+    <Content Include="Views\Salary\Edit.cshtml" />
+    <Content Include="Views\Salary\Index.cshtml" />
+    <Content Include="Views\Vacations\Index.cshtml" />
+    <Content Include="Views\Requests\Create.cshtml" />
+    <Content Include="Views\Requests\Delete.cshtml" />
+    <Content Include="Views\Requests\Details.cshtml" />
+    <Content Include="Views\Requests\Edit.cshtml" />
+    <Content Include="Views\Requests\Inbox.cshtml" />
+    <Content Include="Views\Requests\Index.cshtml" />
+    <Content Include="Views\Requests\My_Inbox.cshtml" />
+    <Content Include="Views\Requests\My_Request.cshtml" />
+    <Content Include="Views\Requests\My_Request_Details.cshtml" />
+    <Content Include="Views\Requests\New_Request.cshtml" />
+    <Content Include="Views\Requests\RequestAction.cshtml" />
+    <Content Include="Views\Requests\RequestForm.cshtml" />
+    <Content Include="Views\Requests\Request_Process.cshtml" />
+    <Content Include="Views\Applications\Create.cshtml" />
+    <Content Include="Views\Applications\Delete.cshtml" />
+    <Content Include="Views\Applications\Details.cshtml" />
+    <Content Include="Views\Applications\Edit.cshtml" />
+    <Content Include="Views\Applications\Index.cshtml" />
+    <Content Include="Views\Shared\_UserInfo.cshtml" />
+    <Content Include="Views\Shared\_ApplicationRequerment.cshtml" />
+    <Content Include="Views\Dashboard\Index.cshtml" />
+    <Content Include="Views\Shared\_DashBoard.cshtml" />
+    <Content Include="Views\Account\UserManagment.cshtml" />
+    <Content Include="Views\Account\UserRoles.cshtml" />
+    <Content Include="Views\Archives_master\Create.cshtml" />
+    <Content Include="Views\Archives_master\Delete.cshtml" />
+    <Content Include="Views\Archives_master\Details.cshtml" />
+    <Content Include="Views\Archives_master\Edit.cshtml" />
+    <Content Include="Views\Archives_master\Index.cshtml" />
+    <Content Include="Views\Archives_master\ArchiveDetails.cshtml" />
+    <Content Include="Views\Shared\_Archive.cshtml" />
+    <Content Include="Views\Application_Requirement_Details\Create.cshtml" />
+    <Content Include="Views\Shared\__ApplicationRequermentDetails.cshtml" />
+    <Content Include="Views\Application_Levels\Create.cshtml" />
+    <Content Include="Views\Shared\_AppLevel.cshtml" />
+    <Content Include="Views\Application_Requirement\Create.cshtml" />
+    <Content Include="Views\Application_Requirement_Details\CreateForMaster.cshtml" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.bootstrap.min.js.map" />
+    <Content Include="Views\Application_Level_Assigned\Index.cshtml" />
+    <Content Include="Views\Shared\_Request.cshtml" />
+    <Content Include="Views\Emp\MyDetails.cshtml" />
+    <Content Include="Views\Employe_Info_Attach\Create.cshtml" />
+    <Content Include="Views\Employe_Info_Attach\Index.cshtml" />
+    <Content Include="Views\Emp\Contact.cshtml" />
+    <Content Include="Views\Account\addRole.cshtml" />
+    <Content Include="Views\StructureManager\Index.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SiteMapTitleHelperModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SiteMapPathHelperModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SiteMapNodeModelList.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SiteMapNodeModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SiteMapHelperModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\MetaRobotsHelperModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\MenuHelperModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\CanonicalHelperModel.cshtml" />
+    <Content Include="Views\EMP_RESIGNATION\Index.cshtml" />
+    <Content Include="Views\EMP_RESIGNATION\Create.cshtml" />
+    <Content Include="Views\EMP_RESIGNATION\Report.cshtml" />
+    <Content Include="Views\EMP_RESIGNATION\Add.cshtml" />
+    <Content Include="Views\CovenantMasters\Create.cshtml" />
+    <Content Include="Views\CovenantMasters\Index.cshtml" />
+    <Content Include="Views\CovenantMasters\Add.cshtml" />
+    <Content Include="Views\CovenantMasters\List.cshtml" />
+    <Content Include="Views\Salary\SalaryType.cshtml" />
+    <Content Include="Views\Emp\EmpPrint.cshtml" />
+    <Content Include="Views\Emp\Payslips.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\_Horizontal-main.cshtml" />
+    <Content Include="Views\Emp\_EmpList.cshtml" />
+    <Content Include="Views\Dashboard\_EmpNationalDetail.cshtml" />
+    <Content Include="Views\Dashboard\_EmpSalary.cshtml" />
+    <Content Include="Views\Reports\DetailReport.cshtml" />
+    <Content Include="Views\Reports\DetailWithoutLayout.cshtml" />
+    <Content Include="Views\Reports\Index.cshtml" />
+    <Content Include="Views\Reports\TotalReport.cshtml" />
+    <Content Include="Views\Dashboard\AttendDashboard.cshtml" />
+    <Content Include="Views\Dashboard\ReportMonthForDeps.cshtml" />
+    <Content Include="Views\Dashboard\ReportForAllDeps.cshtml" />
+    <Content Include="Views\Dashboard\EmpDashBoard.cshtml" />
+    <Content Include="Views\Account\Policy.cshtml" />
+    <Content Include="Views\Dashboard\MyDashboard.cshtml" />
+    <Content Include="Views\Dashboard\DirectManager.cshtml" />
+    <Content Include="Views\Account\HRPolicy.cshtml" />
+    <Content Include="Views\Dashboard\EmpLateDays.cshtml" />
+    <Content Include="Views\Dashboard\EmpAbsence.cshtml" />
+    <Content Include="Views\Dashboard\EmpDetails.cshtml" />
+    <Content Include="Views\Dashboard\_EmployeesAbsantDays.cshtml" />
+    <Content Include="Views\Dashboard\_EmployeesLate.cshtml" />
+    <Content Include="Views\Emp\Attendees.cshtml" />
+    <Content Include="Views\Family_Members\CreateNew.cshtml" />
+    <Content Include="Views\Emp\EmpFullInfo.cshtml" />
+    <Content Include="Views\Family_Members\List.cshtml" />
+    <Content Include="Views\Home\GetNotification.cshtml" />
+    <Content Include="Views\Home\IdAlert.cshtml" />
+    <Content Include="Views\Requests\AddExpense.cshtml" />
+    <Content Include="Views\Requests\ExpenseDetails.cshtml" />
+    <Content Include="Views\Cities\AddCity.cshtml" />
+    <Content Include="Views\Salary\SalaryConfirm.cshtml" />
+    <Content Include="Views\TbExpenses\Index.cshtml" />
+    <Content Include="Views\Applications\Substitutional.cshtml" />
+    <Content Include="Views\Requests\GetRequirementOrder.cshtml" />
+    <Content Include="Views\Requests\WorkFlowReport.cshtml" />
+    <Content Include="Views\Requests\RedirectRequest.cshtml" />
+    <Content Include="Views\Requests\RequestArchive.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="assets\js\" />
+    <Folder Include="assets\media\" />
+    <Folder Include="Files\FamilyMember\" />
+    <Folder Include="Views\Attend\" />
+    <Folder Include="Views\Request_Level\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="packages.config" />
+    <None Include="Project_Readme.html" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>49141</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:49141/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

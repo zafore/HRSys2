@@ -1,0 +1,67 @@
+﻿@model Present.Models.Shift
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Shift</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Shift_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Shift_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NextDayLogout)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NextDayLogout)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Shift_Note)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Shift_Note)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Shift_InUse)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Shift_InUse)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Shift_Cr_Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Shift_Cr_Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Shift_Cr_User)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Shift_Cr_User)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Shift_Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

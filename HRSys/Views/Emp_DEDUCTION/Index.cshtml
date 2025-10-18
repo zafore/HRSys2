@@ -1,0 +1,64 @@
+﻿@model IEnumerable<HRSys.Models.Emp_DEDUCTION>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.IS_USED)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CR_DATE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DED_AMOUNT)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AspNetUser.Email)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DEDUCTION_MAST.DEDUCTION_MAST_NAME)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Employe.FIRSTNAME)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.IS_USED)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CR_DATE)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DED_AMOUNT)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.AspNetUser.Email)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DEDUCTION_MAST.DEDUCTION_MAST_NAME)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Employe.FIRSTNAME)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.DEDUCTION_AMOUNT_ID }) |
+            @Html.ActionLink("Details", "Details", new { id=item.DEDUCTION_AMOUNT_ID }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.DEDUCTION_AMOUNT_ID })
+        </td>
+    </tr>
+}
+
+</table>

@@ -1,0 +1,40 @@
+﻿@model Present.Models.Area
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="col-12">
+    <div class="card mg-b-20">
+        <div class="card-body">
+
+            <div>
+
+                <hr />
+                <dl class="dl-horizontal">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Area_Name)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.Area_Name)
+                    </dd>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Area_InUse)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.Area_InUse)
+                    </dd>
+
+                </dl>
+            </div>
+            <p>
+                @Html.ActionLink("Edit", "Edit", new { id = Model.Area_Id }) |
+                @Html.ActionLink("Back to List", "Index")
+            </p>
+</div>
+</div>
+</div>

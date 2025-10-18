@@ -1,0 +1,172 @@
+﻿
+<div class="card">
+    <div class="card-header " style="text-align:right "><span class="clickable close-icon " onclick="ShowHide('DivDep', 'DivAll');" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
+    <div class="card-body" style="width:100%">
+        <div class="container">
+            <div class="col-12">
+
+                <div class="row">
+                    <div class="parsley-input col-md-4" id="fnWrapper">
+                        <span>Date From</span>
+
+
+                        <input type="date" id="FDate" name="FDate" class="form-control" required="">
+
+
+                    </div>
+
+
+                    <div class="parsley-input col-md-4" id="fnWrapper">
+
+
+                        <label class="" for="EMPLOYEE_NO">Date To</label>
+
+
+                        <input type="date" id="TDate" name="TDate" class="form-control" required="">
+
+
+
+
+
+                    </div>
+                    <div class="parsley-input col-md-4" id="fnWrapper">
+
+
+
+
+                        <button class="btn btn-success mt-8 " onclick="SearchDep()">Search</button>
+
+
+
+
+
+                    </div>
+
+                </div>
+
+                <div class="mt-8" id="DivDepDetail"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+        $(document).ready(function () {
+            try {
+                var FDate = '@ViewBag.FDate';
+                var TDate = '@ViewBag.TDate';
+                var DepId = '@ViewBag.DepId';
+                DepMonthChart(FDate, TDate, DepId);
+            }
+            catch (ex) {
+
+
+            }
+        }
+               );
+
+
+        function DepMonthChart(FDate, TDate, DepId) {
+
+            try {
+                var CHPMAxData = [];
+                var categoriesDataPMAx = [];
+                $.ajax({
+                    url: '@Url.Action("ReportDeparmentMonth", "Dashboard")',
+                    data: { FDate, TDate, DepId },
+                    type: 'post',
+                    cache: false,
+                    async: true,
+                    success: function (result) {
+
+                        categoriesDataPMAx = result.Y;
+                        $.each(result.Datalists, function (k, v) {
+
+                            CHPMAxData.push({ name: v.Name, data: v.data }
+
+                                );
+                        });
+
+                        Highcharts.chart('DivDepDetail', {
+                            chart: {
+                                //column
+                                type: 'column'
+                            },
+                            title: {
+                                text: ''
+                            },
+                            credits: {
+                                enabled: false
+                            },
+                            subtitle: {
+                                //  text: 'Source: thesolarfoundation.com'
+                            },
+
+                            xAxis: {
+                                categories: categoriesDataPMAx,
+
+                            },
+                            tooltip: {
+                                headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                                pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                                    '<td style="padding:0"><b>{point.y:.1f} </b></td></tr>',
+                                footerFormat: '</table>',
+                                shared: true,
+                                useHTML: true
+                            },
+                            plotOptions: {
+                                column: {
+                                    pointPadding: 0.2,
+                                    borderWidth: 0
+                                }
+                            },
+
+                            series: CHPMAxData,
+
+
+                            responsive: {
+                                rules: [{
+                                    condition: {
+                                        //maxWidth: 500
+                                    },
+                                    chartOptions: {
+                                        legend: {
+                                            layout: 'horizontal',
+                                            align: 'center',
+                                            verticalAlign: 'bottom'
+                                        }
+                                    }
+                                }]
+                            }
+
+                        });
+                    }
+                });
+
+
+
+
+
+
+            }
+            catch (ex) {
+                alert(ex);
+            }
+        }
+
+        function SearchDep()
+        {
+
+            try {
+                var FDate = document.getElementById('FDate').value;
+                var TDate = document.getElementById('TDate').value;
+                var DepId = '@ViewBag.DepId';
+                DepMonthChart(FDate, TDate, DepId);
+            }
+            catch (ex) {
+
+
+            }
+        }
+
+
+</script>

@@ -1,0 +1,122 @@
+﻿@model HRSys.Models.SALARY_PROCESS
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Details</title>
+</head>
+<body>
+    <div>
+        <h4>SALARY_PROCESS</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.DEBIT)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.DEBIT)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.MONTHLE)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.MONTHLE)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.FOR_MONTH)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.FOR_MONTH)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.FOR_YEAR)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.FOR_YEAR)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.CREATED_DATE)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.CREATED_DATE)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.CREATED_USERID)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.CREATED_USERID)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.UPDATE_DATE)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.UPDATE_DATE)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.UPDATE_USERID)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.UPDATE_USERID)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.CREDIT)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.CREDIT)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.IS_ACTIVE)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.IS_ACTIVE)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.DESCRIPTION)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.DESCRIPTION)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.SALARY_PROCESS_TYPE.SALARY_PROCESS_NAME)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.SALARY_PROCESS_TYPE.SALARY_PROCESS_NAME)
+            </dd>
+    
+        </dl>
+    </div>
+    <p>
+        @Html.ActionLink("Edit", "Edit", new { id = Model.SALARY_PROCESS_ID }) |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+</body>
+</html>

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<mvcSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0"
+            xsi:schemaLocation="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0 MvcSiteMapSchema.xsd">
+<mvcSiteMapNode id="First" title="DT Apps" controller="Home" action="Index">
+  <mvcSiteMapNode id="dd" title="HR" controller="Home" action="Index"/>
+    <mvcSiteMapNode title="About" controller="Home" action="About"/>
+    <mvcSiteMapNode title="My Details" controller="Emp" action="MyDetails"/>
+   
+ 
+
+  <mvcSiteMapNode id="HRM" title="HR" controller="Emp" action="Index"  >
+  <mvcSiteMapNode title="Add Employee" controller="Emp" action="Index"/>
+    <mvcSiteMapNode title="Search Employee" controller="Emp" action="SearhEmp"/>
+         <mvcSiteMapNode title="Edit" controller="Emp" action="Edit"/>
+    <mvcSiteMapNode title="Update Employee Info" controller="Emp" action="EmpDetails"/>
+    <mvcSiteMapNode title="Resignation Report" controller="EMP_RESIGNATION" action="Report"/>
+    <mvcSiteMapNode title="Add Resignation" controller="EMP_RESIGNATION" action="Add"/>
+    <mvcSiteMapNode title="Add Covenant" controller="CovenantMasters" action="Add"/>
+  </mvcSiteMapNode>
+        
+    <mvcSiteMapNode title="Payroll Search" controller="Salary" action="Index">
+      <mvcSiteMapNode title="Search Employee" controller="Salary" action="SearhEmp"/>
+
+    </mvcSiteMapNode>
+  <mvcSiteMapNode title="Vacations Search" controller="Vacations" action="Index">
+    <mvcSiteMapNode title="Search Employee" controller="Salary" action="SearhEmp"/>
+
+  </mvcSiteMapNode>
+  
+  <mvcSiteMapNode title="WorkFlow" controller="Requests" action="New_Request">
+      <mvcSiteMapNode title="My Inbox" controller="Requests" action="My_Inbox"/>
+    <mvcSiteMapNode title="My Request" controller="Requests" action="My_Request"/>
+    <mvcSiteMapNode title="Request Details" controller="Requests" action="My_Request_Details"/>
+    <mvcSiteMapNode title="Request Process" controller="Requests" action="Request_Process"/>
+    
+    <mvcSiteMapNode title="Applications" controller="Applications" action="Index">
+    <mvcSiteMapNode title="Edit" controller="Applications" action="Edit"/>
+      <mvcSiteMapNode title="Create New" controller="Applications" action="Create"/>
+    </mvcSiteMapNode>
+  </mvcSiteMapNode>
+
+</mvcSiteMapNode>    
+</mvcSiteMap>

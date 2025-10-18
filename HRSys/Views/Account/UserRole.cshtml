@@ -1,0 +1,72 @@
+﻿
+@model IEnumerable<Present.Models.Pr_UserRoles_Result>
+
+@{
+    Layout = null;
+}
+
+
+
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+<div class="col-12">
+    <div class="card mg-b-20">
+        <div class="card-body">
+            <div class="main-content-label mg-b-5">
+                جدول الصلاحية
+            </div>
+            @using (Ajax.BeginForm("PostUserRole", "Account", new AjaxOptions { HttpMethod = "POST", InsertionMode = InsertionMode.Replace,  OnBegin = "Start_Loader()", OnSuccess = "OnSuccess(FN='UserForm');End_Loader();", OnComplete = "End_Loader()", OnFailure = "not8();End_Loader();" }, new { id = "UserForm" }))
+            {
+                <div class="table-responsive">
+                    <table class="table text-md-nowrap" id="example1">
+                        <thead>
+                            <tr>
+                                <th>
+                                    الصلاحية
+                                </th>
+                                <th>
+
+                                </th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{ int i = 0;
+    foreach (var item in Model)
+    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.NameAr)
+                            </td>
+                            <td>
+                                <input type="checkbox" name="RoleList[@i].IsChecked" checked="@item.IsChecked" value="true" />
+                                <input type="hidden" value="false" name="RoleList[@i].IsChecked" />
+                                <input type="hidden" name="RoleList[@i].RoleId" readonly value="@item.RoleId" />
+                                <input type="hidden" name="RoleList[@i].id" readonly value="@item.UserId" />
+                                <input type="hidden" name="RoleList[@i].Name" readonly value="@item.Name" />
+                            </td>
+
+                        </tr>
+                                    i++;
+                                }
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <div class="mg-t-30 pull-left">
+                    <button class="btn btn-success pd-x-20" type="submit">حفظ</button>
+
+                    <input type="reset" value="اخلاء" class="btn btn-main-primary pd-x-20" id="btnClear" />
+                </div>
+          
+                                }
+        </div>
+    </div>
+    </div>
+    
+    
+

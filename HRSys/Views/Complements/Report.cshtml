@@ -1,0 +1,107 @@
+﻿@model List<Present.Models.Pr_Report_Complement_Details_Result>
+@{
+    ViewBag.Title = "تقرير التكميل";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+
+
+    List<Present.Models.Pr_Report_ComplementStatus_Result> Departments = ViewBag.modelStatus as List<Present.Models.Pr_Report_ComplementStatus_Result>;
+
+}
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
+<div class="row row-sm">
+    <div class="col-sm-12 col-lg-7">
+        <div class="card card-dashboard-twelve mg-b-20 overflow-hidden">
+            <div class="stripe row-border order-column" style="width:100%">
+
+                <table id="example1" class="stripe row-border order-column" style="width:100%">
+                    <thead>
+                        <tr>
+
+                            <th>
+                                الادارة
+                            </th>
+
+                            <th>
+                                التاريخ
+                            </th>
+                            <th>
+                                الاستئذان
+                            </th>
+                            <th>
+                                الاعتماد
+                            </th>
+                            <td></td>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td> @item.Department_Name</td>
+
+                                <td>@item.Complement_Date</td>
+
+                                <td>@item.countRequest</td>
+                                <td>@item.Employee_Name</td>
+                                <td>@Html.ActionLink("استعراض", "ReportDetails", "Complements", new { Complement_Id = item.Complement_Id }, new { @class = "btn btn-info", target = "_blank" })</td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+        </div>
+    <div class="col-md-12 col-lg-5">
+        <div class="card mg-b-20">
+            <div class="card-body">
+
+                <h6 class="card-title"> تكميل اليوم</h6>
+                <div class="table-responsive">
+                    <table class="table text-md-nowrap">
+                        <thead>
+                            <tr>
+                             
+                                <th>
+                                    الادارة
+                                </th>
+                              
+                                <th>
+                                    الحالة
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Departments)
+                            {
+                                <tr>
+                                   
+                                    <td class="bd-t-0 font-weight-semibold"> @item.Department_Name</td>
+                                   
+                                    <td >@item.ComplementStatus</td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

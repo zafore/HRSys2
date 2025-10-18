@@ -1,0 +1,433 @@
+﻿
+@{
+
+    HRSys.Models.Pr_Report_Dep_Header_Result Header = ViewData["Header"] as HRSys.Models.Pr_Report_Dep_Header_Result;
+    //List<HRSys.Models.Pr_Report_Department_Result> Departments = ViewData["Department"] as List<HRSys.Models.Pr_Report_Department_Result>;
+
+}
+    <!--Main Content Header-->
+<div id="divDepAll">
+<div class="main-content-header pt-4 pb-4">
+
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Attendance Indicators</li>
+    </ol>
+
+
+</div>
+<!--Main Content Header-->
+<!--Row-->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mg-b-20">
+            <div class="row mr-0 ml-0">
+                <div class="col-xl-2 col-lg-6 col-sm-4 pr-0 pl-0 border-left">
+                    <div class="card-body text-center">
+                        <p class="mb-1 h4">Attendance Rate </p>
+                        <h2 class="mb-0">@Header.AttendPercentage%</h2>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-info progress-bar-striped" role="progressbar"
+                                 aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AttendPercentage%">
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-6 col-sm-4 pr-0 pl-0 border-left">
+                    <div class="card-body text-center" onclick="LoadAbsence(@Header.DepId)">
+                        <p class="mb-1 h4">Absence </p>
+                        <h2 class="mb-0">@Header.AbsenceDays</h2>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-danger " role="progressbar"
+                                 aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AbsencePercentage%">
+                                @Header.AbsencePercentage%
+                                @*@Header.AbsencePercentage% Complete (danger)*@
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-6 col-sm-4 pr-0 pl-0 border-left">
+                    <div class="card-body text-center" onclick="LoadLate(@Header.DepId)">
+                        <p class="mb-1 h4">Late days</p>
+                        <h2 class="mb-0">@Header.LateDays</h2>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-warning " role="progressbar"
+                                 aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width:@Header.MorningPercentage%">
+                                @Header.MorningPercentage%
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+    
+                <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                    <div class="card-body text-center">
+                        <p class="mb-1 h4">Leaves </p>
+                        <h2 class="mb-0">@Header.VACATIONS</h2>
+
+                    </div>
+                </div>
+
+                <div class="col-xl-2 col-lg-6 col-sm-4 pr-0 pl-0 border-left">
+                    <div class="card-body text-center">
+                        <p class="mb-1 h4">Registered</p>
+                        <h2 class="mb-0">@Header.EmpCount</h2>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--/Row-->
+
+
+
+<div class="card">
+    <div class="card-header " >
+       
+       
+        <div class="float-right" style"text-align:right">
+            <span style"text-align:right" class="clickable close-icon " onclick="ShowHide('DivDep', 'DivAll');" data-effect="fadeOut"><i class="fa fa-times"></i></span>
+        </div>
+            <div class="row mt-10">
+                <div class="parsley-input col-md-6" id="fnWrapper">
+                    <span>Date From</span>
+
+
+                    <input type="date" id="FDate" name="FDate" class="form-control" required="">
+
+
+                </div>
+
+
+                <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+                    <label class="" for="EMPLOYEE_NO">Date To</label>
+
+
+                    <input type="date" id="TDate" name="TDate" class="form-control" required="">
+
+
+
+
+
+
+                </div>
+
+
+            </div>
+            <div class="row mt-4">
+                <button class="btn btn-success mt-8 " onclick="SearchDep()">Search</button>
+
+            </div>
+        </div>
+    <div class="card-body" style="width:100%">
+        <div class="row">
+            <div class="col-6">
+
+                
+
+                <div class="mt-8" id="DivDepDetail"></div>
+            </div>
+
+
+            <div class="col-6">
+
+
+
+                <div class="mt-8" id="DivEmpDetail"></div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+<div id="DivEmp"></div>
+    <script>
+        $(document).ready(function () {
+            try {
+                var FDate = '@ViewBag.FDate';
+                var TDate = '@ViewBag.TDate';
+                var DepId = '@ViewBag.DepId';
+                DepMonthChart(FDate, TDate, DepId);
+                EmpMonthChart(FDate, TDate, DepId);
+            }
+            catch (ex) {
+
+
+            }
+        }
+               );
+
+
+        function DepMonthChart(FDate, TDate, DepId) {
+
+            try {
+                var CHPMAxData = [];
+                var categoriesDataPMAx = [];
+                $.ajax({
+                    url: '@Url.Action("ReportDeparmentMonth", "Dashboard")',
+                    data: { FDate, TDate, DepId },
+                    type: 'post',
+                    cache: false,
+                    async: true,
+                    success: function (result) {
+
+                        categoriesDataPMAx = result.Y;
+                        $.each(result.Datalists, function (k, v) {
+
+                            CHPMAxData.push({ name: v.Name, data: v.data }
+
+                                );
+                        });
+
+                        Highcharts.chart('DivDepDetail', {
+                            chart: {
+                                //column
+                                type: 'column'
+                            },
+                            title: {
+                                text: ''
+                            },
+                            credits: {
+                                enabled: false
+                            },
+                            subtitle: {
+                                //  text: 'Source: thesolarfoundation.com'
+                            },
+
+                            xAxis: {
+                                categories: categoriesDataPMAx,
+
+                            },
+                            tooltip: {
+                                headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                                pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                                    '<td style="padding:0"><b>{point.y:.1f} </b></td></tr>',
+                                footerFormat: '</table>',
+                                shared: true,
+                                useHTML: true
+                            },
+                            plotOptions: {
+                                column: {
+                                    pointPadding: 0.2,
+                                    borderWidth: 0
+                                }
+                            },
+
+                            series: CHPMAxData,
+
+
+                            responsive: {
+                                rules: [{
+                                    condition: {
+                                        //maxWidth: 500
+                                    },
+                                    chartOptions: {
+                                        legend: {
+                                            layout: 'horizontal',
+                                            align: 'center',
+                                            verticalAlign: 'bottom'
+                                        }
+                                    }
+                                }]
+                            }
+
+                        });
+                    }
+                });
+
+
+
+
+
+
+            }
+            catch (ex) {
+                alert(ex);
+            }
+        }
+
+        function EmpMonthChart(FDate, TDate, DepId) {
+
+            try {
+                var CHPMAxData = [];
+                var categoriesDataPMAx = [];
+                $.ajax({
+                    url: '@Url.Action("ReportMonthForEmp", "Dashboard")',
+                    data: { FDate, TDate, DepId },
+                    type: 'post',
+                    cache: false,
+                    async: true,
+                    success: function (result) {
+
+                        categoriesDataPMAx = result.Y;
+                        $.each(result.Datalists, function (k, v) {
+
+                            CHPMAxData.push({ name: v.Name, data: v.dataNew }
+
+                                );
+                        });
+
+                        Highcharts.chart('DivEmpDetail', {
+                            chart: {
+                                //column
+                                type: 'column'
+                            },
+                            title: {
+                                text: ''
+                            },
+                            credits: {
+                                enabled: false
+                            },
+                            subtitle: {
+                                //  text: 'Source: thesolarfoundation.com'
+                            },
+
+                            xAxis: {
+                                categories: categoriesDataPMAx,
+
+                            },
+                            tooltip: {
+                                headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                                pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                                    '<td style="padding:0"><b>{point.y:.1f} </b></td></tr>',
+                                footerFormat: '</table>',
+                                shared: true,
+                                useHTML: true
+                            },
+                            plotOptions: {
+                                column: {
+                                    pointPadding: 0.2,
+                                    borderWidth: 0
+                                },
+                                series: {
+                            point: {
+                                    events: {
+                                        click: function () {
+                                           
+                                            LoadEmp(this.year, this.month, this.id);
+                                        }
+                                    }
+                            }
+                        }
+                            },
+
+                            series: CHPMAxData,
+                            
+
+                            responsive: {
+                                rules: [{
+                                    condition: {
+                                        //maxWidth: 500
+                                    },
+                                    chartOptions: {
+                                        legend: {
+                                            layout: 'horizontal',
+                                            align: 'center',
+                                            verticalAlign: 'bottom'
+                                        }
+                                    }
+                                }]
+                            }
+
+                        });
+                    }
+                });
+
+
+
+
+
+
+            }
+            catch (ex) {
+                alert(ex);
+            }
+        }
+
+
+
+
+        function SearchDep()
+        {
+
+            try {
+                var FDate = document.getElementById('FDate').value;
+                var TDate = document.getElementById('TDate').value;
+                var DepId = '@ViewBag.DepId';
+                DepMonthChart(FDate, TDate, DepId);
+                EmpMonthChart(FDate, TDate, DepId);
+            }
+            catch (ex) {
+
+
+            }
+        }
+
+
+        function LoadEmp(year, Month, EmpId) {
+            try {
+                var url = '@Url.Action("EmpDashBoard", "Dashboard")';
+                StartLoader();
+                $.get(url, { year, Month, EmpId }, function (data) {
+                    $("#DivEmp").empty();
+                    $("#DivEmp").append(data);
+                    EndLoader();
+                    ShowHide('divDepAll', 'DivDep');
+                });
+
+            }
+            catch (ex) {
+                EndLoader();
+            }
+
+
+
+        }
+        function LoadAbsence(DepId) {
+            try {
+                var url = '@Url.Action("_EmployeesAbsantDays", "Dashboard")';
+                StartLoader();
+                $.get(url,{DepId:DepId}, function (data) {
+                    $("#DivDep").empty();
+                    $("#DivDep").append(data);
+                    EndLoader();
+                    ShowHide('DivAll', 'DivDep');
+                });
+
+            }
+            catch (ex) {
+                EndLoader();
+            }
+
+
+
+        }
+        function LoadLate(DepId) {
+            try {
+                var url = '@Url.Action("_EmployeesLate", "Dashboard")';
+                StartLoader();
+                $.get(url,{DepId:DepId}, function (data) {
+                    $("#DivDep").empty();
+                    $("#DivDep").append(data);
+                    EndLoader();
+                    ShowHide('DivAll', 'DivDep');
+                });
+
+            }
+            catch (ex) {
+                EndLoader();
+            }
+
+
+
+        }
+    </script>

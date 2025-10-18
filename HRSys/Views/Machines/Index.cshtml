@@ -1,0 +1,117 @@
+﻿@model IEnumerable<Present.Models.Machine>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+
+</head>
+<body>
+    <div id="loading" style="display: none;">
+        <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+    </div>
+    <div class="col-12">
+        <div class="card mg-b-20">
+            <div class="card-body">
+                <div class="main-content-label mg-b-5">
+                    جدول الاجهزة
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table text-md-nowrap" id="example1">
+                        <thead>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.MachineNumber)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.MachineName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.MachineIP)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Port)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Department.Department_Name)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Section.Section_Name)                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.MachineActive)
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model)
+            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.MachineNumber)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.MachineName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.MachineIP)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Port)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Department.Department_Name)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Section.Section_Name)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.MachineActive)
+                                    </td>
+                                    <td>
+                                        @Html.ActionLink("تعديل", "Edit", new { id = item.MachineID }, new { @class = "btn btn-main-primary pd-x-20" } ) |
+                          
+                                        @Html.ActionLink("مسح", "Delete", new { id = item.MachineID }, new { @class = "btn btn-danger pd-x-20" })
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
+ <!-- Data table css -->
+<link href="~/assets/plugins/datatable/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="~/assets/plugins/datatable/css/buttons.bootstrap4.min.css">
+<link href="~/assets/plugins/datatable/responsive.bootstrap4.min.css" rel="stylesheet" />
+<!-- Data tables -->
+<script src="~/assets/plugins/datatables.net/js/jquery.dataTables.min.js"></script>
+<script src="~/assets/plugins/datatables.net-dt/js/dataTables.dataTables.min.js"></script>
+<script src="~/assets/plugins/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+<script src="~/assets/plugins/datatables.net-responsive-dt/js/responsive.dataTables.min.js"></script>
+<script src="~/assets/plugins/datatable/js/jquery.dataTables.js"></script>
+<script src="~/assets/plugins/datatable/js/dataTables.bootstrap4.js"></script>
+<script src="~/assets/plugins/datatable/js/dataTables.buttons.min.js"></script>
+<script src="~/assets/plugins/datatable/js/buttons.bootstrap4.min.js"></script>
+<script src="~/assets/plugins/datatable/js/jszip.min.js"></script>
+<script src="~/assets/plugins/datatable/js/pdfmake.min.js"></script>
+<script src="~/assets/plugins/datatable/js/vfs_fonts.js"></script>
+<script src="~/assets/plugins/datatable/js/buttons.html5.min.js"></script>
+<script src="~/assets/plugins/datatable/js/buttons.print.min.js"></script>
+<script src="~/assets/plugins/datatable/js/buttons.colVis.min.js"></script>
+<script src="~/assets/plugins/datatable/dataTables.responsive.min.js"></script>
+<script src="~/assets/plugins/datatable/responsive.bootstrap4.min.js"></script>
+<script src="~/assets/js/table-data.js"></script>
+<!-- Datatable js -->
